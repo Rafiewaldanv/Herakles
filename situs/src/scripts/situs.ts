@@ -41,3 +41,9 @@ if (kaki && dindingKaki) {
     kaki.addEventListener("pointerleave", () => { dindingKaki.style.setProperty("--kr", "0px"); huruf.forEach((h) => h.style.setProperty("--a", "0")); });
   }
 }
+
+// Di HP, tombol Konsultasi di kepala menghilang selama bagian pembuka, ajakan, kaki halaman, atau tombol WhatsApp lain terlihat.
+if (kepala) {
+  const terlihat = new Set<Element>(), pantau = new IntersectionObserver((e) => { e.forEach((x) => terlihat[x.isIntersecting ? "add" : "delete"](x.target)); kepala.classList.toggle("senyap", terlihat.size > 0); }, { rootMargin: "-72px 0px 0px 0px" });
+  document.querySelectorAll("main > .awal, .ajak, .kaki, main .tombol[data-wa]").forEach((x) => pantau.observe(x));
+}

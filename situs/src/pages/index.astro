@@ -1,6 +1,7 @@
 ---
 import Situs from "../layouts/Situs.astro";
 import Tombol from "../layouts/Tombol.astro";
+import Ikon from "../layouts/Ikon.astro";
 import Karya from "../layouts/Karya.astro";
 import { template, daftarProduk } from "../data/template";
 const cari = (s: string) => template.find((t) => t.slug === s)!;
@@ -44,7 +45,8 @@ const prinsip = [
 
   <section class="lebar ruang">
     <div class="dua"><h2>Coba sendiri, seperti pelangganmu nanti</h2><p class="antar">Seduh kopinya, geser dinding fotonya, atau buka cerita di balik satu karya. Ini empat dari {template.length} template, dalam lima jenis website.</p></div>
-    <div class="pajang">{["foto-pita", "kafe-belah", "portofolio-teks", "foto-dinding"].map((s) => <div class="muncul"><Karya t={cari(s)} /></div>)}</div>
+    <div class="geser"><p aria-live="polite"><b>1</b> dari 4</p><button type="button" data-arah="-1" aria-label="Contoh sebelumnya" disabled><Ikon n="panah" /></button><button type="button" data-arah="1" aria-label="Contoh berikutnya"><Ikon n="panah" /></button></div>
+    <div class="pajang" tabindex="0" role="group" aria-label="Empat contoh template">{["foto-pita", "kafe-belah", "portofolio-teks", "foto-dinding"].map((s) => <div class="muncul"><Karya t={cari(s)} /></div>)}</div>
     <div class="semua"><Tombol href="/produk/" rupa="tipis">Lihat semua template</Tombol></div>
   </section>
 
@@ -92,7 +94,9 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.92}
 .siapa ul{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:32px}
 .siapa li{border-top:2px solid var(--kuning);padding-top:20px}.siapa p{color:#D5D4E2;margin-top:10px;max-width:22em}
 /* Di HP contohnya digeser ke samping supaya halaman tidak terlalu panjang. */
-.pajang{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:20px;margin:40px calc(var(--sisi)*-1) 0;padding-inline:var(--sisi);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sisi);scrollbar-width:none}.pajang>div{scroll-snap-align:start}.semua{margin-top:56px}
+.pajang{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:20px;margin:20px calc(var(--sisi)*-1) 0;padding-inline:var(--sisi);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sisi);scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}.pajang>div{scroll-snap-align:start}.pajang:global(.seret){cursor:grabbing;scroll-snap-type:none;user-select:none}.pajang:global(.seret) *{pointer-events:none}
+.geser{display:flex;align-items:center;gap:10px;margin-top:32px}.geser p{margin-right:auto;font-weight:600;font-variant-numeric:tabular-nums}.geser button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--tinta);color:#fff;cursor:pointer;transition:opacity .2s,scale .12s}.geser button:first-of-type{rotate:180deg}.geser button:active{scale:.94}.geser button:disabled{background:var(--dingin);color:var(--abu);cursor:default}
+.semua{margin-top:56px}
 @media (min-width:900px){
   .awal .lebar{padding-top:56px;display:grid;grid-template-columns:8fr 4fr;gap:0 48px;align-items:end}
   .kendali{flex-direction:row;justify-content:space-between}.kata{margin:0 0 10px}.putar{grid-column:1/-1;margin-top:28px}.roda{height:min(30vw,440px)}
@@ -107,7 +111,7 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.92}
   .jawab .ket{padding-block:24px 0;font-size:20px;max-width:32em}
   .siapa ul{grid-template-columns:repeat(3,1fr);gap:48px;margin-top:88px}
   .dua{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end}.dua .antar{margin:0}
-  .pajang{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr 1fr;gap:88px 56px;margin:72px 0 0;padding:0;overflow:visible}.semua{margin-top:88px;text-align:center}
+  .geser{display:none}.pajang{cursor:auto;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr 1fr;gap:88px 56px;margin:72px 0 0;padding:0;overflow:visible}.semua{margin-top:88px;text-align:center}
 }
 @keyframes sapu{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 </style>
@@ -119,6 +123,20 @@ butir.forEach((b) => {
   // Di layar lebar jawabannya ada di samping, jadi cukup disorot. Jeda pendek supaya kursor yang hanya lewat tidak menggantinya.
   let jeda = 0; t.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && innerWidth >= 900) jeda = window.setTimeout(buka, 90); }); t.addEventListener("pointerleave", () => clearTimeout(jeda));
 });
+
+// Deretan contoh di layar kecil: jari memakai geseran bawaan, mouse menyeret, dan tombol pindah satu kartu.
+const pajang = document.querySelector<HTMLElement>(".pajang")!, arah = [...document.querySelectorAll<HTMLButtonElement>(".geser button")], ke4 = document.querySelector(".geser b")!;
+const langkah = () => (pajang.children[1] as HTMLElement).offsetLeft - (pajang.children[0] as HTMLElement).offsetLeft;
+const catat = () => { const akhir = pajang.scrollLeft >= pajang.scrollWidth - pajang.clientWidth - 4; ke4.textContent = String(akhir ? pajang.children.length : Math.round(pajang.scrollLeft / langkah()) + 1); arah[0].disabled = pajang.scrollLeft < 4; arah[1].disabled = akhir; };
+arah.forEach((t) => t.addEventListener("click", () => pajang.scrollBy({ left: Number(t.dataset.arah) * langkah(), behavior: "smooth" })));
+pajang.addEventListener("scroll", catat, { passive: true });
+pajang.addEventListener("dragstart", (e) => e.preventDefault());
+let awalX = 0, awalKiri = 0, pegang = false, terseret = false;
+pajang.addEventListener("pointerdown", (e) => { terseret = false; if (e.pointerType !== "mouse" || e.button || pajang.scrollWidth <= pajang.clientWidth) return; pegang = true; awalX = e.clientX; awalKiri = pajang.scrollLeft; });
+addEventListener("pointermove", (e) => { if (!pegang) return; const d = e.clientX - awalX; if (Math.abs(d) > 6) { terseret = true; pajang.classList.add("seret"); } if (terseret) pajang.scrollLeft = awalKiri - d; });
+const lepas = (e: PointerEvent) => { if (!pegang) return; pegang = false; if (!terseret) return; const d = awalX - e.clientX, n = Math.round(awalKiri / langkah()) + (Math.abs(d) > 40 ? Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / langkah())) : 0); pajang.scrollTo({ left: n * langkah(), behavior: diam ? "auto" : "smooth" }); setTimeout(() => pajang.classList.remove("seret"), 420); };
+addEventListener("pointerup", lepas); addEventListener("pointercancel", lepas);
+pajang.addEventListener("click", (e) => { if (terseret) { e.preventDefault(); terseret = false; } }, true);
 
 // Gambar pembuka berputar: yang kanan maju ke depan, yang depan mundur ke kiri.
 const putar = document.querySelector<HTMLElement>(".putar")!, roda = putar.querySelector<HTMLElement>(".roda")!, l = [...putar.querySelectorAll<HTMLAnchorElement>(".l")];

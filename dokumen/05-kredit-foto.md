@@ -172,3 +172,6 @@ Lisensi Unsplash tidak mencakup izin dari orang, karya, atau merek di dalam foto
 | teh-embun.jpg | KIMO | https://unsplash.com/photos/oibNH6ySKME | Unsplash |
 | teh-layu.jpg | Chen Xue | https://unsplash.com/photos/GT_scZ2FPOQ | Unsplash |
 | teh-kering.jpg | Ksenia Pixelesse | https://unsplash.com/photos/Q-DR5G1SRSg | Unsplash |
+| bengkel-cvt.jpg | Mufid Majnun | https://unsplash.com/photos/v4aNBdn_gAU | Unsplash, dipotong supaya logo merek tidak ikut |
+| bengkel-malam.jpg | Angry._.Kat | https://unsplash.com/photos/4ORysIjH-mY | Unsplash, dipotong |
+| bengkel-kunci.jpg | Val Mar | https://unsplash.com/photos/Pt6Xj91wyTw | Unsplash, dipotong |

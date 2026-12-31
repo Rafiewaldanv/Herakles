@@ -5,8 +5,8 @@ if (import.meta.env.PROD && !/^62\d{8,13}$/.test(WA)) throw new Error("PUBLIC_WA
 
 export const nomorWA = "+" + WA.replace(/^(62)(\d{3})(\d{4})(\d+)$/, "$1 $2-$3-$4");
 
-// Tampil di halaman Tentang. Kalau `foto` diisi, misalnya "/pemilik.jpg" di public/, foto itu tampil di bawah nama.
-export const pemilik = { nama: "Rafie Waldan Valerie", latar: "Lulusan Teknik Komputer, Universitas Diponegoro", foto: "" };
+// Tampil di halaman Tentang. Kalau `foto` diisi, misalnya "/pemilik.jpg" di public/, foto itu berdiri di samping nama. Paling pas foto tanpa latar.
+export const pemilik = { nama: "Rafie Waldan Valerie", latar: "Lulusan Teknik Komputer, Universitas Diponegoro", foto: "/pendiri.webp" };
 
 // Isi dengan jumlah yang sebenarnya, dan ubah tanggalnya setiap angka ini diperiksa.
 export const kuotaPer = "31 Desember 2026";

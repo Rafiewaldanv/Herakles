@@ -32,7 +32,7 @@ const betah = [["Colokan di semua meja", "Termasuk meja kecil dekat tangga. Kami
       <div class="ft ada" data-f="awal"><Foto f="kafe-ruang" alt="Ruang kafe dengan meja kayu panjang dan jendela besar" segera ukuran="(min-width:800px) 54vw, 100vw" posisi="70% 50%" /></div>
       {jalan.map((x, i) => <div class="ft" data-f={i} aria-hidden="true"><Foto f={x.f} alt="" ukuran="(min-width:800px) 54vw, 1px" /></div>)}
       <div class="ft" data-f="ruang" aria-hidden="true"><Foto f="kafe-bar" alt="" ukuran="(min-width:800px) 54vw, 1px" /></div>
-      <ol class="garis" aria-hidden="true">{jalan.map((x) => <li>{x.l}</li>)}</ol>
+      <ol class="jejak" aria-hidden="true">{jalan.map((x) => <li>{x.l}</li>)}</ol>
     </div></div>
 </div>
 <style>
@@ -58,7 +58,7 @@ h3{font:400 clamp(25px,2.2vw,34px)/1.16 "Young Serif",serif;letter-spacing:-.01e
 .tumpuk{position:relative;height:100%;overflow:hidden}
 .ft{position:absolute;inset:0;clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--sapu)}.ft.ada{clip-path:inset(0)}.ft.lalu{clip-path:inset(0);transition:none}
 .ft :global(img){scale:1.06;translate:calc(var(--mx,0)*-12px) calc(var(--my,0)*-10px)}
-.garis{display:none}
+.jejak{display:none}
 @media (min-width:800px){
   .kf{grid-template-columns:46fr 54fr}.kiri{padding-inline:clamp(24px,4.4vw,64px)}
   .awal{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:40px 72px}
@@ -67,8 +67,8 @@ h3{font:400 clamp(25px,2.2vw,34px)/1.16 "Young Serif",serif;letter-spacing:-.01e
   .langkah:global(.redup),.langkah:global(.redup) :is(h3,p){color:#55685E}
   .betah{padding-block:14svh 88px}.betah ul{margin-top:56px;gap:32px}.betah li{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:baseline;padding-top:24px}.betah li p{margin:0}.ulas{padding-block:120px;gap:72px}
   /* Empat tahap di tepi foto. Yang sedang dibaca menyala. */
-  .garis{position:absolute;z-index:4;left:32px;bottom:36px;display:grid;gap:2px;color:#fff;font-weight:600;font-size:17px;opacity:0;translate:-16px 0;transition:opacity .4s,translate .5s var(--masuk)}.garis:global(.ada){opacity:1;translate:none}
-  .garis li{display:flex;align-items:center;gap:12px;text-shadow:0 1px 12px rgb(0 0 0/.6)}.garis li::before{content:"";width:34px;height:3px;background:#fff;transform:scaleX(.3);transform-origin:0;opacity:.6;transition:transform .5s var(--masuk),opacity .3s}.garis li:global(.kini)::before{transform:none;opacity:1}
+  .jejak{position:absolute;z-index:4;left:32px;bottom:36px;display:grid;gap:2px;color:#fff;font-weight:600;font-size:17px;opacity:0;translate:-16px 0;transition:opacity .4s,translate .5s var(--masuk)}.jejak:global(.ada){opacity:1;translate:none}
+  .jejak li{display:flex;align-items:center;gap:12px;text-shadow:0 1px 12px rgb(0 0 0/.6)}.jejak li::before{content:"";width:34px;height:3px;background:#fff;transform:scaleX(.3);transform-origin:0;opacity:.6;transition:transform .5s var(--masuk),opacity .3s}.jejak li:global(.kini)::before{transform:none;opacity:1}
   .tumpuk::after{content:"";position:absolute;z-index:3;inset:60% 40% 0 0;background:radial-gradient(100% 100% at 0 100%,rgb(12 22 18/.6),transparent);pointer-events:none}
 }
 .kt{display:inline-block;overflow:clip;overflow-clip-margin:.12em;padding-bottom:.08em;margin-bottom:-.08em}.kt span{display:inline-block}
@@ -80,10 +80,10 @@ h3{font:400 clamp(25px,2.2vw,34px)/1.16 "Young Serif",serif;letter-spacing:-.01e
 </style>
 <script>
 // Foto di kanan mengikuti bagian yang sedang dibaca.
-const $ = (s: string) => [...document.querySelectorAll<HTMLElement>(s)], foto = $(".ft"), langkah = $(".langkah"), garis = $(".garis")[0];
+const $ = (s: string) => [...document.querySelectorAll<HTMLElement>(s)], foto = $(".ft"), langkah = $(".langkah"), jejak = $(".jejak")[0];
 function tampil(kunci: string) {
   langkah.forEach((l) => l.classList.toggle("redup", l.dataset.foto !== kunci));
-  garis.classList.toggle("ada", /^\d$/.test(kunci)); [...garis.children].forEach((g, i) => g.classList.toggle("kini", i === Number(kunci)));
+  jejak.classList.toggle("ada", /^\d$/.test(kunci)); [...jejak.children].forEach((g, i) => g.classList.toggle("kini", i === Number(kunci)));
   const baru = foto.find((f) => f.dataset.f === kunci)!, lama = foto.find((f) => f.classList.contains("ada"))!;
   if (baru === lama) return;
   foto.forEach((f) => { f.classList.remove("lalu"); f.style.zIndex = ""; });
