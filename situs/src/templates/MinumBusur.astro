@@ -1,0 +1,83 @@
+---
+import "@fontsource/bagel-fat-one/latin-400.css";
+import "@fontsource-variable/nunito";
+import Foto from "../layouts/Foto.astro";
+import Peta from "../layouts/Peta.astro";
+import Bilah from "../layouts/Bilah.astro";
+const { nama } = Astro.props;
+const rasa = [
+  { n: "Matcha susu", b: "Matcha", k: "Matcha dikocok tangan, susu segar, manisnya tipis.", g: "matcha", w: 401, t: 701, c: "#C3D97E", d: "#1F3310" },
+  { n: "Kopi pandan", b: "Pandan", k: "Kopi susu dengan sirup pandan yang kami rebus sendiri.", g: "es-kopi", w: 452, t: 1464, c: "#EBC79A", d: "#3B1C0A" },
+  { n: "Stroberi kental", b: "Stroberi", k: "Stroberi Pagaralam diblender utuh dengan yoghurt.", g: "stroberi", w: 560, t: 625, c: "#F8B4C1", d: "#5B0E25" },
+  { n: "Jeruk peras", b: "Jeruk", k: "Tiga jeruk per gelas. Tanpa air, tanpa gula tambahan.", g: "jeruk", w: 671, t: 578, c: "#FFC544", d: "#5A2500" },
+];
+const kedai = [{ n: "Alun-alun", a: "Jalan Contoh 4, Pagaralam", j: "Tiap hari 10.00–22.00", d: "Alun-alun" }, { n: "Depan kampus", a: "Jalan Contoh 88, Pagaralam", j: "Senin–Sabtu 09.00–21.00", d: "Kampus" }];
+const alasan = [["minum-stroberi", "Smoothie stroberi dengan potongan buah segar", "Buahnya dipotong hari itu", "Stroberi datang dari kebun di Pagaralam setiap pagi. Kalau habis, menunya kami coret."], ["minum-jeruk", "Segelas perasan jeruk dengan jeruk dan lemon", "Tidak ada sirup di rak kami", "Manisnya dari buah. Mau lebih manis, bilang saja, gulanya kami taruh di samping."], ["minum-matcha", "Matcha susu dingin di meja merah muda", "Dibuat setelah kamu pesan", "Tunggunya sekitar empat menit. Tidak ada gelas yang sudah terisi dari pagi."]];
+const lain = [["Teh tarik", "berbusa, tidak terlalu manis"], ["Cokelat jahe", "hangatnya terasa di leher"], ["Lemon serai", "asam dulu, wangi belakangan"], ["Kopi susu aren", "gulanya dari pohon tetangga"], ["Susu kurma", "manis tanpa gula"], ["Yakult leci", "asam segar, disukai anak-anak"]];
+---
+<div class="mb" style={`--c:${rasa[0].c};--d:${rasa[0].d}`}>
+  <header><b data-nama>{nama}</b><nav aria-label="Utama"><a href="#cerita">Cerita</a><a href="#menu">Rasa lain</a><a href="#lokasi">Kedai</a></nav></header>
+  <main>
+    <section class="awal" data-gulir="keluar" aria-roledescription="korsel" aria-label="Pilih rasa">
+      <h1>Kedai minuman buah dan susu di Pagaralam. Dua kedai, tanpa sirup pabrik.</h1>
+      <p class="besar" aria-hidden="true">{rasa.map((r, i) => <span class:list={[!i && "ada"]}>{r.b}</span>)}</p>
+      <div class="roda" aria-hidden="true">{rasa.map((r, i) => <div class="gelas" data-pos={[0, 1, -2, -1][i]}><img class="lepas" src={`/foto/lepas/${r.g}.webp`} width={r.w} height={r.t} alt="" fetchpriority={i ? "low" : "high"}></div>)}</div>
+      <div class="ket">{rasa.map((r, i) => <div hidden={i > 0}><h2>{r.n}</h2><p>{r.k}</p></div>)}</div>
+      <div class="pesan"><button type="button" class="cta" id="kirim" data-wa="">Tanya di WhatsApp</button><a href="#lokasi">Cari kedai</a></div>
+      <div class="rasa" role="group" aria-label="Rasa">{rasa.map((r, i) => <button type="button" aria-pressed={i ? "false" : "true"} data-n={r.n} data-c={r.c} data-d={r.d}>{r.b}</button>)}</div>
+    </section>
+    <section id="cerita" class="cerita"><h2>Gelasnya sederhana, isinya yang kami jaga</h2>{alasan.map(([f, alt, a, b]) => <article data-muncul><figure><Foto f={f} alt={alt} ukuran="(min-width:900px) 30vw, 100vw" /></figure><h3>{a}</h3><p>{b}</p></article>)}</section>
+    <section class="ulas" data-gulir aria-label="Kata pelanggan"><blockquote><p>Anak saya hafal hari stroberi datang.</p><footer>Wulan, kedai alun-alun</footer></blockquote><blockquote><p>Saya kira pandan cuma cocok untuk kue.</p><footer>Rio, kedai kampus</footer></blockquote><p class="ket-contoh">Ulasan contoh. Di website sungguhan, isinya dari pelangganmu.</p></section>
+    <section id="menu" class="menu"><h2>Bukan pencinta buah? Tenang</h2><ul>{lain.map(([n, h]) => <li data-muncul><span>{n}</span><span>{h}</span></li>)}</ul></section>
+    <section id="lokasi" class="kedai"><h2>Dua kedai, satu resep</h2><div>{kedai.map((k, i) => <article><Peta jalan={k.a.split(",")[0]} dekat={k.d} balik={i > 0} /><h3>{k.n}</h3><p>{k.a}<br>{k.j}</p><p class="aksi"><button type="button" class="cta" data-peta={k.a} aria-label={`Petunjuk arah ke kedai ${k.n}`}>Petunjuk arah</button><button type="button" class="tel" data-telp aria-label={`Telepon kedai ${k.n}`}>Telepon</button></p></article>)}</div></section>
+  </main>
+  <footer><b data-nama>{nama}</b><span>Pesan untuk acara, paling lambat sehari sebelumnya</span><a href="https://www.instagram.com/" rel="noreferrer">Instagram</a></footer>
+  <Bilah wa="Halo, saya mau tanya menu hari ini." />
+</div>
+<style>
+.mb{background:var(--c);color:var(--d);font:400 18px/1.5 "Nunito Variable",sans-serif;transition:background-color .8s,color .8s;--bilah-t:var(--d);--bilah-u:var(--d);--pin:var(--d);--sudut-peta:20px}
+.mb :focus-visible{outline:3px solid var(--d);outline-offset:3px}
+.mb>header{display:flex;align-items:center;gap:24px;padding:16px 20px}header b{margin-right:auto;font:400 24px/1.1 "Bagel Fat One",sans-serif}
+header nav{display:flex;gap:18px}header nav a{text-decoration:none;font-weight:600;padding-block:10px}header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+h2,.besar{font-family:"Bagel Fat One",sans-serif;font-weight:400;line-height:1}
+.awal{position:relative;height:max(600px,calc(100svh - var(--kepala,166px)));max-height:1000px;overflow:clip;display:grid;grid-template-rows:auto auto 1fr auto auto;padding:0 20px 28px}
+h1{font-size:19px;font-weight:600;line-height:1.35;max-width:19em;position:relative;z-index:3}
+.besar{position:absolute;inset:auto 0 auto;top:20%;text-align:center;font-size:30vw;letter-spacing:-.04em;color:#fff;height:1em;translate:calc(var(--mx,0)*-20px) calc(var(--p,0)*40%)}
+.besar span{position:absolute;inset:0;transform:translateY(60%) scale(.8);opacity:0;transition:transform .8s var(--masuk),opacity .3s}.besar .ada{transform:none;opacity:1;transition-delay:.12s}
+/* Gelas menempel di roda besar yang porosnya di bawah layar. */
+.roda{position:absolute;inset:20% 0 0;translate:calc(var(--mx,0)*14px) calc(var(--p,0)*-6%);pointer-events:none}
+.gelas{position:absolute;left:50%;top:4%;width:min(74vw,46svh);height:min(43%,380px);margin-left:calc(min(74vw,46svh)/-2);transform-origin:50% 330%;transition:transform 1s var(--sapu),opacity .5s}.gelas img{transition:transform 1s var(--sapu)}
+.gelas[data-pos="0"]{z-index:2}.gelas[data-pos="-1"]{transform:rotate(-25deg)}.gelas[data-pos="1"]{transform:rotate(25deg)}.gelas[data-pos="-2"]{transform:rotate(-50deg);opacity:0}.gelas:global(.loncat){transition:none;transform:rotate(50deg);opacity:0}.gelas:not([data-pos="0"]) img{transform:scale(.6)}
+.ket{grid-row:4;position:relative;z-index:3}.ket h2{font-size:clamp(34px,4vw,60px)}.ket p{margin-top:8px;max-width:22em}.ket>div:not([hidden]){animation:naik .5s var(--masuk)}
+.pesan{grid-row:5;position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px}.pesan a,.tel{border:0;background:none;padding:12px 0;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.cta{min-height:56px;padding:0 30px;border:0;border-radius:99px;background:var(--d);color:#fff;font-weight:700;transition:background-color .3s,color .3s,scale .12s}.cta:hover{background:#fff;color:var(--d)}.cta:active{scale:.96}
+.rasa{grid-row:2;position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}.rasa button{border:0;background:linear-gradient(var(--d) 0 0) 0 100%/0 3px no-repeat;padding:11px 0;font-weight:600;transition:background-size .4s var(--sapu)}.rasa button:hover{background-size:40% 3px}.rasa [aria-pressed=true]{background-size:100% 3px}
+
+.menu,.kedai,.cerita,.ulas{padding:72px 20px;overflow:clip}.menu,.cerita{background:#fff}.cerita{display:grid;gap:40px}.cerita figure{height:min(100vw,440px);border-radius:28px;overflow:hidden;transition:border-radius .7s var(--masuk)}.cerita figure :global(img){transition:transform .9s var(--masuk)}@media (hover:hover){.cerita figure:hover{border-radius:50%}.cerita figure:hover :global(img){transform:scale(1.08)}li{transition:padding .4s var(--masuk)}li:hover{padding-inline:18px}}.cerita h3{margin-top:22px}
+blockquote{margin:0 0 40px;translate:calc((.5 - var(--p,.5))*12vw)}blockquote+blockquote{margin-left:auto;width:fit-content;translate:calc((var(--p,.5) - .5)*12vw)}blockquote p{font:400 clamp(40px,6.4vw,104px)/1.02 "Bagel Fat One",sans-serif;max-width:10em}blockquote footer{padding:0;margin-top:18px;background:none;color:inherit}.menu>p{margin-top:20px}.aksi{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}article .aksi{margin-top:18px}h2{font-size:clamp(40px,6vw,96px)}
+ul{margin-top:32px}li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:2px solid var(--d);padding:16px 0}li span:first-child{font-weight:600;font-size:clamp(20px,2vw,27px)}
+.kedai div{display:grid;gap:44px;margin-top:32px}.kedai h3{margin-top:22px}h3{font:400 30px/1.1 "Bagel Fat One",sans-serif}article p{margin-top:8px}
+.mb>footer{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;padding:28px 20px;background:var(--d);color:#fff}footer a{padding-block:10px}footer b{margin-right:auto}
+@media (min-width:900px){.mb{--kepala:76px}.mb>header{padding:22px 48px}.awal{padding:0 48px 56px;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto}h1{font-size:22px}
+.besar{top:6%;font-size:min(25vw,48svh)}.roda{inset:0}.gelas{top:13%;width:min(38vw,70svh);margin-left:calc(min(38vw,70svh)/-2);height:80%}
+.gelas{transform-origin:50% 500%}.gelas[data-pos="-1"]{transform:rotate(-14.5deg)}.gelas[data-pos="1"]{transform:rotate(14.5deg)}.gelas[data-pos="-2"]{transform:rotate(-30deg)}.gelas:global(.loncat){transform:rotate(30deg)}.ket{grid-area:3/1;align-self:end}.pesan{grid-area:3/2;justify-self:end;align-self:end;margin:0}.rasa{grid-area:1/2;justify-self:end;align-self:start;gap:4px 32px;margin:-10px 0 0}.rasa button{font-size:20px}
+.menu,.kedai,.cerita,.ulas{padding:120px 48px}.cerita{grid-template-columns:repeat(3,1fr);gap:64px 40px}.cerita h2{grid-column:1/-1;max-width:11em}.cerita figure{height:36vw;max-height:560px}.menu ul{columns:2;column-gap:64px;margin-top:56px}li{break-inside:avoid}.kedai div{grid-template-columns:1fr 1fr;gap:48px;margin-top:56px}.mb>footer{padding:32px 48px}}
+@media (prefers-reduced-motion:no-preference){.gelas[data-pos="0"] img{animation:apung 4.5s ease-in-out infinite}.roda{animation:putarmasuk 1.2s var(--masuk) backwards}}@keyframes apung{50%{translate:0 -14px;rotate:1.6deg}}@keyframes putarmasuk{from{transform:translateY(80%) rotate(-24deg)}}
+</style>
+<script>
+const $ = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
+const akar = $(".mb")[0], tombol = $(".rasa button"), gelas = $(".gelas"), kata = $(".besar span"), ket = $(".ket>div"), N = gelas.length; let kini = 0;
+const susun = () => { $("#kirim")[0].dataset.wa = `Halo, ${tombol[kini].dataset.n!.toLowerCase()} masih ada hari ini?`; };
+function pilih(i: number) {
+  kini = (i + N) % N; tombol.forEach((b, k) => b.setAttribute("aria-pressed", String(k === kini))); kata.forEach((k, x) => k.classList.toggle("ada", x === kini)); ket.forEach((k, x) => { k.hidden = x !== kini; });
+  gelas.forEach((g, k) => { const pos = ((k - kini + N + 2) % N) - 2; if (g.dataset.pos === "-2" && pos === 1) { g.classList.add("loncat"); void g.offsetWidth; g.classList.remove("loncat"); } g.dataset.pos = String(pos); });
+  akar.style.setProperty("--c", tombol[kini].dataset.c!); akar.style.setProperty("--d", tombol[kini].dataset.d!); susun();
+}
+// Rasa berganti sendiri sampai pengunjung memilih.
+let jam = 0; const henti = () => clearInterval(jam);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) jam = window.setInterval(() => { if (!document.hidden && scrollY < innerHeight / 2 && !document.querySelector(".awal:focus-within")) pilih(kini + 1); }, 3800);
+tombol.forEach((b, i) => b.addEventListener("click", () => { henti(); pilih(i); }));
+let x0 = 0, y0 = 0; const awal = $(".awal")[0]; awal.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+awal.addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50 && Math.abs(d) > Math.abs(e.changedTouches[0].clientY - y0)) { henti(); pilih(kini + (d < 0 ? 1 : -1)); } });
+susun();
+</script>

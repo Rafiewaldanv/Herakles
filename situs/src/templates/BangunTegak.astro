@@ -1,0 +1,91 @@
+---
+import "@fontsource-variable/archivo";
+import "@fontsource-variable/public-sans";
+import Foto from "../layouts/Foto.astro";
+const { nama } = Astro.props;
+const menu = [["#beranda", "Beranda"], ["#profil", "Tentang"], ["#layanan", "Layanan"], ["#proyek", "Proyek"], ["#kontak", "Kontak"]];
+const layanan = [
+  { n: "Gudang dan pabrik", i: "Bangunan bentang lebar dengan sedikit kolom, supaya alur barang dan alat berat tidak terhalang.", u: "Pemilik pabrik, pengelola gudang, dan pengembang kawasan industri", l: ["Gambar kerja dan hitungan struktur", "Fabrikasi di bengkel sendiri", "Pemasangan rangka, atap, dan dinding"] },
+  { n: "Gedung bertingkat", i: "Rangka baja untuk gedung dua sampai delapan lantai, dikerjakan bersama arsitek dan kontraktor utama.", u: "Kontraktor utama, sekolah, dan rumah sakit", l: ["Penyesuaian gambar arsitek", "Kolom, balok, dan pelat lantai", "Pemeriksaan sambungan tiap lantai"] },
+  { n: "Rangka khusus", i: "Jembatan orang, kanopi besar, dan dudukan mesin yang ukurannya tidak ada di katalog.", u: "Pengelola fasilitas umum dan tim teknik pabrik", l: ["Pengukuran lokasi", "Uji rakit di bengkel", "Pemasangan di luar jam kerja"] },
+  { n: "Perawatan struktur", i: "Pemeriksaan bangunan baja yang sudah berdiri, termasuk karat, baut kendur, dan lendutan.", u: "Pemilik bangunan yang berumur lebih dari lima tahun", l: ["Pemeriksaan di tempat", "Laporan foto dan urutan perbaikan", "Penguatan dan pengecatan ulang"] },
+];
+const proyek = [
+  { n: "Gudang distribusi Cikupa", f: "proyek-baja", a: "Rangka baja bangunan bentang lebar", d: [["Lokasi", "Kabupaten Tangerang"], ["Tahun", "2025"], ["Lingkup", "Struktur, atap, dan dinding"], ["Hasil", "Selesai 26 minggu, tanpa kolom di tengah ruang"]] },
+  { n: "Gedung kantor Karawaci", f: "proyek-gedung", a: "Gedung bertingkat dilihat dari bawah", d: [["Lokasi", "Kota Tangerang"], ["Tahun", "2024"], ["Lingkup", "Rangka enam lantai"], ["Hasil", "Pemasangan malam hari, jalan depan tetap dibuka"]] },
+  { n: "Perluasan pabrik Balaraja", f: "proyek-derek", a: "Derek di atas proyek bangunan", d: [["Lokasi", "Kabupaten Tangerang"], ["Tahun", "2023"], ["Lingkup", "Sambungan ke bangunan lama"], ["Hasil", "Produksi berjalan selama pekerjaan berlangsung"]] },
+];
+const klien = [["Sinar Logam", "M4 24 14 6l10 18z"], ["Karya Gudang", "M4 12 14 5l10 7v12H4z"], ["Tirta Pangan", "M14 4c6 8 8 11 8 14a8 8 0 0 1-16 0c0-3 2-6 8-14z"], ["Poros Niaga", "M14 4a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"], ["Graha Medika", "M10 4h8v6h6v8h-6v6h-8v-6H4v-8h6z"], ["Lintas Cargo", "M4 6h9l11 8-11 8H4l8-8z"]];
+---
+<div class="bt" id="beranda">
+  <header><div class="isi"><b data-nama>{nama}</b><nav aria-label="Utama">{menu.map(([h, n]) => <a href={h}>{n}</a>)}</nav><a class="cta" href="#kontak">Minta Proposal</a><button type="button" class="buka" aria-expanded="false" aria-controls="menu">Menu</button></div><nav id="menu" aria-label="Menu ponsel" hidden>{menu.map(([h, n]) => <a href={h}>{n}</a>)}</nav></header>
+  <main>
+    <section class="awal"><div><h1>Struktur baja untuk pabrik, gudang, dan gedung</h1><p>Kami menghitung, membuat, dan memasang sendiri, sehingga satu pihak bertanggung jawab dari gambar sampai serah terima.</p><div class="dua"><a class="cta" href="#kontak">Bicarakan proyek Anda</a><a class="taut" href="#proyek">Lihat proyek</a></div></div><figure><Foto f="proyek-pekerja" alt="Pekerja memasang rangka baja" segera ukuran="(min-width:1000px) 58vw, 100vw" /></figure></section>
+    <section class="ringkas" aria-label="Ringkasan perusahaan" data-gulir><svg class="rangka" viewBox="0 0 1440 60" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M0 58H1440M0 2H1440M0 58L45 2L90 58M90 58L135 2L180 58M180 58L225 2L270 58M270 58L315 2L360 58M360 58L405 2L450 58M450 58L495 2L540 58M540 58L585 2L630 58M630 58L675 2L720 58M720 58L765 2L810 58M810 58L855 2L900 58M900 58L945 2L990 58M990 58L1035 2L1080 58M1080 58L1125 2L1170 58M1170 58L1215 2L1260 58M1260 58L1305 2L1350 58M1350 58L1395 2L1440 58" /></svg><dl><div><dt>Berdiri</dt><dd>2009</dd></div><div><dt>Proyek selesai</dt><dd>140</dd></div><div><dt>Wilayah kerja</dt><dd>11 provinsi</dd></div><div><dt>Acuan mutu</dt><dd>SNI 1729:2020</dd></div></dl><p class="ket-contoh">Angka contoh</p></section>
+
+    <section id="profil" class="profil"><h2>Dimulai dari bengkel las di Jatiuwung</h2><div class="cerita" data-muncul><p>Perusahaan ini berdiri tahun 2009 dengan sebelas orang dan satu pesanan kanopi pabrik. Bengkelnya kini seluas 6.000 meter persegi, tetapi cara kerjanya sama: yang menghitung ikut melihat pemasangan.</p>
+      <dl><div><dt>Visi</dt><dd>Menjadi rekan struktur baja yang paling mudah diperiksa pekerjaannya.</dd></div><div><dt>Misi</dt><dd>Menyerahkan bangunan yang sesuai hitungan, disertai catatan lengkap setiap tahapnya.</dd></div><div><dt>Yang kami jaga</dt><dd>Keselamatan sebelum jadwal, dan kabar buruk disampaikan di hari yang sama.</dd></div></dl></div></section>
+
+    <section id="layanan" class="layanan"><h2>Layanan</h2>
+      <div class="tab" role="tablist" aria-label="Jenis layanan"><i aria-hidden="true"></i>{layanan.map((x, i) => <button type="button" role="tab" id={`t${i}`} aria-controls={`p${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i ? -1 : 0}>{x.n}</button>)}</div>
+      {layanan.map((x, i) => <div class="panel" role="tabpanel" id={`p${i}`} aria-labelledby={`t${i}`} hidden={i > 0}><div><h3>{x.n}</h3><p>{x.i}</p></div><div><h4>Yang dikerjakan</h4><ul>{x.l.map((l) => <li>{l}</li>)}</ul></div><div><h4>Biasanya dipakai oleh</h4><p>{x.u}</p></div></div>)}</section>
+
+    <section id="proyek" class="proyek"><h2>Proyek pilihan</h2>{proyek.map((x) => <article data-muncul><figure><Foto f={x.f} alt={x.a} ukuran="(min-width:1000px) 56vw, 100vw" /></figure><div><h3>{x.n}</h3><dl>{x.d.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></article>)}<p class="ket-contoh">Proyek contoh</p></section>
+
+    <section class="legal"><div><h2>Legalitas dan sertifikat</h2><p>Salinan dokumen kami lampirkan di setiap proposal.</p></div><ul><li><b>Nomor Induk Berusaha</b><span>Berlaku selama perusahaan berjalan</span></li><li><b>Sertifikat Badan Usaha Jasa Konstruksi</b><span>Pekerjaan struktur baja</span></li><li><b>ISO 9001:2015</b><span>Sistem manajemen mutu</span></li><li><b>SMK3</b><span>Keselamatan dan kesehatan kerja</span></li></ul>
+      <div class="klien"><div class="jalur">{[0, 1].map((k) => <ul aria-hidden={k ? "true" : undefined} aria-label={k ? undefined : "Klien"}>{klien.map(([n, d]) => <li><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d={d} /></svg>{n}</li>)}</ul>)}</div></div><p class="ket-contoh">Sertifikat dan nama klien contoh</p></section>
+
+    <section id="kontak" class="kontak"><div><h2>Mulai dari percakapan singkat</h2><p>Ceritakan kebutuhannya. Tim teknik kami membalas di hari kerja berikutnya.</p><dl><div><dt>Kantor dan bengkel</dt><dd>Jalan Industri Raya 18, Jatiuwung, Tangerang</dd></div><div><dt>Jam kerja</dt><dd>Senin sampai Jumat, 08.00 sampai 17.00</dd></div><div><dt>Email</dt><dd>proyek@wastu.example</dd></div><div><dt>Telepon dan WhatsApp</dt><dd>(021) 555 0118</dd></div></dl></div>
+      <form><label>Nama<input name="n" required maxlength="40" autocomplete="name"></label><label>Perusahaan<input name="p" maxlength="60" autocomplete="organization"></label><label>Kebutuhan<select name="k">{layanan.map((x) => <option>{x.n}</option>)}</select></label><label>Lokasi dan gambaran proyek<textarea name="c" rows="4" maxlength="400" required></textarea></label><button class="cta" data-wa="">Kirim permintaan</button></form></section>
+  </main>
+  <footer class="kaki"><b data-nama>{nama}</b><span>Konstruksi baja sejak 2009</span></footer>
+</div>
+<style is:global>@property --r{syntax:"<percentage>";inherits:false;initial-value:100%}</style>
+<style>
+.bt{--n:#14283F;--s:#55657A;--g:#ECEAE6;--a:#2C6CA6;--ln:#CFCDC8;background:#fff;color:var(--n);font:400 16px/1.65 "Public Sans Variable",sans-serif}
+.bt :focus-visible{outline:3px solid var(--a);outline-offset:3px}section[id]{scroll-margin-top:68px}
+h1,h2,h3,header b,.kaki b{font-family:"Archivo Variable",sans-serif;font-weight:650;letter-spacing:-.018em;line-height:1.18}h1{font-size:clamp(1.9rem,3.5vw,3.1rem)}h2{font-size:clamp(1.6rem,2.5vw,2.25rem)}h3{margin:0;font-size:22px}h4{margin:0 0 8px;font-size:15px;font-weight:600}p{max-width:64ch}
+/* Bilah atas menyusut sendiri: bantalan atasnya ikut tergulung karena top bernilai negatif. */
+header{position:sticky;top:-16px;z-index:10;background:#fff;border-bottom:1px solid var(--ln)}.isi{display:flex;align-items:center;gap:12px 28px;padding:24px 20px 8px;min-height:84px}header b{margin-right:auto;font-size:18px;min-width:0}header nav a{text-decoration:none;padding-block:12px}.isi nav,.isi .cta{display:none}
+.buka{min-height:46px;padding:0 0 0 14px;border:0;background:none;font-weight:600}#menu:not([hidden]){display:grid;padding:0 20px 16px}#menu a{border-top:1px solid var(--ln)}
+.cta{display:inline-grid;place-items:center;min-height:50px;padding:0 24px;border:0;border-radius:4px;background:var(--n);color:#fff;font-weight:600;text-decoration:none;transition:background-color .2s,transform .14s var(--masuk)}.cta:hover{background:var(--a)}.cta:active{transform:scale(.98)}
+.awal{display:grid;background:var(--g)}.awal>div{padding:48px 20px 40px}.awal p{margin:18px 0 28px;font-size:17px;max-width:34em}.dua{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}.taut{padding-block:12px;font-weight:600;text-underline-offset:6px;text-decoration-thickness:1px}.taut:hover{color:var(--a)}.awal figure{aspect-ratio:4/3}
+.ringkas{background:var(--n);color:#fff;padding:32px 20px 24px}/* Rangka baja tersambung dari kiri saat digulir. */
+.rangka{display:block;width:calc(100% + 40px);height:60px;margin:-8px -20px 28px;fill:none;stroke:#7FA9D0;stroke-width:2.5;clip-path:inset(0 calc((1 - min(1,var(--p,1)*2.4))*100%) 0 0)}
+.ringkas dl{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px}.ringkas dt{font-size:14px;color:#C4CEDA}.ringkas dd{font:600 clamp(22px,2.2vw,30px)/1.2 "Archivo Variable",sans-serif;font-variant-numeric:tabular-nums}.ringkas .ket-contoh{margin-top:18px}
+.profil,.layanan,.proyek,.legal,.kontak{padding:72px 20px}.profil{display:grid;gap:28px}.cerita{display:grid;gap:36px}.cerita>p{font-size:18px}.cerita dl{display:grid;gap:22px}dt{font-weight:600}.cerita dd{color:#3C4C60}
+.layanan{background:var(--g)}.tab{position:relative;display:flex;gap:0;margin:28px -20px 0;padding-inline:20px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #B9BABB}.tab button{flex:none;min-height:54px;padding:0 18px 0 0;margin-right:14px;border:0;background:none;font-weight:600;color:var(--s);transition:color .2s}.tab [aria-selected=true],.tab button:hover{color:var(--n)}.tab i{position:absolute;left:0;bottom:0;width:100px;height:3px;background:var(--a);transform-origin:0 50%;transform:translateX(calc(var(--x,20)*1px)) scaleX(calc(var(--w,140)/100));transition:transform .32s cubic-bezier(.65,0,.35,1)}
+.panel:not([hidden]){display:grid;gap:26px;padding-top:32px}.panel h3{margin-bottom:10px}.panel li{padding-block:8px;border-top:1px solid #C9C8C4}
+article{display:grid;gap:20px;margin-top:40px}article figure{aspect-ratio:3/2;margin-inline:-20px}/* Foto proyek terpasang per bentang, seperti kolom baja. */
+article figure{--r:100%;mask:linear-gradient(90deg,#000 var(--r),transparent 0) 0 0/calc(100%/7 + 1px) 100%}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){article figure{animation:pasang linear both;animation-timeline:view();animation-range:entry 25% cover 44%}}}@keyframes pasang{from{--r:0%}to{--r:100%}}
+@media (hover:hover){article figure :global(img){transition:scale .7s var(--masuk)}article:hover figure :global(img){scale:1.05}}article figure{overflow:clip}
+article dl{margin-top:14px}article dl div{display:grid;grid-template-columns:84px 1fr;gap:16px;padding-block:10px;border-top:1px solid var(--ln)}article dt{font-weight:400;color:var(--s)}.proyek .ket-contoh{margin-top:28px}
+.legal{border-top:1px solid var(--ln);display:grid;gap:28px}.legal>div>p{margin-top:10px}.legal>ul li{display:grid;padding-block:14px;border-top:1px solid var(--ln)}.legal>ul span{color:var(--s)}
+.klien{overflow:hidden;margin:20px -20px 0;color:var(--s)}.jalur{display:flex;width:max-content}.jalur ul{display:flex}.jalur li{display:flex;align-items:center;gap:10px;margin-right:56px;font:600 18px/1.2 "Archivo Variable",sans-serif;white-space:nowrap}
+.kontak{background:var(--n);color:#fff;display:grid;gap:44px}.kontak :focus-visible{outline-color:#fff}.kontak p{margin:12px 0 28px}.kontak dl{display:grid;gap:16px}.kontak dt{font-weight:400;color:#C4CEDA;font-size:15px}
+form{display:grid;gap:18px;background:#fff;color:var(--n);padding:24px 20px;border-radius:4px;align-content:start}form :focus-visible{outline-color:var(--a)}label{display:grid;gap:6px;font-weight:600;min-width:0}input,select,textarea{width:100%;min-width:0;min-height:50px;padding:11px 12px;border:1px solid #77859A;border-radius:4px;background:#fff;font-weight:400;font-size:16px}
+.kaki{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;padding:24px 20px}
+@media (min-width:1000px){.isi{padding:24px 48px 8px}.isi nav{display:flex;gap:28px}.isi .cta{display:grid;min-height:46px}.isi nav a{transition:color .18s}.isi nav a:hover{color:var(--a)}.buka,#menu{display:none!important}
+.awal{grid-template-columns:5fr 7fr}.awal>div{padding:72px 48px;align-self:center}.awal figure{aspect-ratio:auto;height:clamp(460px,66svh,680px)}
+.ringkas{padding:36px 48px 24px}.ringkas dl{grid-template-columns:repeat(4,1fr)}
+.profil,.layanan,.proyek,.legal,.kontak{padding:112px 48px}.profil{grid-template-columns:4fr 8fr;gap:48px}.cerita>p{font-size:21px;line-height:1.55;max-width:60ch}.cerita dl{grid-template-columns:repeat(3,1fr);gap:32px}
+.tab{margin-inline:0;padding:0}.tab button{padding-right:0;margin-right:36px}.panel:not([hidden]){grid-template-columns:5fr 4fr 3fr;gap:48px;padding-top:44px;min-height:250px}.panel h3{font-size:26px}
+article{grid-template-columns:repeat(12,1fr);gap:24px;align-items:center;margin-top:56px}article figure{grid-column:1/8;margin:0;aspect-ratio:16/10}article>div{grid-column:9/13}article:nth-of-type(even) figure{grid-column:6/13;order:1}article:nth-of-type(even)>div{grid-column:1/5}
+.legal{grid-template-columns:4fr 8fr;gap:48px}.legal>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.klien,.legal .ket-contoh{grid-column:1/-1}.klien{margin:16px -48px 0}.jalur li{margin-right:88px}.kontak{grid-template-columns:5fr 6fr;gap:9%}form{padding:36px}.kaki{padding:28px 48px}}
+@media (prefers-reduced-motion:no-preference){.jalur{animation:jalan 48s linear infinite}.klien:hover .jalur{animation-play-state:paused}.panel:not([hidden])>div{animation:tampil .28s var(--masuk)}}
+@media (prefers-reduced-motion:reduce){.jalur{width:auto}.jalur ul{flex-wrap:wrap;gap:16px 0;padding-inline:20px}.jalur ul+ul{display:none}}
+@keyframes jalan{to{transform:translateX(-50%)}}@keyframes tampil{from{opacity:0;transform:translateY(8px)}}
+</style>
+<script>
+const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!, daftar = $(".tab"), tab = [...daftar.querySelectorAll<HTMLElement>("[role=tab]")];
+const garis = () => { const t = tab.find((x) => x.ariaSelected === "true")!; daftar.style.setProperty("--x", String(t.offsetLeft)); daftar.style.setProperty("--w", String(t.offsetWidth - parseFloat(getComputedStyle(t).paddingRight))); };
+const pilih = (i: number, fokus = false) => { tab.forEach((t, k) => { t.ariaSelected = String(k === i); t.tabIndex = k === i ? 0 : -1; $(`#p${k}`).hidden = k !== i; }); garis(); if (fokus) tab[i].focus({ preventScroll: true }); daftar.scrollTo({ left: tab[i].offsetLeft - 20, behavior: "smooth" }); };
+tab.forEach((t, i) => t.addEventListener("click", () => pilih(i)));
+daftar.addEventListener("keydown", (e) => { const i = tab.indexOf(document.activeElement as HTMLElement), k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tab.length - 1 }[e.key]; if (k !== undefined) { e.preventDefault(); pilih((k + tab.length) % tab.length, true); } });
+new ResizeObserver(garis).observe(daftar); document.fonts.ready.then(garis);
+const b = $(".buka"), m = $("#menu"), buka = (v: boolean) => { m.hidden = !v; b.ariaExpanded = String(v); b.textContent = v ? "Tutup" : "Menu"; };
+b.addEventListener("click", () => buka(!!m.hidden)); m.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) buka(false); }); addEventListener("keydown", (e) => { if (e.key === "Escape" && !m.hidden) { buka(false); b.focus(); } });
+const f = $<HTMLFormElement>("form"), kirim = f.querySelector<HTMLElement>(".cta")!; f.addEventListener("submit", (e) => e.preventDefault());
+kirim.addEventListener("click", (e) => { if (!f.checkValidity()) { e.preventDefault(); e.stopPropagation(); f.reportValidity(); return; } const x = new FormData(f); kirim.dataset.wa = `Halo, saya ingin meminta proposal.\nNama: ${x.get("n")}\nPerusahaan: ${x.get("p") || "-"}\nKebutuhan: ${x.get("k")}\nGambaran: ${x.get("c")}`; });
+</script>

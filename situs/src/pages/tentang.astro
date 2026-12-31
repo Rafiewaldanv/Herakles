@@ -1,0 +1,45 @@
+---
+import Situs from "../layouts/Situs.astro";
+import Tombol from "../layouts/Tombol.astro";
+import { pemilik } from "../data/bisnis";
+const baris = [
+  ["vila-kabut", "interior-lapis", "lapangan-jam", "kafe-belah", "bangun-tegak", "foto-pita"],
+  ["portofolio-teks", "dasbor-lapangan", "resto-panggung", "foto-dinding", "minum-busur", "teh-lereng"],
+];
+const pegang = [
+  ["Dua website sekaligus, paling banyak", "Supaya tidak ada yang dikerjakan buru-buru."],
+  ["Datamu tetap milikmu", "Pesan pelanggan masuk ke WhatsApp-mu sendiri."],
+  ["Testimoni menunggu yang asli", "Ulasan di dalam template hanya contoh, dan ditandai begitu."],
+];
+---
+<Situs judul="Tentang" ket={`Herakles didirikan ${pemilik.nama}, ${pemilik.latar}. Satu orang yang mengerjakan websitemu dari chat pertama sampai tayang.`}>
+  <section class="lebar atas"><h1>Satu orang, dari chat pertama sampai tayang</h1></section>
+  <div class="dinding" aria-hidden="true">{baris.map((b) => <div class="jalur">{[0, 1].map(() => <div>{b.map((s) => <img src={`/potret/${s}-hp.webp`} alt="" width="800" height="938" loading="lazy">)}</div>)}</div>)}</div>
+
+  <section class="pita kuning-pita pendiri" aria-labelledby="pendiri"><div class="lebar">
+    <p class="peran">Pendiri Herakles</p>
+    <h2 id="pendiri">{pemilik.nama.split(" ").map((k, i) => <Fragment>{i > 0 && " "}<span class="kata"><span style={`--i:${i}`}>{k}</span></span></Fragment>)}</h2>
+    <div class:list={["bawah", pemilik.foto && "ada-foto"]}>{pemilik.foto && <img class="wajah" src={pemilik.foto} alt={pemilik.nama} width="960" height="1200" loading="lazy">}<p class="besar">{pemilik.latar}. Yang kamu ajak bicara adalah yang membuat websitemu.</p><Tombol>Ngobrol dengan saya</Tombol></div>
+  </div></section>
+
+  <section class="lebar ruang nama"><h2>Herakles mengangkat yang berat</h2><p>Istilah asing, harga yang tidak jelas, bingung mulai dari mana. Bagian itu kami yang angkat. Kamu cukup cerita soal usahamu.</p></section>
+  <ul class="lebar pegang">{pegang.map(([a, b]) => <li class="muncul"><h3>{a}</h3><p>{b}</p></li>)}</ul>
+  <p class="lebar halus"><a href="/privasi/">Kebijakan privasi</a><a href="/kredit/">Kredit foto</a></p>
+</Situs>
+<style>
+.atas{padding-block:48px 40px}.atas h1{max-width:9em}
+/* Potret template berjalan berlawanan arah. */
+.dinding{overflow:hidden;display:grid;gap:14px}.jalur{display:flex;width:max-content}.jalur>div{display:flex;gap:14px;padding-right:14px}
+.dinding img{width:min(62vw,400px);height:auto;aspect-ratio:16/11;object-fit:cover;object-position:0 0;border-radius:var(--r-kartu);box-shadow:inset 0 0 0 1px var(--tipis);transition:transform .5s var(--masuk)}
+.pendiri{margin-top:var(--ruang)}.peran{font-weight:600}
+.pendiri h2{font-size:clamp(76px,11.6vw,176px);line-height:.9;letter-spacing:-.04em;margin:16px 0 0 -.03em}.kata{display:inline-block;overflow:clip;overflow-clip-margin:.02em;padding-bottom:.14em;margin-bottom:-.14em}.kata>span{display:inline-block}
+.bawah{display:grid;gap:28px;justify-items:start;margin-top:32px}.besar{font-size:21px;line-height:1.45;max-width:27em}.wajah{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-kartu)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.pendiri h2{view-timeline:--nama}.kata>span{animation:nama-naik linear both;animation-timeline:--nama;animation-range:entry calc(10% + var(--i)*22%) cover calc(26% + var(--i)*5%)}}}@keyframes nama-naik{from{transform:translateY(105%)}}
+@media (hover:hover){.dinding:hover .jalur{animation-play-state:paused}.dinding img:hover{transform:translateY(-10px)}}
+.halus{display:flex;gap:28px;margin-top:56px;font-size:15px;color:var(--abu)}.halus a{padding-block:12px;text-underline-offset:4px}
+.nama{display:grid;gap:24px}.nama p{font-size:21px;line-height:1.45;max-width:30em}
+.pegang{list-style:none;display:grid;gap:28px;margin-block:56px 0}.pegang li{border-top:3px solid var(--kuning);padding-top:18px}.pegang p{color:var(--abu);margin-top:8px;max-width:24em}
+@media (prefers-reduced-motion:no-preference){.jalur{animation:jalan 60s linear infinite}.jalur:nth-child(2){animation-direction:reverse;animation-duration:75s}}
+@keyframes jalan{to{transform:translateX(-50%)}}
+@media (min-width:900px){.atas{padding-block:80px 64px}.dinding,.jalur>div{gap:20px}.jalur>div{padding-right:20px}.bawah{grid-template-columns:1fr auto;gap:64px;align-items:end;margin-top:48px}.bawah.ada-foto{grid-template-columns:4fr 5fr auto}.besar{font-size:24px}.nama{grid-template-columns:7fr 5fr;gap:64px;align-items:end}.nama p{font-size:23px}.pegang{grid-template-columns:repeat(3,1fr);gap:48px;margin-top:88px}}
+</style>

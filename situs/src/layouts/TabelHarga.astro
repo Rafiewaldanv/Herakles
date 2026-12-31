@@ -1,0 +1,62 @@
+---
+import Tombol from "./Tombol.astro";
+import Ikon from "./Ikon.astro";
+import { paket, banding, rawat, rp, sisaPembukaan, kuotaPembukaan, kuotaPer } from "../data/bisnis";
+import { template, paketMulai } from "../data/template";
+// Satu contoh terbaik per paket. paketMulai menjaga supaya contohnya memang bisa didapat dengan paket itu.
+const contoh = ["vila-kabut", "interior-lapis", "arsitek-indeks"].map((s) => template.find((t) => t.slug === s)!);
+for (const [i, p] of paket.entries()) if (paketMulai(contoh[i]) !== p.nama) throw new Error(`Contoh paket ${p.nama} salah: ${contoh[i].slug}`);
+const promo = sisaPembukaan > 0;
+---
+<div class="harga">
+  {paket.map((p) => (
+    <article class:list={["paket muncul", p.utama && "utama"]}>
+      <h2>{p.nama}{p.utama && <span class="saran">Saran kami</span>}</h2>
+      <p class="untuk">{p.untuk}</p>
+      <p class="angka">{rp(promo ? p.pembukaan : p.biasa)}</p>
+      <p class="biasa">{promo ? `Harga pembukaan. Setelah ${kuotaPembukaan} klien jadi ${rp(p.biasa)}` : "Dibayar sekali untuk tahun pertama"}</p>
+      <p class="kedua"><span>Tahun kedua dan seterusnya</span><b>{rp(p.tahunan)}/tahun</b></p>
+      <ul>{p.daftar.map((d) => <li><Ikon n="centang" />{d}</li>)}</ul>
+      <Tombol isian={{ paket: p.nama }} rupa={p.utama ? "tinta" : "tipis"}>Tanya paket {p.nama}</Tombol>
+    </article>
+  ))}
+</div>
+<p class="catatan">{promo && <>Per {kuotaPer}, harga pembukaan tersisa untuk {sisaPembukaan} klien. </>}Isi website sering berubah? Tambah Rawat {rp(rawat)} per bulan, kami yang ganti. Bisa berhenti kapan saja.</p>
+<table class="banding"><caption>Bandingkan isinya</caption>
+  <thead><tr><td></td>{paket.map((p) => <th scope="col">{p.nama}</th>)}</tr></thead>
+  <tbody>{banding.map(([a, ...b]) => <tr><th scope="row">{a}</th>{b.map((x) => <td>{x === true ? <><Ikon n="centang" /><span class="sembunyi">Ada</span></> : x === false ? <><span aria-hidden="true">·</span><span class="sembunyi">Tidak ada</span></> : x}</td>)}</tr>)}</tbody>
+</table>
+<section class="contoh"><h2>Contoh yang bisa kamu dapat</h2><div>{contoh.map((t, i) => <a href={`/template/${t.slug}/`}><span class="kaca"><img src={`/potret/${t.slug}-hp.webp`} srcset={`/potret/${t.slug}-hp.webp 800w, /potret/${t.slug}.webp 1600w`} sizes="(min-width:900px) 40vw, 92vw" alt="" width="800" height="938" loading="lazy"></span><b>{t.usaha}</b><span class="mulai">Paket {paket[i].nama}</span></a>)}</div></section>
+<style>
+.harga{display:grid;gap:48px;margin-top:40px}
+.paket{padding:28px 0 8px;border-top:3px solid var(--tinta);display:flex;flex-direction:column}
+.utama{background:var(--kuning);border:0;margin-inline:calc(var(--sisi)*-1);padding:32px var(--sisi) 28px}
+h2{font-size:36px}.saran{margin-left:12px;padding:4px 12px;border-radius:99px;background:var(--tinta);color:#fff;font:600 15px/1.4 var(--isi);letter-spacing:0;vertical-align:middle;white-space:nowrap}
+.banding{width:100%;margin-top:64px;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.35}
+caption{text-align:left;font:400 clamp(32px,3vw,44px)/1.05 var(--judul);letter-spacing:-.02em;padding-bottom:20px}
+.banding :is(th,td){padding:14px 6px;border-top:1px solid var(--tipis);text-align:left;vertical-align:top;font-weight:400;overflow-wrap:break-word}.banding thead th{border:0;font-weight:600}.banding thead td{border:0}
+.banding tbody th{padding-left:0;font-weight:500}.banding :is(th,td):nth-child(3){background:var(--krem)}
+.banding th:first-child,.banding thead td:first-child{width:34%}
+
+.untuk{margin-top:8px;color:var(--abu);max-width:22em}
+.angka{font:400 clamp(48px,4.6vw,66px)/1 var(--judul);letter-spacing:-.03em;margin-top:32px;white-space:nowrap}
+.biasa{margin-top:10px;font-size:15px;color:var(--abu)}
+.utama :is(.untuk,.biasa){color:var(--tinta)}
+.kedua{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:24px 0;padding-block:14px;border-block:1px solid var(--tipis);font-size:16px}
+.kedua b{font-weight:600}
+.utama .kedua{border-color:rgb(22 21 46/.3)}
+ul{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:12px}
+li{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}
+li :global(svg){margin-top:3px}
+.paket :global(.tombol){margin-top:auto;justify-content:space-between}
+.catatan{margin-top:28px;max-width:46em}
+/* Saat disorot: layarnya terangkat, isinya bergulir, dan dua contoh lain meredup. */
+.contoh{margin-top:72px}.contoh h2{margin-bottom:24px;font-size:clamp(32px,3vw,44px)}.contoh>div{display:grid;gap:32px}.contoh a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;text-decoration:none;transition:opacity .4s}
+.kaca{grid-column:1/-1;display:block;aspect-ratio:4/3.4;overflow:hidden;container-type:size;border-radius:16px;margin-bottom:12px;box-shadow:0 0 0 1px var(--tipis);transition:translate .6s var(--masuk),box-shadow .6s,border-radius .6s var(--masuk)}.kaca img{display:block;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:top;transition:transform .9s var(--masuk)}
+.contoh b{font-weight:600;font-size:19px;background:linear-gradient(var(--kuning) 0 0) 0 100%/0 3px no-repeat;justify-self:start;padding-bottom:4px;transition:background-size .5s var(--masuk)}.mulai{color:var(--abu);font-size:16px}
+@media (hover:hover){.contoh>div:hover a:not(:hover){opacity:.42}.contoh a:hover .kaca{translate:0 -12px;border-radius:28px;box-shadow:0 0 0 1px var(--tipis),0 28px 56px rgb(22 21 46/.2)}.contoh a:hover b{background-size:100% 3px}.contoh a:hover img{transform:translateY(calc(-100% + 100cqh));transition:transform 3.2s cubic-bezier(.3,0,.4,1)}}
+.contoh a:focus-visible .kaca{translate:0 -12px}
+@media (min-width:900px){.banding{margin-top:104px;font-size:18px}.banding :is(th,td){padding:18px 20px}.contoh{margin-top:112px}.contoh h2{margin-bottom:40px}.contoh>div{grid-template-columns:repeat(3,1fr);gap:32px}}
+@media (min-width:960px){.harga{grid-template-columns:1fr 1.12fr 1fr;align-items:stretch;gap:48px;margin-top:64px}.paket{margin-block:40px}.utama{margin:0;padding:68px 40px 48px;border-radius:var(--r-kartu)}}
+@media (max-width:959px){.utama{order:-1}}
+</style>

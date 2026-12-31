@@ -1,0 +1,81 @@
+---
+import "@fontsource/gloock";
+import "@fontsource-variable/karla";
+import Foto from "../layouts/Foto.astro";
+const { nama } = Astro.props;
+const tempat = [["Jendela", "Paling terang, 2 sampai 4 orang", "kafe-latte", "56% 60%", 4], ["Bar", "Dekat mesin kopi, 1 sampai 2 orang", "kafe-bar", "50% 70%", 2], ["Meja panjang", "Untuk ramai, sampai 8 orang", "kafe-ruang", "30% 96%", 8]];
+---
+<div class="km">
+  <section class="sampul"><p class="nm"><b data-nama>{nama}</b><span>Buka sampai 22.00</span></p><h1>Kursinya kami simpan dulu</h1>
+    <div class="lengkung" role="group" aria-label="Pilih tempat duduk">{tempat.map(([n, k, f], i) => <button type="button" data-duduk={n} style={`--u:${i}`}><span class="jd"><Foto f={f as string} alt="" segera posisi={["56% 50%", "50% 60%", "20% 70%"][i]} ukuran="(min-width:900px) 30vw, 60vw" /></span><span class="kt"><b>{n}</b><small>{k}</small></span></button>)}</div>
+  </section>
+  <aside data-kursor><div class="foto"><Foto f="kafe-ruang" alt="Ruang kafe dengan meja kayu dan jendela besar" segera posisi="42% 60%" ukuran="(min-width:900px) 46vw, 100vw" /></div>
+    <div class="undangan" id="undangan" aria-live="polite"><p><b data-nama>{nama}</b></p><p class="besar"><span id="u-orang"></span><br><span id="u-hari"></span><br><span id="u-jam"></span></p><p id="u-duduk"></p></div></aside>
+  <main id="isi-undangan"><h2 class="jm">Isi undangannya</h2>
+    <form>
+      <fieldset><legend>Berapa orang?</legend><div class="pil">{[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <label><input type="radio" name="o" value={n} checked={n === 2}><span>{n}</span></label>)}</div></fieldset>
+      <fieldset><legend>Kapan?</legend><div class="pil" id="hari"></div><div class="pil" id="jam"></div></fieldset>
+      <fieldset><legend>Duduk di mana?</legend><div class="tempat">{tempat.map(([n, k, f, p, maks], i) => <label><input type="radio" name="d" value={n} checked={!i} data-maks={maks}><span class="gb"><Foto f={f as string} alt="" posisi={p as string} ukuran="260px" /></span><span class="n">{n}<small>{k}</small></span></label>)}</div></fieldset>
+      <label class="tulis">Atas nama<input name="n" required maxlength="40" autocomplete="name"></label>
+      <label class="tulis">Ada yang perlu kami tahu?<input name="c" maxlength="80" placeholder="Ulang tahun, kursi bayi, colokan"></label>
+      <button class="cta">Simpan meja</button><p class="ket">Meja ditahan 20 menit. Batal cukup balas pesannya.</p>
+    </form>
+    <footer>Jalan Contoh 12. Buka tiap hari 09.00–22.00.</footer></main>
+  <dialog id="jadi" aria-labelledby="jj"></dialog>
+</div>
+<style is:global>
+.km{--w:#4B0F26;--p:#F7D6D0;--r:#D9482B;background:#fff;color:var(--w);font:400 18px/1.45 "Karla Variable",sans-serif;
+  & :focus-visible{outline:3px solid var(--w);outline-offset:3px}
+  & h1,& legend,& .besar,& h2{font-family:"Gloock",serif;font-weight:400;letter-spacing:-.025em;line-height:.95}
+  & aside{background:var(--p)}& .foto{height:58vw;max-height:440px}& aside{scroll-margin-top:0}
+  & .undangan{position:relative;margin:-72px 20px 0;padding:24px;background:var(--p);text-align:center;rotate:-1.6deg;box-shadow:0 18px 44px rgb(75 15 38/.26);transform:perspective(900px) rotateY(calc(var(--mx,0)*11deg)) rotateX(calc(var(--my,0)*-9deg))}& .undangan::before{content:"";position:absolute;inset:9px;border:1.5px solid var(--w);pointer-events:none}& .undangan::after{content:"";position:absolute;width:46px;height:46px;right:-10px;top:-16px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#F0795F,var(--r) 46%,#A32E16);box-shadow:0 6px 12px rgb(75 15 38/.35)}& .besar{font-size:clamp(42px,5vw,76px);margin:14px 0 16px}& .besar span{display:inline-block}& .ganti{animation:naik .4s cubic-bezier(.22,1,.36,1)}
+  & main{padding:48px 20px 40px}& .jm{font-size:clamp(46px,5vw,80px);margin-bottom:40px}
+  & fieldset{border:0;margin:0 0 40px;padding:0;min-width:0}& legend{font-size:36px;margin-bottom:14px}
+  & .pil{display:flex;flex-wrap:wrap;gap:4px}& #jam{margin-top:12px}& .pil input,& .tempat input{position:absolute;opacity:0;width:1px;height:1px}
+  & .pil span{display:grid;place-items:center;min-width:48px;min-height:48px;padding:0 14px;border-radius:99px;cursor:pointer;font-weight:500;transition:background-color .2s,color .2s,scale .12s}& .pil label:hover span{background:var(--p)}& .pil span:active{scale:.94}& .pil input:checked+span{background:var(--w);color:#fff}& :is(.pil,.tempat) input:focus-visible+span{outline:3px solid var(--r);outline-offset:3px}
+  & .pil input:disabled+span{color:#86616D;text-decoration:line-through;cursor:not-allowed;background:none}
+  & .tempat{display:grid;gap:12px}& .tempat label{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;cursor:pointer}& .gb{height:92px;overflow:hidden;transition:border-radius .4s cubic-bezier(.22,1,.36,1)}& .n{font-weight:700;font-size:20px}& small{display:block;font-weight:400;font-size:16px}& .tempat input:checked+.gb{border-radius:60px}& .tempat input:checked~.n{color:#B5341A}& .tempat label:has(:disabled){opacity:.5;cursor:not-allowed}& .tempat img{transition:scale .6s cubic-bezier(.22,1,.36,1)}& .tempat label:hover img{scale:1.06}
+  & .tulis{display:block;font-weight:700;margin-bottom:24px}& .tulis input{display:block;width:100%;height:52px;border:0;border-bottom:2px solid var(--w);background:none;font-weight:400;font-size:20px;padding:0;border-radius:0}& .tulis input::placeholder{color:#7C5562}
+  & .cta{min-height:60px;padding:0 36px;border:0;border-radius:99px;background:var(--w);color:#fff;font-weight:700;font-size:19px;transition:background-color .24s,color .24s,scale .12s}& .cta:hover{background:var(--p);color:var(--w)}& .cta:active{scale:.96}& .ket{margin-top:14px}
+  & footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--w)}
+  & dialog{border:0;padding:40px 28px;width:min(460px,calc(100vw - 32px));background:var(--p);color:var(--w);text-align:center}& dialog::backdrop{background:rgb(75 15 38/.7)}& dialog[open]{animation:naik .4s cubic-bezier(.22,1,.36,1)}& dialog h2{font-size:58px}& dialog p{margin:18px 0 24px}& dialog .cta:hover{background:#fff}& dialog .tutup{display:block;margin:12px auto 0;border:0;background:none;color:inherit;font-weight:700;min-height:48px}
+}
+@media (min-width:900px){.km{display:grid;grid-template-columns:46fr 54fr;& aside{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}& .foto{position:absolute;inset:-3%;height:auto;max-height:none;translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-10px)}& .undangan{margin:0;width:min(78%,460px);padding:56px 40px 60px;rotate:-3deg;box-shadow:0 34px 80px rgb(40 5 18/.5)}& main{padding:72px 72px 40px;max-width:820px}& .jm{margin-bottom:56px}& fieldset{margin-bottom:56px}& legend{font-size:44px}& .tempat{grid-template-columns:repeat(3,1fr);gap:16px}& .tempat label{grid-template-columns:1fr;align-content:start}& .gb{height:180px}& .tempat input:checked+.gb{border-radius:120px 120px 0 0}}.dibingkai .km aside,.km aside{max-height:100svh}}
+@media (prefers-reduced-motion:no-preference){.km .undangan.lihat{animation:jatuhkartu 1s .1s cubic-bezier(.22,1,.36,1) backwards}}@keyframes jatuhkartu{from{translate:0 60%;rotate:14deg;opacity:0}}
+/* Sampul: tiga jendela lengkung. Yang disorot meninggi, yang ditekan langsung jadi pilihan tempat duduk. */
+.km{& .sampul{grid-column:1/-1;background:var(--p);padding:20px 20px 0;overflow:clip;display:grid;gap:28px}& .nm{display:flex;justify-content:space-between;gap:16px}& .sampul h1{font-size:clamp(60px,10.2vw,176px);line-height:.88;letter-spacing:-.035em;max-width:7.2em}
+  & .lengkung{display:grid;grid-auto-flow:column;grid-auto-columns:62vw;gap:14px;margin-inline:-20px;padding-inline:20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:20px;align-items:end}
+  & .lengkung button{position:relative;scroll-snap-align:start;height:min(94vw,420px);padding:0;border:0;background:none;color:#fff;text-align:left}& .jd{position:absolute;inset:0;overflow:clip;border-radius:50vw 50vw 0 0;background:var(--w);transition:inset .6s cubic-bezier(.22,1,.36,1)}& .jd img{transition:scale .9s cubic-bezier(.22,1,.36,1)}& .jd::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgb(58 8 27/.88))}& .kt{position:absolute;inset:auto 18px 20px}& .kt b{display:block;font:400 30px/1 "Gloock",serif;margin-bottom:4px}& .lengkung button:focus-visible{outline-offset:-6px;outline-color:#fff}}
+@media (hover:hover){.km .lengkung button:hover img{scale:1.07}.km .lengkung button:hover .jd{inset:-26px 0 0}}
+@media (min-width:900px){.km{& .sampul{padding:28px 56px 0;min-height:min(900px,calc(100svh - 28px));grid-template-rows:auto auto 1fr;gap:32px}& .lengkung{grid-auto-flow:row;grid-template-columns:4fr 3fr 5fr;gap:24px;margin:0;padding:0;overflow:visible}& .lengkung button{height:max(320px,44svh)}& .lengkung button:nth-child(2){height:max(260px,35svh)}& .kt{inset:auto 28px 28px}& .kt b{font-size:40px}}}
+@media (prefers-reduced-motion:no-preference){.km .jd{animation:jendela 1.1s calc(.15s + var(--u)*130ms) cubic-bezier(.22,1,.36,1) backwards}.km .kt{animation:naik .6s calc(.7s + var(--u)*130ms) backwards}.km .sampul h1{animation:naik .9s cubic-bezier(.22,1,.36,1) backwards}}@keyframes jendela{from{transform:translateY(101%)}}
+</style>
+<script>
+import { $, $$, esc, hari, jam, kode, tetap } from "../scripts/alat";
+const f = $<HTMLFormElement>(".km form"), tgl = Array.from({ length: 6 }, (_, i) => hari(i)); const nilai = (n: string) => String(new FormData(f).get(n) ?? "");
+const mulaiHari = new Date().getHours() >= 19 ? 1 : 0;
+$("#hari").innerHTML = tgl.slice(mulaiHari).map((t, i) => `<label><input type="radio" name="h" value="${t.n}" ${i ? "" : "checked"}><span>${t.n ? `${t.pendek} ${t.tgl}` : "Hari ini"}</span></label>`).join("");
+const pilihan = [10, 12, 14, 16, 17, 18, 19, 20];
+function gambarJam() {
+  const h = Number(nilai("h")), dulu = Number(nilai("j")) || 17, penuh = (j: number) => (!h && j <= new Date().getHours()) || tetap(tgl[h].kunci + "k" + j) < 0.25, buka = pilihan.filter((j) => !penuh(j)), k = buka.includes(dulu) ? dulu : buka.find((j) => j >= 16) ?? buka[0];
+  $("#jam").innerHTML = pilihan.map((j) => `<label><input type="radio" name="j" value="${j}" ${j === k ? "checked" : ""} ${penuh(j) ? "disabled" : ""}><span>${jam(j)}</span></label>`).join("");
+}
+const tulis = (s: string, t: string) => { const e = $(s); if (e.textContent !== t) { e.textContent = t; e.classList.remove("ganti"); void e.offsetWidth; e.classList.add("ganti"); } };
+function segar() {
+  const o = Number(nilai("o")), d = $$<HTMLInputElement>("[name=d]"); d.forEach((x) => { x.disabled = Number(x.dataset.maks) < o; }); if (!d.some((x) => x.checked && !x.disabled)) d.find((x) => !x.disabled)!.checked = true;
+  tulis("#u-orang", o === 1 ? "Sendiri" : o === 2 ? "Berdua" : `${o} orang`); tulis("#u-hari", tgl[Number(nilai("h"))].panjang); tulis("#u-jam", nilai("j") ? `pukul ${jam(Number(nilai("j")))}` : "pilih hari lain"); tulis("#u-duduk", `Duduk di ${nilai("d").toLowerCase()}`);
+}
+f.addEventListener("change", (e) => { if ((e.target as HTMLInputElement).name === "h") gambarJam(); segar(); }); gambarJam(); segar();
+$(".lengkung").addEventListener("click", (e) => {
+  const n = (e.target as Element).closest<HTMLElement>("[data-duduk]")?.dataset.duduk; if (!n) return; const x = $<HTMLInputElement>(`[name=d][value="${n}"]`);
+  if (x.disabled) $<HTMLInputElement>("[name=o][value='2']").checked = true; x.disabled = false; x.checked = true; segar(); $(innerWidth < 900 ? ".undangan" : "#isi-undangan").scrollIntoView({ block: "start" });
+});
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add("lihat"); o.disconnect(); } }, { threshold: 0.25 }).observe($(".undangan"));
+const d = $<HTMLDialogElement>("#jadi");
+f.addEventListener("submit", (e) => {
+  e.preventDefault(); if (!nilai("j")) return; const k = kode("MEJA"), t = `${tgl[Number(nilai("h"))].panjang}, pukul ${jam(Number(nilai("j")))}`;
+  d.innerHTML = `<h2 id="jj">Meja untuk ${esc(nilai("n"))}</h2><p>${t}<br>${esc($("#u-orang").textContent)}, ${esc(nilai("d").toLowerCase())}<br>Kode <b>${k}</b></p><button type="button" class="cta">Bagikan undangan</button><button type="button" class="tutup">Selesai</button>`;
+  $(".cta", d).dataset.wa = `Kopi yuk!\n${t}\nMeja atas nama ${nilai("n")}, kode ${k}`; d.showModal();
+});
+d.addEventListener("click", (e) => { if (e.target === d || (e.target as Element).closest(".tutup")) d.close(); });
+</script>

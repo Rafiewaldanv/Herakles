@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Meja Hidang, rumah makan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&family=Passion+One:wght@400;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; min-height: 1146px; box-sizing: border-box; background: #C4141C; color: #FFFFFF; font-family: Chivo, sans-serif; font-size: 16px; line-height: 1.4">
+<div style="padding: 24px 20px 18px; text-align: center"><h1 style="margin: 0; font-family: 'Passion One', sans-serif; font-weight: 700; font-size: 62px; line-height: .86; overflow-wrap: anywhere">{{ nama }}</h1><p style="margin: 14px 0 0; font-size: 18px">Masak tiap pagi, buka 08.00 sampai habis</p></div>
+<div style="background: #F3F4EF; color: #26150F; padding: 24px 16px 20px">
+<h2 style="margin: 0 0 4px; font-family: 'Passion One', sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-align: center">Tunjuk lauknya</h2>
+<p style="margin: 0 0 16px; text-align: center">Sentuh piring untuk menambah ke bungkusan</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 6px">
+<sc-for list="{{ lauk }}" as="l" hint-placeholder-count="9">
+<button type="button" onClick="{{ l.pilih }}" aria-pressed="{{ l.aktif }}" style="position: relative; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: center; line-height: 1.2">
+<svg aria-hidden="true" width="112" height="112" viewBox="0 0 112 112" style="display: block; margin: 0 auto 6px"><circle cx="56" cy="56" r="54" fill="{{ l.bibir }}"/><circle cx="56" cy="56" r="50" fill="#FFFFFF"/><circle cx="56" cy="56" r="36" fill="{{ l.kuah }}"/><path d="{{ l.bentuk }}" fill="{{ l.isi }}"/><path d="{{ l.bentuk }}" fill="{{ l.isi2 }}" transform="rotate(130 56 56) translate(14 14) scale(.75)"/><circle cx="42" cy="70" r="3.5" fill="{{ l.titik }}"/><circle cx="72" cy="44" r="3.5" fill="{{ l.titik }}"/><circle cx="60" cy="78" r="3" fill="{{ l.titik }}"/></svg>
+<b style="font-weight: 700">{{ l.nama }}</b><br>{{ l.harga }}
+</button>
+</sc-for>
+</div>
+</div>
+<div style="background: #1F5C2A; padding: 20px 20px 26px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 6px"><div style="font-family: 'Passion One', sans-serif; font-size: 30px; line-height: 1">Satu bungkus</div><div style="font-family: 'Passion One', sans-serif; font-size: 40px; line-height: 1">{{ total }}</div></div>
+<p style="margin: 0 0 16px; min-height: 45px" aria-live="polite">Nasi, sayur nangka, sambal ijo{{ daftar }}</p>
+<button type="button" style="width: 100%; min-height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1F5C2A; font: inherit; font-size: 19px; font-weight: 700; cursor: pointer">Pesan lewat WhatsApp</button>
+</div>
+<div style="padding: 20px; display: flex; justify-content: space-between; gap: 20px; font-size: 17px"><div>Jalan Contoh 45<br>Seberang masjid</div><div style="text-align: right">Terima nasi kotak<br>mulai 20 kotak</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nama":{"editor":"text","default":"Uni Rasminah"},"$preview":{"width":390,"height":1146}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { p: { 0: true, 4: true } }; }
+  renderVals() {
+    const A = 'M30 52c4-16 22-22 34-14 12 6 14 20 4 28-12 10-42 8-38-14z', B = 'M26 60c12-20 38-26 60-14-8 18-36 30-60 14z', C = 'M36 40h22v18H36zM60 52h20v18H60zM42 62h16v14H42z', D = 'M56 34a18 18 0 1 0 .1 0z';
+    const L = [['Rendang', 14, '#5A2412', '#3A1409', A], ['Ayam pop', 13, '#F0DDB0', '#E3C27C', A], ['Ikan bakar', 15, '#B4501E', '#7A2E10', B], ['Gulai tunjang', 16, '#E8A22A', '#F3D9A0', A], ['Telur balado', 8, '#C4141C', '#F6E9C8', D], ['Perkedel', 5, '#FFFFFF', '#C98A2B', D], ['Dendeng', 15, '#8C1A14', '#4A170C', C], ['Tahu tempe', 5, '#FFFFFF', '#D9A441', C], ['Daun singkong', 6, '#8FB35A', '#2F6B2B', B]];
+    const s = this.state.p, pilih = L.filter((_, i) => s[i]);
+    return {
+      nama: this.props.nama || 'Uni Rasminah',
+      lauk: L.map(([nama, h, kuah, isi, bentuk], i) => ({ nama, harga: 'Rp' + h + '.000', kuah, isi, isi2: isi, bentuk, titik: i % 3 === 2 ? '#1F5C2A' : '#C4141C', aktif: !!s[i], bibir: s[i] ? '#1F5C2A' : '#D5D8CC', pilih: () => this.setState((o) => ({ p: { ...o.p, [i]: !o.p[i] } })) })),
+      total: 'Rp' + (10 + pilih.reduce((a, x) => a + x[1], 0)) + '.000',
+      daftar: pilih.map((x) => ', ' + x[0].toLowerCase()).join('')
+    };
+  }
+}
+</script>
+</body>
+</html>

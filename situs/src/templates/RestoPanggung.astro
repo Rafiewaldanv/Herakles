@@ -1,0 +1,112 @@
+---
+import "@fontsource/big-shoulders-display/latin-800.css";
+import "@fontsource/big-shoulders-display/latin-700.css";
+import "@fontsource-variable/libre-franklin";
+import Foto from "../layouts/Foto.astro";
+import Peta from "../layouts/Peta.astro";
+import Bilah from "../layouts/Bilah.astro";
+const { nama } = Astro.props;
+const andalan = [["Sate ayam bara", "Arangnya batok kelapa. Biasanya habis sebelum jam delapan malam.", "Sepuluh tusuk, dibakar saat dipesan", "resto-sate", "Sate dibakar di atas arang"], ["Tahu gejrot", "Diulek di cobek yang sama dengan yang sampai di mejamu.", "Cabai rawit, bawang merah, gula aren", "resto-tahu", "Tahu dalam mangkuk kayu dikelilingi bumbu"], ["Nasi goreng kambing", "Dagingnya direbus dua jam dulu, jadi tidak perlu dikunyah lama.", "Rempah lengkap, acar buatan sendiri", "resto-nasi", "Nasi goreng dengan telur dan acar"]] as const;
+const lain = [["Pagi", [["04.30", "Bumbu digiling"], ["05.30", "Kaldu buntut mulai dimasak"], ["09.00", "Arang dinyalakan"]]], ["Siang", [["11.00", "Nasi rames dan sayur asem"], ["12.30", "Soto betawi paling dicari"], ["14.00", "Sop buntut sudah empuk"]]], ["Malam", [["17.00", "Sate mulai antre"], ["19.00", "Meja panjang biasanya penuh"], ["21.30", "Tungku dimatikan"]]]] as const;
+---
+<div class="rs">
+  <section class="panggung" data-gulir="keluar">
+    <header><nav aria-label="Utama"><a href="#andalan">Andalan</a><a href="#menu">Dapur</a><a href="#lokasi">Lokasi</a></nav><span>Buka 10.00–22.00</span></header>
+    <h1 data-nama>{nama}</h1>
+    <p class="siapa">Rumah makan masakan Betawi dan Jawa di Tangerang. Bumbunya digiling sendiri tiap pagi.</p>
+    <div class="piring"><img class="lepas ada" src="/foto/lepas/nasi.webp" width="941" height="768" alt="Sepiring nasi goreng kambing dengan acar" fetchpriority="high"><img class="lepas" src="/foto/lepas/tahu.webp" width="619" height="601" alt="Semangkuk tahu gejrot"></div>
+    <div class="saji"><div class="ganti-piring" role="group" aria-label="Ganti hidangan">{["Nasi goreng kambing", "Tahu gejrot"].map((n, i) => <button type="button" aria-pressed={i ? "false" : "true"}><b>{n}</b></button>)}</div><a class="cta" href="#pesan">Pesan meja</a></div></section>
+  <div class="latar"><Foto f="resto-meja" alt="Meja penuh sate, nasi, soto, dan lauk" /></div>
+  <main>
+    <section class="siapa-kami"><h2>Mulai dari satu tungku arang</h2><div><p>Dapur kami buka sebelum subuh. Bumbu digiling, kuah dimasak pelan, dan arang dinyalakan satu jam sebelum pintu dibuka.</p><p>Resepnya punya Ibu. Kami cuma menambah kursinya.</p></div></section>
+    <section id="andalan" aria-label="Menu andalan">{andalan.map(([n, h, k, f, alt], i) => <article data-gulir class:list={[i % 2 && "balik"]}><figure data-buka><Foto f={f} alt={alt} ukuran="(min-width:800px) 62vw, 100vw" /></figure><div data-muncul><h2>{n}</h2><p>{k}</p><p class="hrg">{h}</p></div></article>)}</section>
+    <section id="menu"><h2>Sehari di dapur kami</h2><div class="kol">{lain.map(([j, isi]) => <div><h3>{j}</h3><ul>{isi.map(([w, n]) => <li data-muncul><span>{n}</span><span>{w}</span></li>)}</ul></div>)}</div></section>
+    <section class="ruangan"><figure><Foto f="resto-ruang" alt="Meja panjang yang sudah ditata di ruang makan" ukuran="(min-width:800px) 64vw, 100vw" /></figure><div><h2>Muat untuk arisan</h2><dl><div><dt>60 kursi</dt><dd>di ruang utama</dd></div><div><dt>14 kursi</dt><dd>di ruang belakang, bisa ditutup</dd></div><div><dt>8 mobil</dt><dd>di halaman samping</dd></div></dl><p class="ket-contoh">Angka contoh</p></div></section>
+    <section class="kata"><blockquote><p>Pesan untuk delapan orang, yang datang dua belas. Tetap kebagian duduk.</p><footer>Bu Tari, arisan RT</footer></blockquote><p class="ket-contoh">Ulasan contoh. Di website sungguhan, isinya dari pelangganmu.</p></section>
+    <section id="pesan"><h2>Datang berapa orang?</h2>
+      <div class="hitung"><button type="button" aria-label="Kurangi orang">−</button><output aria-live="polite">4</output><button type="button" aria-label="Tambah orang">+</button></div>
+      <div class="kapan" role="radiogroup" aria-label="Waktu datang">{["Siang ini", "Malam ini", "Besok siang", "Besok malam"].map((w, i) => <label><input type="radio" name="w" value={w} checked={i === 1}><span>{w}</span></label>)}</div>
+      <button type="button" class="cta" id="kirim" data-wa="">Pesan meja lewat WhatsApp</button></section>
+    <section id="lokasi"><Peta jalan="Jalan Contoh" dekat="Pasar lama" /><div><h2>Dekat pasar lama</h2><p>Jalan Contoh 77, Tangerang</p><p>Tiap hari 10.00–22.00, dapur tutup 21.30</p><p class="aksi"><button type="button" class="cta" data-peta="Jalan Contoh 77, Tangerang">Petunjuk arah</button><button type="button" class="tel" data-telp>Telepon</button></p></div></section>
+  </main>
+  <footer class="kaki"><b data-nama>{nama}</b><span>Terima pesanan nasi kotak</span><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></footer>
+  <Bilah wa="Halo, saya mau pesan meja untuk hari ini." />
+</div>
+<style>
+.rs{--l:#1A0F0C;--c:#D9281B;--k:#F6E9DC;background:var(--l);color:var(--k);font:400 18px/1.5 "Libre Franklin Variable",sans-serif}
+.rs :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.panggung{position:relative;height:calc(100svh - 28px - var(--bawah,64px));min-height:600px;max-height:1040px;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 62%,#E23A26,#B81C0D 72%);color:#fff;overflow:clip}
+.latar{height:clamp(320px,62vw,900px);margin-top:-34px;overflow:hidden}.latar :global(img){height:118%;translate:0 calc(var(--p,.4)*-15%)}
+header{position:relative;display:flex;justify-content:space-between;gap:20px;padding:16px 20px;font-weight:500;flex-wrap:wrap}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;padding-block:8px;background:linear-gradient(#fff 0 0) 0 100%/0 2px no-repeat;transition:background-size .3s var(--masuk)}nav a:hover{background-size:100% 2px}
+header span{padding-block:8px}
+h1,h2,output{font-family:"Big Shoulders Display",sans-serif;font-weight:800;letter-spacing:-.015em}
+h1{position:relative;font-size:clamp(84px,17vw,290px);line-height:.84;padding:0 16px;color:#FFE9D2;text-align:center;translate:0 calc(var(--p,0)*22%)}
+h1:is(:global(.panjang)){font-size:clamp(52px,9.5vw,150px)}
+article{display:grid}
+article figure{height:min(82vw,560px);overflow:hidden}article figure :global(img){scale:calc(1.3 - var(--p,.6)*.3);transition:transform .9s var(--masuk)}@media (hover:hover){article figure:hover :global(img){transform:scale(1.05) rotate(.6deg)}}
+article div{padding:24px 20px 56px}
+.siapa{position:relative;z-index:3;margin:10px auto 0;padding:0 20px;max-width:30em;text-align:center;font-size:18px;line-height:1.4}
+h2{font-size:clamp(46px,5.2vw,84px);line-height:.96;color:#fff}
+article p{margin-top:10px;font-size:20px}
+.hrg{color:#FFB59F}
+.siapa-kami{padding:72px 20px;display:grid;gap:20px}.siapa-kami div{display:grid;gap:14px;font-size:19px;max-width:34em}
+.ruangan{display:grid}.ruangan figure{overflow:hidden}.ruangan :global(img){filter:contrast(1.25) saturate(1.15) brightness(.88)}.ruangan figure{height:72vw}.ruangan>div{padding:40px 20px 64px}dl{margin:24px 0 12px}dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding-block:12px;border-top:1px solid rgb(246 233 220/.25)}dt{font-weight:600}dd{margin:0}
+.kata{background:var(--k);color:var(--l);padding:72px 20px}blockquote{margin:0 0 20px}blockquote p{font:700 clamp(36px,5vw,76px)/1.02 "Big Shoulders Display",sans-serif;max-width:17em;text-wrap:balance}blockquote footer{margin-top:16px}
+#lokasi{padding:64px 20px;display:grid;gap:32px;--pin:#FF5A3C}#lokasi p{margin-top:10px}.aksi{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}#lokasi .aksi{margin-top:24px}.tel{border:0;background:none;color:inherit;padding:12px 0;font-weight:600;text-decoration:underline;text-underline-offset:6px}
+.rs{--bilah:var(--l);--bilah-t:var(--k);--bilah-u:var(--c);--bilah-r:4px}
+#menu{background:var(--k);color:var(--l);padding:64px 20px}
+#menu h2{color:var(--l)}
+.kol{display:grid;gap:36px;margin-top:32px}
+h3{font-size:18px;font-weight:600;padding-bottom:10px;border-bottom:3px solid var(--c)}
+.kol li{display:flex;justify-content:space-between;gap:16px;padding-block:12px;border-bottom:1px solid #D8C5B4;font-variant-numeric:tabular-nums;transition:padding .3s var(--masuk)}
+@media (hover:hover){.kol li:hover{padding-left:10px}}
+#pesan{background:var(--c);color:#fff;padding:64px 20px;display:grid;gap:24px;justify-items:start}
+.hitung{display:flex;align-items:center;gap:20px}
+.hitung button{width:64px;height:64px;border-radius:50%;border:2px solid #fff;background:none;font-size:28px;line-height:1;transition:background-color .2s,color .2s,scale .12s}
+.hitung button:hover{background:#fff;color:#A81A10}.hitung button:active{scale:.9}
+output{font-size:clamp(120px,16vw,220px);line-height:.9;min-width:1.15em;text-align:center;font-variant-numeric:tabular-nums}
+output:global(.naik){animation:gulir .3s var(--masuk)}
+@keyframes gulir{from{transform:translateY(24%);opacity:0}}
+.kapan{display:flex;flex-wrap:wrap;gap:0 28px}
+.kapan input{position:absolute;opacity:0;width:1px;height:1px}
+.kapan span{display:block;padding:10px 0;font-size:20px;font-weight:500;cursor:pointer;background:linear-gradient(#fff 0 0) 0 100%/0 3px no-repeat;transition:background-size .36s var(--sapu)}
+.kapan input:checked+span{background-size:100% 3px}.kapan label:hover span{background-size:30% 3px}.kapan label:hover input:checked+span{background-size:100% 3px}.kapan input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.cta{display:inline-grid;place-items:center;text-decoration:none;min-height:60px;padding:0 28px;border:0;border-radius:4px;background:linear-gradient(var(--l) 0 0) 0 100%/100% 0 no-repeat #fff;color:var(--l);font-weight:600;transition:background-size .36s var(--sapu),color .2s,scale .12s}.cta:hover{background-size:100% 100%;color:#fff}.cta:active{scale:.97}
+.kaki{display:flex;flex-wrap:wrap;gap:4px 40px;padding:28px 20px;border-top:1px solid rgb(246 233 220/.2)}.kaki b{margin-right:auto}
+@media (min-width:800px){
+  .rs{--bawah:0px}header{padding:24px 48px}h1{padding:0 40px}
+  article{grid-template-columns:62fr 38fr;align-items:center}article figure{height:min(44vw,660px)}.siapa-kami{padding:104px 48px;grid-template-columns:5fr 6fr;gap:8vw}.ruangan{grid-template-columns:64fr 36fr;align-items:center}.ruangan figure{height:min(46vw,680px)}.ruangan>div{padding:48px}.kata{padding:112px 48px}#lokasi{padding:112px 48px;grid-template-columns:6fr 5fr;gap:8vw;align-items:center}
+  .balik figure{order:1}.balik{grid-template-columns:38fr 62fr}
+  article div{padding:48px}
+  #menu,#pesan{padding:112px 48px}.kol{grid-template-columns:repeat(3,1fr);gap:56px;margin-top:56px}
+  .kaki{padding:32px 48px}
+}
+/* Piring menutupi kaki huruf, berputar saat digulir, dan menggelinding saat hidangan diganti. */
+.piring{position:relative;flex:1;min-height:0;margin-top:8px;z-index:2;translate:calc(var(--mx,0)*14px) calc(var(--my,0)*10px)}
+.piring img{position:absolute;inset:0;rotate:calc(var(--p,0)*70deg);transition:transform .9s var(--masuk),opacity .3s .2s;transform:translateX(120vw) rotate(260deg);opacity:0}
+.piring .ada{transform:none;opacity:1}.piring .pergi{transform:translateX(-120vw) rotate(-260deg)}
+.saji{position:relative;z-index:3;display:grid;gap:12px;padding:12px 20px 20px}
+.ganti-piring{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ganti-piring button{border:0;background:linear-gradient(#fff 0 0) 0 0/100% 2px no-repeat;padding:12px 0 6px;text-align:left;opacity:1;color:#fff;transition:background-size .5s var(--sapu)}
+.ganti-piring [aria-pressed=false]{background-size:14% 2px}.ganti-piring button:hover{background-size:100% 2px}
+.ganti-piring b{display:block;font-weight:600;line-height:1.25}
+
+@media (min-width:800px){.saji{position:absolute;inset:auto 48px 56px;padding:0;grid-template-columns:auto auto;justify-content:space-between;align-items:end}.ganti-piring{grid-template-columns:210px;gap:18px}}
+</style>
+<script>
+const o = document.querySelector("output")!, [k, t] = document.querySelectorAll<HTMLButtonElement>(".hitung button"), kirim = document.querySelector<HTMLElement>("#kirim")!;
+let n = 4;
+const susun = () => { kirim.dataset.wa = `Halo, saya mau pesan meja untuk ${n} orang, ${document.querySelector<HTMLInputElement>("[name=w]:checked")!.value.toLowerCase()}.`; };
+const ubah = (d: number) => { n = Math.min(40, Math.max(1, n + d)); o.value = String(n); o.classList.remove("naik"); void o.offsetWidth; o.classList.add("naik"); susun(); };
+k.onclick = () => ubah(-1); t.onclick = () => ubah(1);
+document.querySelectorAll("[name=w]").forEach((r) => r.addEventListener("change", susun)); susun();
+// Nama panjang memakai huruf lebih kecil supaya tetap muat di panggung.
+const h = document.querySelector("h1")!, cek = () => h.classList.toggle("panjang", h.textContent!.length > 16);
+new MutationObserver(cek).observe(h, { childList: true, characterData: true, subtree: true }); cek();
+const piring = [...document.querySelectorAll(".piring img")], pilihan = [...document.querySelectorAll<HTMLElement>(".ganti-piring button")];
+pilihan.forEach((b, i) => b.addEventListener("click", () => { if (b.getAttribute("aria-pressed") === "true") return; pilihan.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); piring.forEach((g, k) => { g.classList.toggle("ada", k === i); g.classList.toggle("pergi", k < i); }); }));
+// Hidangan bergantian sendiri sampai pengunjung memilih.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { let i = 0; const jam = setInterval(() => { if (!document.hidden && scrollY < innerHeight / 2 && !document.querySelector(".saji:focus-within")) pilihan[i = (i + 1) % pilihan.length].click(); }, 4600); pilihan.forEach((b) => b.addEventListener("click", (e) => { if (e.isTrusted) clearInterval(jam); })); }
+</script>

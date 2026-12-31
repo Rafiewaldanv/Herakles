@@ -1,0 +1,79 @@
+---
+import "@fontsource/anton/latin-400.css";
+import "@fontsource-variable/work-sans";
+import Foto from "../layouts/Foto.astro";
+import Peta from "../layouts/Peta.astro";
+import Bilah from "../layouts/Bilah.astro";
+const { nama } = Astro.props;
+const potongan = [["Potong", "30 menit", "Gunting dulu, mesin belakangan"], ["Potong dan cuci", "40 menit", "Pulang tanpa sisa rambut di kerah"], ["Cukur jenggot", "20 menit", "Pisau lipat dan handuk hangat"], ["Anak-anak", "25 menit", "Boleh sambil menonton kartun"], ["Paket lengkap", "60 menit", "Rambut, jenggot, dan pijat pundak"]] as const;
+const orang = [["Bang Jaka", "Potongan pendek dan fade"], ["Dimas", "Rambut ikal dan gondrong"], ["Koh Aling", "Jenggot dan pisau cukur"]];
+---
+<div class="br">
+  <section class="poster" data-gulir="keluar"><i class="tiang" aria-hidden="true"></i><Foto f="barber-gunting" alt="Tukang cukur merapikan jenggot pelanggan" segera posisi="60% 40%" /><p class="atas"><span>Buka 11.00–23.00</span><span>Tutup Selasa</span></p><h1 data-nama>{nama}</h1><div class="bawah"><p>Barbershop malam di Semarang. Kirim pesan dulu, datang waktu kursinya kosong.</p><a class="cta" href="#potongan">Pilih potongan</a></div></section>
+  <main>
+    <section class="ruang" data-gulir><figure><Foto f="barber-ruang" alt="Tiga kursi cukur di depan dinding bata" posisi="50% 60%" /></figure><div data-muncul><h2>Tiga kursi, tanpa antre panjang</h2><p>Kirim pesan sebelum berangkat. Kami bilang kursi mana yang kosong dan jam berapa.</p></div></section>
+    <section class="tangan"><figure><Foto f="barber-alat" alt="Gunting, sisir, dan mesin cukur di atas meja kerja" ukuran="(min-width:800px) 42vw, 100vw" /></figure><div data-muncul><h2>Pilih tangannya</h2><dl>{orang.map(([n, k]) => <div><dt>{n}</dt><dd>{k}</dd></div>)}</dl><p class="ket-contoh">Nama contoh</p></div></section>
+    <section id="potongan"><h2>Mau potong apa?</h2><div><ul>{potongan.map(([n, w, h]) => <li><button type="button" aria-pressed="false" data-n={n}><span class="n">{n}</span><span class="w">{w}</span><span class="h">{h}</span></button></li>)}</ul><p class="ctt">Pilih satu, lalu tanyakan kursinya. Handuk hangat selalu ada.</p></div></section>
+    <section class="kata"><blockquote><p>Keluar jam sebelas malam, besok pagi langsung wawancara.</p><footer>Raka, potong dan cuci</footer></blockquote><p class="ket-contoh">Ulasan contoh. Di website sungguhan, isinya dari pelangganmu.</p></section>
+    <section id="lokasi"><div><h2>Naik satu lantai</h2><p>Jalan Contoh 3, Semarang, di atas toko buku. Tangganya di samping pintu kaca.</p><p>Buka 11.00–23.00, tutup Selasa</p><p class="aksi"><button type="button" class="cta" data-peta="Jalan Contoh 3, Semarang">Petunjuk arah</button><button type="button" class="tel" data-telp>Telepon</button></p></div><Peta jalan="Jalan Contoh" dekat="Toko buku" balik /></section>
+  </main>
+  <footer class="kaki"><b data-nama>{nama}</b><span>Kursi terakhir jam 22.30</span><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></footer>
+  <div class="pesan" inert><span aria-live="polite"></span><button type="button" class="cta" data-wa="">Tanya kursi kosong</button></div>
+  <Bilah wa="Halo, malam ini masih ada kursi kosong?" />
+</div>
+<style>
+.br{--l:#120E0C;--b:#C4482B;--k:#F3EAE2;background:var(--l);color:var(--k);font:400 18px/1.5 "Work Sans Variable",sans-serif}
+.br :focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.poster{position:relative;min-height:max(calc(100svh - 28px - var(--bawah,64px)),560px);max-height:1100px;display:grid;grid-template-rows:auto 1fr auto;padding:20px;overflow:clip}
+.poster :global(img){position:absolute;inset:-3%;width:106%;height:106%;translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-10px);scale:calc(1 + var(--p,0)*.18)}
+.poster::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgb(18 14 12/.5),rgb(18 14 12/0) 30%,rgb(18 14 12/.2) 50%,rgb(18 14 12/.92))}
+.poster>:not(:global(img)){position:relative;z-index:2}
+.atas{display:flex;justify-content:space-between;font-weight:500}
+h1,h2,.n{font-family:Anton,sans-serif;font-weight:400;line-height:1.02}
+h1{font-size:clamp(76px,17.4vw,290px);align-self:end;line-height:1;color:#fff;margin-bottom:.06em;translate:0 calc(var(--p,0)*-14%)}
+h1:is(:global(.panjang)){font-size:clamp(48px,9vw,140px)}
+.bawah{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.bawah p{font-size:20px;max-width:22em}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border:0;border-radius:2px;background:linear-gradient(#B23D22 0 0) 0 100%/0 100% no-repeat #fff;color:var(--l);font-weight:600;text-decoration:none;transition:background-size .36s var(--sapu),color .2s,scale .12s;white-space:nowrap}.cta:hover{background-size:100% 100%;color:#fff}.cta:active{scale:.97}
+#potongan{background:var(--b);color:#fff;padding:72px 20px;display:grid;gap:28px}
+#potongan h2,.tangan h2,#lokasi h2{font-size:clamp(44px,5vw,80px)}
+.ctt{margin-top:20px;font-weight:500}
+li{border-top:1px solid rgb(18 14 12/.55)}li:last-child{border-bottom:1px solid rgb(18 14 12/.55)}
+li button{width:100%;border:0;text-align:left;color:#fff;padding:14px 0;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 24px;background:linear-gradient(var(--l) 0 0) 0 100%/100% 0 no-repeat;transition:background-size .3s var(--sapu),padding .36s var(--masuk)}
+.n{font-size:clamp(26px,2.6vw,36px);line-height:1.2}.h{grid-column:1/-1;font-size:17px}.w{font-size:16px}
+li button[aria-pressed=true]{background-size:100% 100%;padding-inline:16px}
+@media (hover:hover){li button:hover{background-size:100% 100%;padding-inline:16px}}
+.tangan{display:grid}.tangan figure{height:80vw;overflow:hidden}.tangan figure :global(img){transition:transform 1s var(--masuk)}@media (hover:hover){.tangan figure:hover :global(img){transform:scale(1.06) rotate(-1deg)}dl div{transition:padding .4s var(--masuk)}dl div:hover{padding-left:16px}}.tangan>div{padding:48px 20px 72px}
+dl{margin:24px 0 12px}dl div{padding-block:14px;border-top:1px solid rgb(243 234 226/.25)}dt{font-weight:600;font-size:21px}dd{margin:2px 0 0;color:#D3C6BB}
+.kata{padding:88px 20px;background:var(--k);color:var(--l)}blockquote{margin:0 0 20px}blockquote p{font:400 clamp(34px,5vw,76px)/1.1 Anton,sans-serif;max-width:15em;text-wrap:balance}blockquote footer{margin-top:18px}
+#lokasi{padding:72px 20px;display:grid;gap:32px;--pin:#E2603F}#lokasi p{margin-top:14px;max-width:28em}.aksi{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}#lokasi .aksi{margin-top:24px}
+.tel{border:0;background:none;color:inherit;padding:12px 0;font-weight:600;text-decoration:underline;text-underline-offset:6px}
+.kaki{display:flex;flex-wrap:wrap;gap:6px 32px;padding:28px 20px;border-top:1px solid rgb(243 234 226/.25)}.kaki b{margin-right:auto}
+.br{--bilah:var(--l);--bilah-t:var(--k);--bilah-u:#B23D22;--bilah-r:2px}
+/* Ruangan terbuka dari celah pintu saat digulir. */
+.ruang figure{height:clamp(320px,58vw,860px);overflow:hidden;clip-path:inset(0 calc(max(0,.62 - var(--p,1))*62%))}.ruang figure :global(img){scale:calc(1.36 - var(--p,1)*.36)}
+.ruang>div{padding:40px 20px 72px;display:grid;gap:16px}
+.ruang h2{font-size:clamp(44px,6vw,96px)}.ruang p{max-width:30em;font-size:20px}
+.pesan{position:fixed;z-index:7;inset:auto 0 0;background:var(--k);color:var(--l);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 20px;font-weight:600;transform:translateY(110%);visibility:hidden;transition:transform .36s var(--masuk),visibility .36s}
+.pesan:global(.ada){transform:none;visibility:visible}
+.pesan .cta{background-color:var(--l);color:#fff;min-height:52px;padding-inline:20px}
+.pesan .cta:focus-visible{outline-color:var(--b);outline-offset:2px}
+@media (min-width:800px){.br{--bawah:0px}.poster{padding:32px 48px 48px}#potongan{padding:112px 48px;grid-template-columns:5fr 7fr;gap:48px}li button{padding-block:20px}.tangan{grid-template-columns:5fr 7fr;align-items:center}.tangan figure{order:1;height:640px}.tangan>div{padding:72px 48px}.kata{padding:128px 48px}#lokasi{padding:112px 48px;grid-template-columns:5fr 6fr;gap:8vw;align-items:center}.kaki{padding:28px 48px}
+.ruang>div{padding:64px 48px 88px;grid-template-columns:7fr 5fr;gap:16px 48px}.ruang h2{grid-row:span 2}.pesan{padding:14px 48px}}
+/* Tiang tukang cukur di tepi kanan, garisnya naik saat digulir. */
+.poster>.tiang{position:absolute;z-index:3;inset:0 0 0 auto;width:clamp(16px,2.4vw,34px);background:repeating-linear-gradient(-45deg,#F3EAE2 0 22px,#C4482B 22px 44px,#F3EAE2 44px 66px,#1E3F6B 66px 88px) 0 calc(var(--p,0)*-520px);background-size:100% 124.45px}
+.poster{padding-right:calc(20px + clamp(16px,2.4vw,34px))}
+@media (min-width:800px){.poster{padding-right:calc(48px + clamp(16px,2.4vw,34px))}}
+@media (prefers-reduced-motion:no-preference){.poster>.tiang{animation:tiangnaik 3.2s linear infinite}.poster :global(img){animation:dekat 1.2s var(--masuk) backwards}h1{animation:naikhuruf 1s .15s var(--masuk) backwards}}
+@keyframes tiangnaik{to{background-position-y:-124.45px}}@keyframes dekat{from{scale:1.22}}@keyframes naikhuruf{from{clip-path:inset(0 0 100% 0);transform:translateY(36%)}to{clip-path:inset(0)}}
+</style>
+<script>
+const p = document.querySelector<HTMLElement>(".pesan")!, tombol = [...document.querySelectorAll<HTMLElement>("li button")];
+tombol.forEach((b) => b.addEventListener("click", () => {
+  const pilih = b.getAttribute("aria-pressed") !== "true", n = b.dataset.n!;
+  tombol.forEach((x) => x.setAttribute("aria-pressed", String(x === b && pilih)));
+  p.classList.toggle("ada", pilih); p.inert = !pilih;
+  if (pilih) { p.querySelector("span")!.textContent = n; p.querySelector<HTMLElement>(".cta")!.dataset.wa = `Halo, saya mau ${n.toLowerCase()} ${new Date().getDay() === 2 ? "besok malam" : "malam ini"}. Jam berapa ada kursi kosong?`; }
+}));
+const h = document.querySelector("h1")!, cek = () => h.classList.toggle("panjang", h.textContent!.length > 16);
+new MutationObserver(cek).observe(h, { childList: true, characterData: true, subtree: true }); cek();
+</script>

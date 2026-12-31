@@ -1,0 +1,11 @@
+---
+const jalur = {
+  panah: "M5 12h14M13 6l6 6-6 6",
+  serong: "M7 17 17 7M9 7h8v8",
+  chat: "M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z",
+  centang: "M5 12.5l4.5 4.5L19 7.5",
+};
+interface Props { n: keyof typeof jalur; u?: number }
+const { n, u = 20 } = Astro.props;
+---
+<svg width={u} height={u} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={jalur[n]} /></svg>

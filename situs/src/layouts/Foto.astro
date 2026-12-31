@@ -1,0 +1,10 @@
+---
+import sharp from "sharp";
+interface Props { f: string; alt: string; ukuran?: string; segera?: boolean; class?: string; posisi?: string }
+const { f, alt, ukuran = "100vw", segera = false, class: kelas, posisi } = Astro.props;
+// Lebar asli dibaca saat build, sebab tidak semua foto sampai 1920 px.
+const { width, height } = await sharp(`public/foto/${f}.webp`).metadata();
+const lebar = async (akhir: string) => `/foto/${f}${akhir}.webp ${(await sharp(`public/foto/${f}${akhir}.webp`).metadata()).width}w`;
+const semua = (await Promise.all(["-hp", "-md", ""].map(lebar))).filter((x, i, a) => a.findIndex((y) => y.split(" ")[1] === x.split(" ")[1]) === i).join(", ");
+---
+<img class={kelas} src={`/foto/${f}.webp`} srcset={semua} sizes={ukuran} width={width} height={height} alt={alt} loading={segera ? "eager" : "lazy"} fetchpriority={segera ? "high" : undefined} decoding="async" style={posisi && `object-position:${posisi}`}>

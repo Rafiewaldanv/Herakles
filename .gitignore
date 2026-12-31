@@ -1,0 +1,16 @@
+# Rahasia
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Catatan internal, hanya disimpan di laptop
+/CLAUDE.md
+/AUDIT_*.md
+/dokumen/*
+!/dokumen/05-kredit-foto.md
+
+node_modules
+dist
+.astro

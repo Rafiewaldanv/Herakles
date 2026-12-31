@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kafe, layar terbelah</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&display=swap">
+<style>
+@@DASAR@@
+.kf{container-type:inline-size}.kf a{color:inherit;text-decoration:none}.kf button{font:inherit;color:inherit;cursor:pointer}
+.kf-lay{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}.kf-isi{padding:0 clamp(24px,4.4cqw,64px)}
+.kf-foto{overflow:hidden}.kf-foto img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.kf-foto:hover img{transform:scale(1.04)}
+.kf-awal img{animation:kfzoom 7s cubic-bezier(.2,.7,.2,1)}@keyframes kfzoom{from{transform:scale(1.12)}}
+.kf-link{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s;padding:10px 0}.kf-link:hover{background-size:100% 1.5px}
+.kf-cta{background:#14241F;color:#fff!important;border:0;border-radius:999px;padding:17px 28px;font-weight:600!important;transition:background-color .25s,transform .15s}.kf-cta:hover{background:#B4500F}.kf-cta:active{transform:scale(.96)}
+.kf-baris{display:grid;grid-template-columns:1fr auto 44px;gap:18px;align-items:center;border-top:1px solid #B9C6BB;padding:14px 0;transition:padding .35s cubic-bezier(.2,.7,.2,1)}.kf-baris:hover{padding-left:12px}
+.kf-tab{background:none;border:0;padding:12px 0;opacity:.62;border-bottom:2px solid transparent!important;transition:opacity .2s}.kf-tab:hover,.kf-tab[aria-pressed=true]{opacity:1}.kf-tab[aria-pressed=true]{border-color:#14241F!important}
+.kf-plus{width:44px;height:44px;border-radius:50%;border:1.5px solid #14241F;background:none;font-weight:600!important;transition:background-color .2s,color .2s,transform .15s}.kf-plus:hover,.kf-plus[data-ada=ya]{background:#14241F;color:#fff}.kf-plus:active{transform:scale(.86)}
+.kf :focus-visible{outline:3px solid #B4500F;outline-offset:3px}
+@container (max-width:760px){.kf-lay{grid-template-columns:1fr}.kf-kanan{order:-1}.kf-kanan .kf-foto:not(.kf-awal){display:none}.kf-awal{height:62cqw!important}.kf-nav a:not(.kf-cta){display:none}}
+</style>
+</helmet>
+<div ref="{{ akar }}" class="kf" style="background: #E4EBE3; color: #14241F; font-family: 'Albert Sans', sans-serif; font-size: 17px; line-height: 1.5">
+<div class="kf-lay">
+<div class="kf-isi">
+<header class="kf-nav" style="display: flex; align-items: center; gap: 28px; padding: 22px 0"><b style="font-weight: 600; margin-right: auto">{{ nama }}</b><a class="kf-link" href="#kf-menu">Menu</a><a class="kf-link" href="#kf-lokasi">Lokasi</a></header>
+<div style="padding: clamp(36px, 8cqw, 116px) 0 clamp(48px, 6cqw, 84px)">
+<h1 style="margin: 0; font-family: 'Young Serif', serif; font-weight: 400; font-size: clamp(44px, 6.1cqw, 92px); line-height: .98; letter-spacing: -.02em; text-wrap: balance">Duduk sebentar, kopinya lama terasa</h1>
+<p style="margin: 26px 0 32px; font-size: 19px; max-width: 30em">Biji dari Gayo dan Kintamani, disangrai tiap Selasa. Buka 08.00 sampai 22.00, colokan ada di semua meja.</p>
+<a class="kf-cta" href="#kf-menu" style="display: inline-block">Lihat menu dan pesan</a>
+</div>
+<section id="kf-menu" data-muncul="" style="padding-bottom: 72px">
+<div role="group" aria-label="Kelompok menu" style="display: flex; gap: 28px; margin-bottom: 14px"><sc-for list="{{ tab }}" as="t" hint-placeholder-count="3"><button type="button" class="kf-tab" onClick="{{ t.pilih }}" aria-pressed="{{ t.aktif }}" style="font-size: 19px; font-weight: 500">{{ t.label }}</button></sc-for></div>
+<sc-for list="{{ menu }}" as="m" hint-placeholder-count="5"><div class="kf-baris"><div><div style="font-family: 'Young Serif', serif; font-size: 23px; line-height: 1.2">{{ m.nama }}</div><div style="color: #4A5F55">{{ m.isi }}</div></div><div style="font-size: 19px; font-variant-numeric: tabular-nums">{{ m.harga }}</div><button type="button" class="kf-plus" data-ada="{{ m.ada }}" onClick="{{ m.tambah }}" aria-label="Tambah {{ m.nama }}" style="font-size: 20px; line-height: 1">{{ m.tanda }}</button></div></sc-for>
+<div style="border-top: 1px solid #B9C6BB; padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px"><div aria-live="polite" style="font-size: 21px; font-weight: 600">{{ ringkas }}</div><button type="button" class="kf-cta">Kirim ke WhatsApp</button></div>
+</section>
+<section id="kf-lokasi" data-muncul="" style="border-top: 1px solid #14241F; padding: 28px 0 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px"><div><b style="font-weight: 600">Alamat</b><br>Jalan Contoh 12<br>Parkir motor di belakang</div><div><b style="font-weight: 600">Jam buka</b><br>Tiap hari 08.00–22.00<br>Dapur tutup 21.30</div></section>
+</div>
+<div class="kf-kanan" style="display: flex; flex-direction: column">
+<div class="kf-foto kf-awal" style="height: 58cqw; max-height: 860px"><img src="@@kafe-bar@@" alt="Meja bar kafe dengan lampu gantung dan mesin kopi"></div>
+<div class="kf-foto" data-buka="" style="flex: 1 1 420px; min-height: 420px"><img src="@@kafe-latte@@" alt="Susu dituang ke cangkir kopi"></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nama":{"editor":"text","default":"Kopi Serambi"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { t: 0, isi: { 'Kopi susu gula aren': 2 } }; }
+@@GERAK@@
+  renderVals() {
+    const D = [
+      [['Kopi susu gula aren', 22, 'Dingin, manisnya bisa dikurangi'], ['Kopi tubruk', 12, 'Robusta, disajikan panas'], ['Es kopi pandan', 24, 'Sirup pandan buatan sendiri'], ['Americano', 18, 'Panas atau dingin']],
+      [['Teh tarik', 15, 'Panas atau dingin'], ['Cokelat jahe', 20, 'Panas, jahenya terasa'], ['Es jeruk peras', 14, 'Tanpa gula juga enak'], ['Soda gembira', 18, 'Sirup cocopandan dan susu']],
+      [['Roti bakar cokelat', 18, 'Roti tebal, dua tangkup'], ['Pisang goreng', 16, 'Lima potong, gula halus'], ['Nasi telur kecap', 22, 'Telur setengah matang'], ['Mi goreng jawa', 25, 'Pedasnya bisa dipilih']]
+    ], s = this.state, H = {};
+    D.flat().forEach((x) => { H[x[0]] = x[1]; });
+    const e = Object.entries(s.isi), n = e.reduce((a, x) => a + x[1], 0), total = e.reduce((a, [k, v]) => a + H[k] * v, 0);
+    return {
+      akar: (el) => { this.el = el; }, nama: this.props.nama || 'Kopi Serambi',
+      tab: ['Kopi', 'Bukan kopi', 'Makan'].map((label, i) => ({ label, aktif: i === s.t, pilih: () => this.setState({ t: i }) })),
+      menu: D[s.t].map(([nama, h, isi]) => ({ nama, isi, harga: h + '.000', ada: s.isi[nama] ? 'ya' : 'tidak', tanda: s.isi[nama] || '+', tambah: () => this.setState((o) => ({ isi: { ...o.isi, [nama]: (o.isi[nama] || 0) + 1 } })) })),
+      ringkas: n + ' pesanan, Rp' + (total * 1000).toLocaleString('id-ID')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+:root{--masuk:cubic-bezier(.22,1,.36,1);--sapu:cubic-bezier(.7,0,.2,1);interpolate-size:allow-keywords}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{text-wrap:balance}
+[data-nama]{overflow-wrap:anywhere}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.dibingkai .tanda-contoh{display:none}
+.tanda-contoh{display:flex;justify-content:center;gap:.6em;background:#16152E;color:#D9D8E6;font:400 12px/1 system-ui,sans-serif;text-align:center;position:relative;z-index:20;white-space:nowrap}.tanda-contoh span,.tanda-contoh a{padding-block:8px}.tanda-contoh a{color:#fff;text-underline-offset:3px}
+/* Keterangan kecil untuk kutipan, logo, dan angka karangan. Ikut warna dan huruf template. */
+.ket-contoh{font-size:13px;opacity:.78}
+#wa-contoh{border:0;border-radius:12px;padding:28px;max-width:min(420px,calc(100vw - 40px));font:400 17px/1.5 system-ui,sans-serif;color:#1c1c1c;background:#fff;box-shadow:0 24px 80px rgb(0 0 0/.3)}
+#wa-contoh b{font-weight:600}
+#wa-contoh::backdrop{background:rgb(0 0 0/.45)}
+#wa-isi{white-space:pre-line;background:#E7F6E3;border-radius:8px;padding:14px 16px;margin:14px 0 20px;overflow-wrap:anywhere}
+#wa-contoh button{min-height:48px;padding:0 22px;border:0;border-radius:8px;background:#1c1c1c;color:#fff;font-weight:500}
+#wa-contoh button:active{scale:.97}
+.tanpa-js{padding:20px;background:#fff;color:#1c1c1c;font:400 17px/1.5 system-ui,sans-serif;text-align:center}
+.urung{position:fixed;z-index:30;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);padding:4px 6px 4px 18px;border-radius:10px;background:#1c1c1c;color:#fff;font-size:16px;line-height:1.3}
+.urung button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}.urung button:hover{background:rgb(255 255 255/.14)}
+.sembunyi{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  #wa-contoh[open]{animation:naik .36s var(--masuk)}
+  @supports (animation-timeline:view()){
+    [data-muncul]{animation:naik both linear;animation-timeline:view();animation-range:entry 0% entry 80%}
+    [data-buka]{animation:buka both linear;animation-timeline:view();animation-range:entry 5% cover 38%}
+  }
+}
+@keyframes naik{from{opacity:0;transform:translateY(16px)}}
+@keyframes buka{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Grafik batang satu seri, dipakai dashboard. Warna dari --batang (disorot) dan --redup (lainnya). */
+.grafik{position:relative;padding-left:50px;display:flex;align-items:stretch;gap:2px;height:var(--tinggi,240px);padding-top:32px}
+.grafik::before,.grafik::after{position:absolute;left:0;right:0;height:1px;font-size:13px;line-height:1px;font-variant-numeric:tabular-nums;background:linear-gradient(color-mix(in srgb,currentColor 22%,transparent) 0 0) 100%/calc(100% - 50px) 1px no-repeat}
+.grafik::before{content:attr(data-puncak);top:32px}.grafik::after{content:attr(data-tengah);top:calc(32px + (100% - 60px)/2)}
+.grafik>div{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.grafik i{width:min(100%,40px);margin-top:auto;min-height:2px;border-radius:4px 4px 0 0;background:var(--redup);transition:height .6s var(--masuk),background-color .2s}
+.grafik>div::before{content:"";order:0;flex:1 1 0}.grafik i{flex:none}
+.grafik small{flex:none;width:100%;height:28px;padding-top:7px;text-align:center;font-size:14px;line-height:1.2;border-top:1px solid currentColor;white-space:nowrap}
+.grafik .kini i,.grafik>div:hover i{background:var(--batang)}.grafik .kini small{font-weight:700}
+.grafik .tip{position:absolute;z-index:2;top:-32px;left:50%;translate:-50% 0;white-space:nowrap;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;padding:3px 8px;background:var(--alas,#fff);opacity:0;transition:opacity .16s}
+.grafik>div:first-child .tip{left:0;translate:0 0}.grafik>div:last-child .tip{left:auto;right:0;translate:0 0}
+.grafik:not(:hover) .kini .tip,.grafik>div:hover .tip{opacity:1}
+
+.lepas{object-fit:contain;filter:drop-shadow(0 1.6vw 1.8vw rgb(0 0 0/.28))}
+@media (prefers-reduced-motion:no-preference){.lihat-baru .grafik i{animation:batang-naik .7s var(--masuk) backwards;transform-origin:bottom}.lihat-baru .grafik>div:nth-child(n+3) i{animation-delay:.08s}.lihat-baru .grafik>div:nth-child(n+5) i{animation-delay:.16s}.lihat-baru .grafik>div:nth-child(n+7) i{animation-delay:.24s}}@keyframes batang-naik{from{transform:scaleY(0)}}
+
+/* Grafik garis dan cincin, dipakai dashboard. Warna dari --batang (utama) dan --redup (pembanding). */
+.garis{position:relative;display:flex;height:var(--tinggi,260px);padding:32px 0 0 50px}
+.garis::before,.garis::after{position:absolute;left:0;right:0;height:1px;font-size:13px;line-height:1px;font-variant-numeric:tabular-nums;background:linear-gradient(color-mix(in srgb,currentColor 18%,transparent) 0 0) 100%/calc(100% - 50px) 1px no-repeat}.garis::before{content:attr(data-puncak);top:32px}.garis::after{content:attr(data-tengah);top:calc(32px + (100% - 60px)/2)}
+.garis svg{position:absolute;left:50px;top:32px;width:calc(100% - 50px);height:calc(100% - 60px);overflow:visible}.garis path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}.garis path.kini{stroke:var(--batang);stroke-width:3}.garis path.dulu{stroke:var(--redup);stroke-width:2;stroke-dasharray:2 7}.garis .bidang{fill:var(--batang);opacity:.12}
+.garis>div{position:relative;flex:1;min-width:0;display:flex;align-items:end}.garis small{width:100%;height:28px;padding-top:7px;text-align:center;font-size:14px;line-height:1.2;border-top:1px solid currentColor;white-space:nowrap}
+.garis>div::after{content:"";position:absolute;left:50%;bottom:calc(28px + (100% - 28px)*var(--v));width:12px;height:12px;margin:0 0 -6px -6px;border-radius:50%;background:var(--batang);box-shadow:0 0 0 3px var(--alas,#fff);scale:0;transition:scale .24s var(--masuk)}.garis>div::before{content:"";position:absolute;left:50%;top:0;bottom:28px;width:1px;background:currentColor;opacity:0;transition:opacity .16s}
+.garis>div:hover::after,.garis:not(:hover) .kini::after{scale:1}.garis>div:hover::before{opacity:.35}
+.garis .tip{position:absolute;z-index:2;left:50%;bottom:calc(46px + (100% - 28px)*min(var(--v),.72));translate:calc(var(--i)*-100%) 0;white-space:nowrap;text-align:left;font-weight:600;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:8px;background:var(--gelap-tip,#1c1c1c);color:#fff;opacity:0;pointer-events:none;transition:opacity .16s}.garis>div:hover .tip{opacity:1}
+.legenda{display:flex;justify-content:flex-end;gap:20px;font-size:14px}.legenda span{display:flex;align-items:center;gap:8px}.legenda span::before{content:"";width:20px;border-top:3px solid var(--batang)}.legenda .dulu::before{border-top:2px dashed var(--redup)}
+.cincin{display:grid;gap:24px;align-items:center}.cincin .bulat{position:relative;width:min(100%,260px);margin:auto}.cincin svg{display:block;transform:rotate(-90deg)}.cincin circle{fill:none;stroke-width:17;transition:opacity .2s,stroke-width .3s var(--masuk)}.cincin .bulat p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:14px;line-height:1.3}.cincin .bulat b{display:block;font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.cincin li{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding-block:9px;font-variant-numeric:tabular-nums}.cincin li i{width:14px;height:14px;border-radius:4px}.cincin li small{display:block;font-size:14px;opacity:.8}
+.cincin:has(li:nth-child(1):hover) circle:not(:nth-child(1)),.cincin:has(li:nth-child(2):hover) circle:not(:nth-child(2)),.cincin:has(li:nth-child(3):hover) circle:not(:nth-child(3)),.cincin:has(li:nth-child(4):hover) circle:not(:nth-child(4)),.cincin:has(li:nth-child(5):hover) circle:not(:nth-child(5)),.cincin:has(li:nth-child(6):hover) circle:not(:nth-child(6)){opacity:.2}
+@media (min-width:600px){.cincin{grid-template-columns:260px minmax(0,1fr);gap:48px}}
+@media (prefers-reduced-motion:no-preference){.lihat-baru .garis svg{animation:gambar-garis 1.1s var(--sapu) backwards}.lihat-baru .garis .kini::after{animation:titik-muncul .4s .95s var(--masuk) backwards}.lihat-baru .cincin svg{animation:putar-cincin 1s var(--masuk) backwards}.lihat-baru .cincin circle{animation:isi-cincin 1s var(--masuk) backwards}.lihat-baru .cincin li{animation:naik .5s .25s var(--masuk) backwards}.lihat-baru .cincin li:nth-child(n+3){animation-delay:.35s}.lihat-baru .cincin li:nth-child(n+5){animation-delay:.45s}}@keyframes gambar-garis{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px 0 -20px 0)}}@keyframes titik-muncul{from{scale:0}}@keyframes putar-cincin{from{transform:rotate(-250deg)}}@keyframes isi-cincin{from{stroke-dasharray:0 100}}

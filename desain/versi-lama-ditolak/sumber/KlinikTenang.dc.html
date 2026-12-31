@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jadwal Dokter, klinik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; min-height: 1080px; box-sizing: border-box; background: #FFFFFF; color: #10323D; font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 19px; line-height: 1.4">
+<div style="background: #0B5C73; color: #FFFFFF; padding: 26px 20px 24px"><h1 style="margin: 0; font-size: 40px; line-height: 1.02; font-weight: 700; overflow-wrap: anywhere">{{ nama }}</h1><p style="margin: 12px 0 0">Jalan Contoh 8, lantai 1, ada jalur kursi roda</p></div>
+<div style="padding: 26px 20px 0">
+<h2 style="margin: 0 0 14px; font-size: 29px; line-height: 1.1">Siapa yang praktik {{ hari }}?</h2>
+<div role="group" aria-label="Pilih hari" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ pekan }}" as="h" hint-placeholder-count="6"><button type="button" onClick="{{ h.pilih }}" aria-pressed="{{ h.aktif }}" style="min-height: 52px; border: 2px solid #0B5C73; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; background: {{ h.latar }}; color: {{ h.warna }}">{{ h.label }}</button></sc-for></div>
+<div aria-hidden="true" style="display: flex; justify-content: space-between; margin: 26px 0 8px; font-size: 17px; color: #45636D"><span>08.00</span><span>12.00</span><span>16.00</span><span>20.00</span></div>
+<div style="background: repeating-linear-gradient(90deg, #C9DDE3 0 1px, transparent 1px 33.23%); border-right: 1px solid #C9DDE3; padding: 4px 0 10px">
+<sc-for list="{{ dokter }}" as="d" hint-placeholder-count="4">
+<button type="button" onClick="{{ d.pilih }}" aria-pressed="{{ d.aktif }}" style="display: block; width: 100%; border: 0; background: none; padding: 8px 0 10px; font: inherit; color: inherit; text-align: left; cursor: pointer">
+<span style="display: block; background: #FFFFFF; width: fit-content; padding-right: 8px; line-height: 1.25"><b>{{ d.nama }}</b><br>{{ d.bidang }}</span>
+<span style="display: flex; align-items: center; box-sizing: border-box; margin-top: 6px; margin-left: {{ d.kiri }}; width: {{ d.lebar }}; min-height: 44px; border-radius: 10px; padding: 0 12px; background: {{ d.warna }}; color: {{ d.teks }}; font-weight: 700; white-space: nowrap">{{ d.jam }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="background: #DCECF1; margin-top: 20px; padding: 24px 20px 28px">
+<h2 style="margin: 0; font-size: 25px; line-height: 1.15">Daftar ke {{ terpilih }}</h2>
+<p style="margin: 8px 0 18px">{{ hariBesar }}, {{ jamPilih }}. Datang 15 menit lebih awal dan bawa kartu identitas.</p>
+<label for="pasien" style="display: block; font-weight: 700; margin-bottom: 6px">Nama pasien</label>
+<input id="pasien" type="text" style="width: 100%; min-height: 56px; box-sizing: border-box; border: 2px solid #0B5C73; border-radius: 10px; padding: 0 14px; font: inherit; background: #FFFFFF; color: #10323D">
+<p style="margin: 10px 0 18px; font-size: 17px">Keluhan disampaikan langsung ke dokter, tidak perlu ditulis di sini.</p>
+<button type="button" style="width: 100%; min-height: 60px; border: 0; border-radius: 10px; background: #0B5C73; color: #FFFFFF; font: inherit; font-size: 21px; font-weight: 700; cursor: pointer">Ambil nomor antrean</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nama":{"editor":"text","default":"Klinik Keluarga Melati"},"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { h: 0, d: 1 }; }
+  renderVals() {
+    const N = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], s = this.state;
+    const D = [['dr. Contoh Satu', 'Dokter umum', 8, 14, '012345'], ['drg. Contoh Dua', 'Dokter gigi', 13, 19, '0134'], ['dr. Contoh Tiga', 'Dokter anak', 9, 12.5, '024'], ['Bidan Contoh', 'Kandungan dan KB', 15, 20, '0235'], ['dr. Contoh Empat', 'Dokter umum', 14, 20, '145']];
+    const j = (x) => String(Math.floor(x)).padStart(2, '0') + (x % 1 ? '.30' : '.00');
+    const ada = D.filter((x) => x[4].includes(String(s.h))), p = ada[Math.min(s.d, ada.length - 1)];
+    return {
+      nama: this.props.nama || 'Klinik Keluarga Melati', hari: 'hari ' + N[s.h], hariBesar: N[s.h],
+      pekan: N.map((x, i) => ({ label: x.slice(0, 3), aktif: i === s.h, latar: i === s.h ? '#0B5C73' : '#FFFFFF', warna: i === s.h ? '#FFFFFF' : '#0B5C73', pilih: () => this.setState({ h: i, d: 0 }) })),
+      dokter: ada.map((x, i) => ({ nama: x[0], bidang: x[1], jam: j(x[2]) + '–' + j(x[3]), kiri: ((x[2] - 8) / 12 * 100).toFixed(1) + '%', lebar: ((x[3] - x[2]) / 12 * 100).toFixed(1) + '%', aktif: x === p, warna: x === p ? '#F6C445' : '#BFDCE5', teks: '#10323D', pilih: () => this.setState({ d: i }) })),
+      terpilih: p[0], jamPilih: j(p[2]) + ' sampai ' + j(p[3])
+    };
+  }
+}
+</script>
+</body>
+</html>

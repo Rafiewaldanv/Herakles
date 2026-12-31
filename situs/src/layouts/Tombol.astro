@@ -1,0 +1,9 @@
+---
+// Tombol. Tanpa href, tombol membuka WhatsApp dengan pesan siap isi.
+import Ikon from "./Ikon.astro";
+import { tautanWA, type Isian } from "../data/bisnis";
+interface Props { href?: string; isian?: Isian; rupa?: "tinta" | "kuning" | "tipis"; kecil?: boolean; class?: string; id?: string }
+const { href, isian = {}, rupa = "tinta", kecil, class: kelas, id } = Astro.props;
+const luar = href?.startsWith("http");
+---
+<a class:list={["tombol", rupa, kecil && "kecil", kelas]} id={id} href={href ?? tautanWA(isian)} data-wa={href ? undefined : JSON.stringify(isian)} target={href && !luar ? undefined : "_blank"} rel={href && !luar ? undefined : "noopener"}><span><slot /></span><i><Ikon n={href ? (luar ? "serong" : "panah") : "chat"} /></i></a>

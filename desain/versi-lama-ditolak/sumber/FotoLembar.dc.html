@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lembar Film, fotografer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; min-height: 1080px; box-sizing: border-box; background: #FFFFFF; color: #000000; font-family: 'Archivo Narrow', sans-serif; font-size: 18px; line-height: 1.4">
+<div style="padding: 22px 18px 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><h1 style="margin: 0; font-size: 38px; line-height: .98; font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere">{{ nama }}</h1><div style="flex: none; text-align: right; line-height: 1.25">Lamaran, akad,<br>resepsi kecil</div></div>
+<sc-for list="{{ strip }}" as="t" hint-placeholder-count="3">
+<div style="background: #000000; margin-bottom: 12px; padding: 5px 0">
+<div aria-hidden="true" style="height: 13px; background: repeating-linear-gradient(90deg, transparent 0 7px, #FFFFFF 7px 17px, transparent 17px 26px)"></div>
+<div style="display: flex; gap: 7px; padding: 5px 7px 0"><sc-for list="{{ t.bingkai }}" as="b" hint-placeholder-count="2"><button type="button" onClick="{{ b.pilih }}" aria-pressed="{{ b.aktif }}" aria-label="{{ b.judul }}" style="position: relative; flex: 1 1 0; border: 0; padding: 0; background: none; color: #F2A33A; font: inherit; font-size: 15px; text-align: left; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 184 140" style="display: block; width: 100%; height: auto"><path d="M0 0h184v140H0z" fill="{{ b.w1 }}"/><path d="{{ b.a }}" fill="{{ b.w2 }}"/><path d="{{ b.b }}" fill="{{ b.w3 }}"/><path d="{{ b.c }}" fill="{{ b.w4 }}"/><path d="M24 72C20 26 78 6 118 14c42 8 58 40 44 76-14 34-68 42-104 30C30 110 18 90 30 62" fill="none" stroke="#E3202B" stroke-width="7" stroke-linecap="round" opacity="{{ b.lingkar }}"/></svg><span style="display: block; padding: 3px 4px">{{ b.no }}</span></button></sc-for></div>
+<div aria-hidden="true" style="height: 13px; background: repeating-linear-gradient(90deg, transparent 0 7px, #FFFFFF 7px 17px, transparent 17px 26px)"></div>
+</div>
+</sc-for>
+<div style="padding: 12px 18px 26px">
+<p style="margin: 0 0 18px; font-size: 21px; line-height: 1.3">Lingkari foto yang gayanya kamu suka. <b style="font-weight: 700" aria-live="polite">{{ jumlah }} dipilih.</b></p>
+<div style="border-top: 2px solid #000000"><div style="display: grid; grid-template-columns: 1fr auto; padding: 13px 0; border-bottom: 1px solid #B5B5B5"><b style="font-size: 21px; font-weight: 700">Setengah hari</b><span style="font-size: 21px">Rp1.800.000</span><span>4 jam, 150 foto terpilih</span></div><div style="display: grid; grid-template-columns: 1fr auto; padding: 13px 0; border-bottom: 1px solid #B5B5B5"><b style="font-size: 21px; font-weight: 700">Seharian</b><span style="font-size: 21px">Rp3.200.000</span><span>9 jam, 350 foto, dua fotografer</span></div></div>
+<label for="tglfoto" style="display: block; font-weight: 700; margin: 18px 0 6px">Tanggal acaramu</label>
+<input id="tglfoto" type="date" value="2027-02-20" style="width: 100%; min-height: 52px; box-sizing: border-box; border: 2px solid #000000; border-radius: 0; background: #FFFFFF; color: #000000; padding: 0 12px; font: inherit; font-size: 19px">
+<button type="button" style="width: 100%; min-height: 60px; margin-top: 12px; border: 0; background: #E3202B; color: #FFFFFF; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">Tanya tanggal ini</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nama":{"editor":"text","default":"Foto Tepi Sawah"},"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { p: { 1: true, 2: true } }; }
+  renderVals() {
+    const F = [
+      ['Berdua di bukit', '#C9C9C9', '#8E8E8E', '#3A3A3A', '#F4F4F4', 'M0 96l52-40 40 26 46-46 46 44v60H0z', 'M78 118c0-22 4-30 12-32a9 9 0 1 1 6 0c8 2 10 14 10 32zM106 118c-2-20 2-28 10-30a9 9 0 1 1 6 0c10 2 14 14 14 30z', 'M104 118c4-14 8-22 14-26 8 6 16 16 22 26z'],
+      ['Cincin', '#4A4A4A', '#D8D8D8', '#4A4A4A', '#FFFFFF', 'M70 46a36 36 0 1 0 .1 0zM114 46a36 36 0 1 0 .1 0z', 'M70 56a26 26 0 1 1-.1 0zM114 56a26 26 0 1 1-.1 0z', 'M60 40l10-14 10 14-10 10z'],
+      ['Tangan', '#DADADA', '#6B6B6B', '#A6A6A6', '#FFFFFF', 'M0 84c30-4 56-16 82-14 16 2 26 10 36 14l-30 18c-30 12-60 8-88 14z', 'M184 60c-28 2-46 8-66 10-14 2-24 8-30 14 12 10 34 12 52 8 18 0 32-4 44-4z', 'M98 80l8-4 4 10-8 4z'],
+      ['Bunga meja', '#2E2E2E', '#7C7C7C', '#EDEDED', '#BDBDBD', 'M66 140l8-54h36l8 54z', 'M74 64a16 16 0 1 0 .1 0zM106 58a18 18 0 1 0 .1 0zM90 36a16 16 0 1 0 .1 0z', 'M56 58a11 11 0 1 0 .1 0zM126 46a11 11 0 1 0 .1 0z'],
+      ['Tamu menari', '#7A7A7A', '#E9E9E9', '#1E1E1E', '#1E1E1E', 'M0 0h184v14H0zM20 14l14 18 14-18zM62 14l14 18 14-18zM104 14l14 18 14-18zM146 14l14 18 14-18z', 'M36 140c0-30-4-44 4-56l-14-22 6-4 18 20a10 10 0 1 1 10 2c10 6 10 30 12 60z', 'M112 140c2-30 0-46 8-58a10 10 0 1 1 10-2l20-18 6 6-18 24c2 14 4 30 4 48z'],
+      ['Jalan sawah', '#EFEFEF', '#ADADAD', '#5E5E5E', '#2B2B2B', 'M0 56h184v84H0z', 'M84 56h16l44 84H40z', 'M88 92c0-14 2-18 6-20a5 5 0 1 1 4 0c4 2 6 8 6 20l-2 18H90z']
+    ], s = this.state.p;
+    const b = F.map(([judul, w1, w2, w3, w4, a, bb, c], i) => ({ judul, w1, w2, w3, w4, a, b: bb, c, no: String(i + 12) + 'A', aktif: !!s[i], lingkar: s[i] ? 1 : 0, pilih: () => this.setState((o) => ({ p: { ...o.p, [i]: !o.p[i] } })) }));
+    return { nama: this.props.nama || 'Foto Tepi Sawah', strip: [0, 2, 4].map((i) => ({ bingkai: b.slice(i, i + 2) })), jumlah: Object.values(s).filter(Boolean).length };
+  }
+}
+</script>
+</body>
+</html>

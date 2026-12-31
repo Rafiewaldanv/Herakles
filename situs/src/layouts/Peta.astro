@@ -1,0 +1,24 @@
+---
+// Peta kecil untuk template. Gambarnya denah contoh, sebab alamatnya juga contoh.
+// Di website klien, ganti dengan denah atau peta asli tempatnya. Warnanya ikut template; --pin mengatur warna penanda.
+interface Props { jalan: string; dekat: string; balik?: boolean }
+const { jalan, dekat, balik = false } = Astro.props;
+const x = (n: number) => (balik ? 600 - n : n);
+---
+<figure class="denah"><svg viewBox="0 0 600 380" role="img" aria-label={`Denah contoh: ${jalan}, dekat ${dekat}`}>
+  <g transform={balik ? "translate(600 0) scale(-1 1)" : undefined}>
+    <rect width="600" height="380" fill="currentColor" opacity=".07" />
+    <path d="M396 0h204v132L468 96Z" fill="currentColor" opacity=".1" />
+    <g fill="none" stroke="currentColor" opacity=".2"><path d="M-20 262 330 196 620 246" stroke-width="30" /><path d="M150-20 214 400M424-20 392 208 440 400M-20 96 176 104 404 78" stroke-width="13" /><path d="M208 330 424 318M300 90 316 196M-20 346 206 332" stroke-width="8" /></g>
+    <g fill="currentColor" opacity=".17"><rect x="222" y="118" width="58" height="46" rx="4" /><rect x="60" y="130" width="70" height="52" rx="4" /><rect x="466" y="262" width="76" height="50" rx="4" /><rect x="250" y="244" width="52" height="44" rx="4" /></g>
+  </g>
+  <path class="pin" d="M0 0c-15-20-25-31-25-46a25 25 0 0 1 50 0C25-31 15-20 0 0Z" transform={`translate(${x(332)} 186)`} />
+  <circle cx={x(332)} cy="140" r="9" class="mata" />
+  <text x={x(96)} y="236" text-anchor="middle" transform={`rotate(${balik ? 10.5 : -10.5} ${x(96)} 236)`}>{jalan}</text>
+  <text x={x(504)} y="336" text-anchor="middle" class="kecil">{dekat}</text>
+</svg></figure>
+<style>
+.denah{margin:0;overflow:hidden;border-radius:var(--sudut-peta,8px)}svg{display:block;width:100%;height:auto}
+.pin{fill:var(--pin,currentColor)}.mata{fill:var(--mata,#fff)}
+text{fill:currentColor;font-size:21px;font-weight:600}.kecil{font-size:18px;font-weight:500}@media (max-width:799px){text{font-size:27px}.kecil{font-size:25px}}
+</style>

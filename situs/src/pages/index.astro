@@ -1,0 +1,144 @@
+---
+import Situs from "../layouts/Situs.astro";
+import Tombol from "../layouts/Tombol.astro";
+import Karya from "../layouts/Karya.astro";
+import { template, daftarProduk } from "../data/template";
+const cari = (s: string) => template.find((t) => t.slug === s)!;
+// Gambar pembuka yang berputar, hanya template terbaru (kolom `wakil` di data/template.ts).
+const roda = daftarProduk;
+const prinsip = [
+  ["Mulai dari masalahmu", "Kami bertanya dulu apa yang bikin repot. Jenis websitenya menyusul."],
+  ["Satu orang yang kamu ajak bicara", "Yang mendengar ceritamu adalah yang mengerjakan websitemu."],
+  ["Milikmu sepenuhnya", "Mulai paket Usaha, domain atas namamu. Data pelanggan selalu milikmu."],
+];
+---
+<Situs judul="Usahamu bagus. Orang harus tahu." ket="Herakles membuat website untuk usaha: landing page, portofolio, company profile, web transaksi, dan dashboard admin. Konsultasi gratis." kuning>
+  <section class="awal"><div class="lebar">
+    <h1>Usahamu bagus. <br>Orang harus tahu.</h1>
+    <div class="kata"><p>Herakles membuat website untuk usaha yang mau lebih mudah ditemukan, dipesan, dan diurus.</p>
+      <div class="aksi"><Tombol id="mulai">Konsultasi gratis</Tombol><a class="lihat" href="/produk/">Lihat produk</a></div></div>
+    <div class="putar" role="group" aria-label="Contoh lima jenis website">
+      <div class="roda">{roda.map(([, x], i) => <a class="l" href={`/produk/${x.url}/`} data-pos={i} data-nama={x.nama} tabindex="-1" aria-hidden="true" draggable="false"><picture><source media="(max-width:899px)" srcset={`/potret/${x.wakil}-390.webp`} width="480" height="935"><img src={`/potret/${x.wakil}-hp.webp`} srcset={`/potret/${x.wakil}-hp.webp 800w, /potret/${x.wakil}.webp 1600w`} sizes="56vw" alt="" width="960" height="1125" draggable="false" fetchpriority={i ? "low" : "high"}></picture></a>)}</div>
+      <div class="kendali"><a class="lihat" id="depan" href={`/produk/${roda[0][1].url}/`}>{roda[0][1].nama}</a>
+        <div class="titik">{roda.map(([, x], i) => <button type="button" data-ke={i} aria-label={`Tampilkan ${x.nama}`} aria-pressed={i ? "false" : "true"}></button>)}</div></div>
+    </div>
+  </div></section>
+
+  <section class="lebar ruang soal" id="soal">
+    <h2>Mana yang paling sering kamu alami?</h2>
+    <div class="daftar">
+      {daftarProduk.map(([k, x], i) => <div class:list={["butir", !i && "buka"]}>
+        <h3><button type="button" aria-expanded={i ? "false" : "true"} aria-controls={`j-${k}`}>{x.masalah}</button></h3>
+        <div class="jawab" id={`j-${k}`}><div>
+          <a class="potret" href={`/produk/${x.url}/`} tabindex="-1" aria-hidden="true"><picture><source media="(max-width:899px)" srcset={`/potret/${x.wakil}-390.webp`} width="480" height="935"><img src={`/potret/${x.wakil}-hp.webp`} alt="" loading="lazy" width="960" height="1125"></picture></a>
+          <div class="ket"><p><b>{x.nama}, {x.arti.toLowerCase()}.</b> {x.ket}</p><a class="lihat" href={`/produk/${x.url}/`}>Lihat template {x.nama.toLowerCase()}</a></div>
+        </div></div>
+      </div>)}
+    </div>
+  </section>
+
+  <section class="pita gelap siapa"><div class="lebar">
+    <h2>Herakles mengangkat yang berat. Kamu tetap jaga usaha.</h2>
+    <ul>{prinsip.map(([a, b]) => <li class="muncul"><h3>{a}</h3><p>{b}</p></li>)}</ul>
+  </div></section>
+
+  <section class="lebar ruang">
+    <div class="dua"><h2>Coba sendiri, seperti pelangganmu nanti</h2><p class="antar">Seduh kopinya, geser dinding fotonya, atau buka cerita di balik satu karya. Ini empat dari {template.length} template, dalam lima jenis website.</p></div>
+    <div class="pajang">{["foto-pita", "kafe-belah", "portofolio-teks", "foto-dinding"].map((s) => <div class="muncul"><Karya t={cari(s)} /></div>)}</div>
+    <div class="semua"><Tombol href="/produk/" rupa="tipis">Lihat semua template</Tombol></div>
+  </section>
+
+</Situs>
+<noscript><style>.jawab{display:block!important;visibility:visible!important;opacity:1!important;position:static!important;width:auto!important}.butir{width:auto!important}</style></noscript>
+
+<style>
+.awal{background:var(--kuning);overflow:clip}
+.awal .lebar{padding-top:36px}
+h1{font-size:clamp(54px,8.6vw,136px);line-height:.92}
+.kata{margin-top:24px}.kata p{font-size:20px;line-height:1.4;max-width:24em}
+.aksi{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px}
+.lihat{font-weight:600;text-decoration:none;padding-block:12px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 9px)/100% 2px no-repeat;transition:background-size .36s var(--sapu)}
+.lihat:hover{background-size:0 2px;background-position:100% calc(100% - 9px)}
+.putar{margin-top:36px}
+.roda{position:relative;height:88vw;max-height:560px;perspective:1400px;touch-action:pan-y;user-select:none}
+.l{position:absolute;left:23%;top:0;width:54%;height:100%;overflow:hidden;background:#fff;border-radius:12px;box-shadow:0 20px 56px rgb(22 21 46/.24);transition:transform .9s var(--sapu),opacity .5s;-webkit-user-drag:none}
+/* Bidang pembungkus ada di depan gambar belakang, jadi tidak boleh menangkap tekanan. */
+.roda{transform-style:preserve-3d;pointer-events:none}.l{pointer-events:auto}
+.l img{width:100%;height:auto;pointer-events:none}
+.l[data-pos="0"]{transform:none}
+.l[data-pos="1"]{transform:translate3d(66%,0,-420px)}
+.l[data-pos="4"]{transform:translate3d(-66%,0,-420px)}
+.l:is([data-pos="2"],[data-pos="3"]){transform:translate3d(0,0,-800px);opacity:0;pointer-events:none}
+.kendali{display:flex;flex-direction:column;align-items:center;padding-block:12px 16px}
+.titik{display:flex}
+.kendali button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.titik button::before{content:"";width:10px;height:10px;border-radius:9px;border:2px solid var(--tinta);transition:width .36s var(--masuk),background-color .2s}
+.titik button:hover::before,.titik [aria-pressed=true]::before{background:var(--tinta)}.titik [aria-pressed=true]::before{width:24px}
+@media (prefers-reduced-motion:no-preference){.putar{animation:naik 1s var(--masuk) backwards}}
+@keyframes naik{from{transform:translateY(60px);opacity:0}}
+
+.daftar{margin-top:32px;border-bottom:1px solid var(--tipis)}
+.butir{border-top:1px solid var(--tipis)}
+.butir button{width:100%;border:0;background:none;padding:20px 0;text-align:left;font:400 clamp(28px,3vw,44px)/1.08 var(--judul);letter-spacing:-.018em;cursor:pointer;color:#4A4960;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:color .24s,padding .36s var(--masuk)}
+.butir button:hover,.buka button{color:var(--tinta)}
+.butir button::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(var(--tinta) 0 0) center/12px 2px no-repeat,linear-gradient(var(--tinta) 0 0) center/2px 12px no-repeat,var(--dingin);transition:rotate .36s var(--sapu),background-color .24s}.butir button:hover::after{background-color:var(--krem)}.buka button::after{rotate:135deg;background-color:var(--kuning)}
+.jawab{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .44s var(--masuk),visibility .44s}
+.jawab>div{overflow:hidden;min-height:0}
+.buka .jawab{grid-template-rows:1fr;visibility:visible}
+.potret{display:block;aspect-ratio:1;overflow:hidden;border-radius:var(--r-kartu);background:var(--krem)}.potret img{width:64%;height:auto;margin:7% auto 0;border-radius:16px 16px 0 0;box-shadow:0 12px 40px rgb(22 21 46/.2)}
+.jawab .ket{padding-block:20px 24px;color:var(--tinta)}.jawab b{font-weight:600}.jawab .lihat{display:inline-block;margin-top:8px}
+
+.siapa{margin-top:var(--ruang)}.siapa h2{max-width:12em}
+.siapa ul{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:32px}
+.siapa li{border-top:2px solid var(--kuning);padding-top:20px}.siapa p{color:#D5D4E2;margin-top:10px;max-width:22em}
+/* Di HP contohnya digeser ke samping supaya halaman tidak terlalu panjang. */
+.pajang{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:20px;margin:40px calc(var(--sisi)*-1) 0;padding-inline:var(--sisi);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sisi);scrollbar-width:none}.pajang>div{scroll-snap-align:start}.semua{margin-top:56px}
+@media (min-width:900px){
+  .awal .lebar{padding-top:56px;display:grid;grid-template-columns:8fr 4fr;gap:0 48px;align-items:end}
+  .kendali{flex-direction:row;justify-content:space-between}.kata{margin:0 0 10px}.putar{grid-column:1/-1;margin-top:28px}.roda{height:min(30vw,440px)}
+  .l{left:22%;width:56%;border-radius:16px}.l[data-pos="1"]{transform:translate3d(58%,0,-420px) rotateY(-8deg)}.l[data-pos="4"]{transform:translate3d(-58%,0,-420px) rotateY(8deg)}
+  /* Kalimat masalah di kiri, jawabannya di kanan */
+  .daftar{position:relative;margin-top:64px;min-height:600px;border:0}
+  .butir{width:46%}.butir:last-child{border-bottom:1px solid var(--tipis)}.butir button{padding-block:26px}.buka button{padding-left:20px;box-shadow:inset 6px 0 var(--kuning)}
+  .jawab{position:absolute;right:0;top:0;width:48%;height:100%;display:block;opacity:0;transition:opacity .3s,visibility .3s}.buka .jawab{opacity:1}
+  /* Gambar mengisi sisa tinggi, jadi kolom kanan selalu setinggi daftar di kiri. */
+  .jawab>div{height:100%;display:flex;flex-direction:column}.potret{flex:1;min-height:0;aspect-ratio:auto;box-shadow:0 0 0 1px var(--tipis)}.potret img{width:100%;margin:0;border-radius:0;box-shadow:none}
+  .buka .potret img{animation:sapu .6s var(--sapu)}
+  .jawab .ket{padding-block:24px 0;font-size:20px;max-width:32em}
+  .siapa ul{grid-template-columns:repeat(3,1fr);gap:48px;margin-top:88px}
+  .dua{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end}.dua .antar{margin:0}
+  .pajang{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr 1fr;gap:88px 56px;margin:72px 0 0;padding:0;overflow:visible}.semua{margin-top:88px;text-align:center}
+}
+@keyframes sapu{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+</style>
+<script>
+const butir = [...document.querySelectorAll<HTMLElement>(".butir")];
+butir.forEach((b) => {
+  const t = b.querySelector("button")!, buka = () => butir.forEach((x) => { x.classList.toggle("buka", x === b); x.querySelector("button")!.setAttribute("aria-expanded", String(x === b)); });
+  t.addEventListener("click", buka);
+  // Di layar lebar jawabannya ada di samping, jadi cukup disorot. Jeda pendek supaya kursor yang hanya lewat tidak menggantinya.
+  let jeda = 0; t.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && innerWidth >= 900) jeda = window.setTimeout(buka, 90); }); t.addEventListener("pointerleave", () => clearTimeout(jeda));
+});
+
+// Gambar pembuka berputar: yang kanan maju ke depan, yang depan mundur ke kiri.
+const putar = document.querySelector<HTMLElement>(".putar")!, roda = putar.querySelector<HTMLElement>(".roda")!, l = [...putar.querySelectorAll<HTMLAnchorElement>(".l")];
+const titik = [...putar.querySelectorAll<HTMLElement>("[data-ke]")], depan = putar.querySelector<HTMLAnchorElement>("#depan")!;
+const diam = matchMedia("(prefers-reduced-motion: reduce)").matches; let ke = 0, tahan = false, tampak = true, jam = 0, x0 = 0, geser = false;
+const atur = () => {
+  clearInterval(jam); if (!diam && !tahan && tampak && !document.hidden) jam = window.setInterval(() => maju(ke + 1), 4000);
+};
+const maju = (n: number) => {
+  ke = (n + l.length) % l.length; l.forEach((a, i) => { a.dataset.pos = String((i - ke + l.length) % l.length); });
+  titik.forEach((t, i) => t.setAttribute("aria-pressed", String(i === ke))); depan.textContent = l[ke].dataset.nama!; depan.href = l[ke].href;
+};
+titik.forEach((t) => t.addEventListener("click", () => { maju(Number(t.dataset.ke)); atur(); }));
+l.forEach((a, i) => a.addEventListener("click", (e) => { if (geser || i !== ke) { e.preventDefault(); if (!geser) { maju(i); atur(); } } }));
+roda.addEventListener("pointerdown", (e) => { x0 = e.clientX; geser = false; });
+roda.addEventListener("pointerup", (e) => { const d = e.clientX - x0; if (Math.abs(d) > 40) { geser = true; maju(ke + (d < 0 ? 1 : -1)); atur(); } });
+roda.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { tahan = true; atur(); } });
+roda.addEventListener("pointerleave", () => { tahan = false; atur(); });
+putar.addEventListener("focusin", (e) => { if ((e.target as Element).matches(":focus-visible")) { tahan = true; atur(); } });
+putar.addEventListener("focusout", () => { tahan = false; atur(); });
+document.addEventListener("visibilitychange", atur);
+new IntersectionObserver(([e]) => { tampak = e.isIntersecting; atur(); }).observe(roda);
+</script>

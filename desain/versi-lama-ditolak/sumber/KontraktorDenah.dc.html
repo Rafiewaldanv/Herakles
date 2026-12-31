@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Denah, kontraktor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; min-height: 1080px; box-sizing: border-box; background: #FFFFFF; color: #17336E; font-family: 'Saira Semi Condensed', sans-serif; font-weight: 500; font-size: 17px; line-height: 1.4">
+<div style="padding: 22px 18px 0"><h1 style="margin: 0; font-size: 38px; line-height: 1; font-weight: 700; overflow-wrap: anywhere">{{ nama }}</h1><p style="margin: 10px 0 0; font-size: 18px">Bangun dan renovasi rumah. Sentuh ruangan yang mau dikerjakan.</p></div>
+<div style="background: linear-gradient(#E3EAF8 1px, transparent 1px) 0 0 / 100% 15px, linear-gradient(90deg, #E3EAF8 1px, transparent 1px) 0 0 / 15px 100%; margin-top: 16px; padding: 14px 0">
+<div style="position: relative; width: 354px; height: 390px; margin: 0 auto">
+<svg aria-hidden="true" width="354" height="390" viewBox="0 0 354 390" style="position: absolute; inset: 0"><path d="M40 22h296M40 14v16M336 14v16M16 46v320M8 46h16M8 366h16" stroke="#17336E" stroke-width="1.5" fill="none"/><path d="M36 26l8-8M332 26l8-8M12 50l8-8M12 370l8-8" stroke="#17336E" stroke-width="2.5"/></svg>
+<div style="position: absolute; left: 160px; top: 9px; background: #FFFFFF; padding: 0 6px; font-size: 16px">9,00 m</div>
+<div style="position: absolute; left: -9px; top: 194px; background: #FFFFFF; padding: 0 6px; font-size: 16px; transform: rotate(-90deg)">10,00 m</div>
+<sc-for list="{{ ruang }}" as="r" hint-placeholder-count="6"><button type="button" onClick="{{ r.pilih }}" aria-pressed="{{ r.aktif }}" style="position: absolute; left: {{ r.x }}; top: {{ r.y }}; width: {{ r.w }}; height: {{ r.h }}; box-sizing: border-box; border: 5px solid #17336E; background: {{ r.latar }}; color: {{ r.warna }}; font: inherit; font-weight: 600; line-height: 1.2; padding: 4px; cursor: pointer">{{ r.nama }}<br><span style="font-weight: 400">{{ r.luas }} m²</span></button></sc-for>
+<svg aria-hidden="true" width="354" height="390" viewBox="0 0 354 390" style="position: absolute; inset: 0; pointer-events: none"><path d="M76 364h44M206 206v36M170 134h36M288 206v0M333 262v40M70 48h48M230 48h60" stroke="#FFFFFF" stroke-width="7"/><path d="M76 366v-44a44 44 0 0 1 44 44M70 46h48M230 46h60" stroke="#17336E" stroke-width="1.5" fill="none"/></svg>
+</div>
+</div>
+<div style="background: #17336E; color: #FFFFFF; padding: 22px 18px 24px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 19px"><span>{{ pilihan }}</span><span>{{ luas }} m²</span></div>
+<div style="font-size: 38px; line-height: 1.1; font-weight: 700; margin: 6px 0 4px" aria-live="polite">{{ biaya }}</div>
+<p style="margin: 0 0 16px">Perkiraan kasar. Angka pasti keluar setelah survei.</p>
+<div role="group" aria-label="Mutu bahan" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px"><sc-for list="{{ mutu }}" as="m" hint-placeholder-count="3"><button type="button" onClick="{{ m.pilih }}" aria-pressed="{{ m.aktif }}" style="min-height: 48px; border: 1.5px solid #FFFFFF; font: inherit; font-weight: 600; cursor: pointer; background: {{ m.latar }}; color: {{ m.warna }}">{{ m.nama }}</button></sc-for></div>
+<button type="button" style="width: 100%; min-height: 58px; border: 0; background: #FFB21A; color: #17336E; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">Minta survei ke rumah</button>
+</div>
+<div style="padding: 22px 18px 26px"><h2 style="margin: 0 0 10px; font-size: 23px; font-weight: 700">Yang baru selesai</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left"><div><svg role="img" aria-label="Gambar dapur sebelum renovasi" viewBox="0 0 170 110" style="display: block; width: 100%"><path d="M0 0h170v110H0z" fill="#D5DAE4"/><path d="M0 78h170v32H0z" fill="#9BA5B8"/><path d="M18 52h60v34H18zM96 30h40v56H96z" fill="#6D7890"/><path d="M30 12l12 20-8 14M120 6l-8 16" stroke="#6D7890" stroke-width="2.5" fill="none"/></svg>Sebelum</div><div><svg role="img" aria-label="Gambar dapur sesudah renovasi" viewBox="0 0 170 110" style="display: block; width: 100%"><path d="M0 0h170v110H0z" fill="#CFE0FB"/><path d="M0 82h170v28H0z" fill="#FFB21A"/><path d="M12 46h146v40H12z" fill="#17336E"/><path d="M12 42h146v6H12zM30 14h50v18H30z" fill="#FFFFFF"/><path d="M60 52v28M108 52v28" stroke="#CFE0FB" stroke-width="2"/></svg>Sesudah</div></div>
+<p style="margin: 8px 0 0">Contoh gambar dapur 3 × 4 meter, selesai 26 hari</p></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nama":{"editor":"text","default":"Bangun Karya Mandiri"},"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { p: { 1: true, 4: true }, m: 1 }; }
+  renderVals() {
+    const R = [['Kamar 1', 12, 40, 46, 131, 158], ['Dapur', 12, 166, 46, 170, 91], ['KM', 4, 166, 132, 48, 72], ['Kamar 2', 9, 209, 132, 127, 110], ['Ruang keluarga', 24, 40, 199, 174, 167], ['Teras', 10, 209, 237, 127, 129]], s = this.state;
+    const pilih = R.filter((_, i) => s.p[i]), luas = pilih.reduce((a, x) => a + x[1], 0), M = [['Hemat', 2.8], ['Standar', 3.8], ['Bagus', 5.5]];
+    const jt = luas * M[s.m][1];
+    return {
+      nama: this.props.nama || 'Bangun Karya Mandiri', luas, pilihan: pilih.length + ' ruangan',
+      ruang: R.map(([nama, l, x, y, w, h], i) => ({ nama, luas: l, x: x + 'px', y: y + 'px', w: w + 'px', h: h + 'px', aktif: !!s.p[i], latar: s.p[i] ? '#FFB21A' : '#FFFFFF', warna: '#17336E', pilih: () => this.setState((o) => ({ p: { ...o.p, [i]: !o.p[i] } })) })),
+      biaya: luas ? 'Rp' + Math.round(jt * .9) + '–' + Math.round(jt * 1.15) + ' juta' : 'Pilih ruangan dulu',
+      mutu: M.map(([nama], i) => ({ nama, aktif: i === s.m, latar: i === s.m ? '#FFFFFF' : '#17336E', warna: i === s.m ? '#17336E' : '#FFFFFF', pilih: () => this.setState({ m: i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Papan Menu, kafe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; min-height: 1010px; box-sizing: border-box; background: #4A2618; color: #FFFFFF; font-family: 'Zilla Slab', serif; font-size: 18px; line-height: 1.35; font-weight: 500; font-variant-numeric: lining-nums; display: flex; flex-direction: column">
+<div style="position: relative; padding: 30px 24px 26px; min-height: 236px; box-sizing: border-box; overflow: hidden">
+<svg aria-hidden="true" width="230" height="230" viewBox="0 0 230 230" style="position: absolute; right: -96px; top: -30px"><circle cx="115" cy="115" r="110" fill="#9AD1E8"/><circle cx="115" cy="115" r="98" fill="#B9E1F1"/><circle cx="115" cy="115" r="66" fill="#FFFFFF"/><circle cx="115" cy="115" r="57" fill="#7A431F"/><path d="M115 76c-14 16-34 20-34 40 0 17 14 26 34 40 20-14 34-23 34-40 0-20-20-24-34-40z" fill="#F0D3A8"/><path d="M115 92c-9 10-21 14-21 25 0 10 9 16 21 24 12-8 21-14 21-24 0-11-12-15-21-25z" fill="#7A431F"/></svg>
+<div style="position: relative; width: 236px"><h1 style="margin: 0; font-size: 48px; line-height: .95; font-weight: 700; overflow-wrap: anywhere">{{ nama }}</h1><p style="margin: 18px 0 0">Buka sampai 22.00<br>Jalan Contoh 12,<br>parkir motor di belakang</p></div>
+</div>
+<div role="group" aria-label="Kategori menu" style="display: flex; margin: 0 24px; border: 2px solid #FFFFFF">
+<sc-for list="{{ kategori }}" as="k" hint-placeholder-count="3"><button type="button" onClick="{{ k.pilih }}" aria-pressed="{{ k.aktif }}" style="flex: 1 1 0; min-height: 46px; border: 0; font: inherit; font-weight: 600; cursor: pointer; background: {{ k.latar }}; color: {{ k.warna }}">{{ k.label }}</button></sc-for>
+</div>
+<div style="padding: 14px 24px 26px; flex-grow: 1">
+<sc-for list="{{ menu }}" as="m" hint-placeholder-count="6">
+<div style="padding: 13px 0; border-bottom: 1px solid #7B5745">
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="font-size: 23px; font-weight: 600; line-height: 1.1">{{ m.nama }}</div>
+<div aria-hidden="true" style="flex: 1 1 10px; border-bottom: 3px dotted #B08E7C; height: 10px"></div>
+<div style="font-size: 23px; font-weight: 600; font-variant-numeric: lining-nums tabular-nums">{{ m.harga }}</div>
+<button type="button" onClick="{{ m.tambah }}" aria-label="Tambah {{ m.nama }}" style="width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: #9AD1E8; color: #2E1509; font: inherit; font-size: 26px; line-height: 1; font-weight: 700; cursor: pointer">{{ m.tanda }}</button>
+</div>
+<div style="color: #E6D2C6; padding-right: 54px">{{ m.isi }}</div>
+</div>
+</sc-for>
+<p style="margin: 20px 0 0; color: #E6D2C6">Harga dalam ribuan rupiah. Susu bisa diganti oat, tambah 6.</p>
+</div>
+<div style="background: #9AD1E8; color: #2E1509; padding: 18px 24px 24px">
+<div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 21px; margin-bottom: 12px"><div>{{ jumlah }} pesanan</div><div>{{ total }}</div></div>
+<button type="button" style="width: 100%; min-height: 54px; border: 0; background: #2E1509; color: #FFFFFF; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">Pesan lewat WhatsApp</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nama":{"editor":"text","default":"Kopi Serambi"},"$preview":{"width":390,"height":1010}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { kat: 0, isi: { 'Kopi susu gula aren': 1, 'Kopi tubruk': 1 } }; }
+  renderVals() {
+    const data = [
+      [['Kopi susu gula aren', 22, 'Dingin, manisnya bisa dikurangi'], ['Kopi tubruk', 12, 'Robusta, disajikan panas'], ['Es kopi pandan', 24, 'Sirup pandan buatan sendiri'], ['Americano', 18, 'Panas atau dingin'], ['Kopi tarik', 17, 'Susu kental, berbusa']],
+      [['Teh tarik', 15, 'Panas atau dingin'], ['Cokelat jahe', 20, 'Panas, jahenya terasa'], ['Es jeruk peras', 14, 'Tanpa gula juga enak'], ['Soda gembira', 18, 'Sirup cocopandan dan susu'], ['Air mineral', 6, 'Dingin atau biasa']],
+      [['Roti bakar cokelat', 18, 'Roti tebal, dua tangkup'], ['Pisang goreng', 16, 'Lima potong, gula halus'], ['Nasi telur kecap', 22, 'Telur setengah matang'], ['Mi goreng jawa', 25, 'Pedasnya bisa dipilih'], ['Kentang goreng', 19, 'Porsi untuk berdua']]
+    ];
+    const s = this.state, harga = {};
+    data.flat().forEach((x) => { harga[x[0]] = x[1]; });
+    const isi = Object.entries(s.isi);
+    const total = isi.reduce((a, [k, n]) => a + harga[k] * n, 0);
+    return {
+      nama: this.props.nama || 'Kopi Serambi',
+      kategori: ['Kopi', 'Bukan kopi', 'Makan'].map((l, i) => ({ label: l, aktif: i === s.kat, latar: i === s.kat ? '#FFFFFF' : '#4A2618', warna: i === s.kat ? '#4A2618' : '#FFFFFF', pilih: () => this.setState({ kat: i }) })),
+      menu: data[s.kat].map(([n, h, d]) => ({ nama: n, harga: h, isi: d, tanda: s.isi[n] || '+', tambah: () => this.setState((o) => ({ isi: { ...o.isi, [n]: (o.isi[n] || 0) + 1 } })) })),
+      jumlah: isi.reduce((a, [, n]) => a + n, 0),
+      total: 'Rp' + total + '.000'
+    };
+  }
+}
+</script>
+</body>
+</html>

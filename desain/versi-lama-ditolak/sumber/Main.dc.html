@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Beranda publik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Gabarito:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#1A1B4B}a:hover{color:#C9125A}
+button,input{font:inherit}
+:focus-visible{outline:3px solid #1A1B4B;outline-offset:3px}
+summary{cursor:pointer}
+</style>
+</helmet>
+<div style="font-family: Gabarito, system-ui, sans-serif; color: #1A1B4B; background: #FFFFFF; line-height: 1.5; font-size: 17px">
+
+<div style="background: #FFC91F; padding: 0 0 72px">
+<header style="max-width: 1160px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="font-size: 22px; font-weight: 700; margin-right: auto">Nama Kita</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 500">
+<a href="#template" style="text-decoration: none; padding: 10px 0">Template</a>
+<a href="#harga" style="text-decoration: none; padding: 10px 0">Harga</a>
+<a href="#tanya" style="text-decoration: none; padding: 10px 0">Tanya jawab</a>
+</nav>
+<a href="#harga" style="background: #1A1B4B; color: #FFFFFF; text-decoration: none; padding: 11px 20px; border-radius: 6px; font-weight: 600">Chat WhatsApp</a>
+</header>
+
+<div style="max-width: 1240px; margin: 12px auto 0; padding: 0 20px; box-sizing: border-box">
+<div style="position: relative; background: #FFFFFF; padding: 34px 40px 30px; text-align: center; box-shadow: 0 10px 0 rgba(26,27,75,.14); clip-path: polygon(0 0, 100% 0, 99.4% 50%, 100% 100%, 75% 98.4%, 50% 100%, 25% 98.4%, 0 100%, .6% 50%)">
+<div style="position: absolute; left: 14px; top: 14px; width: 12px; height: 12px; border-radius: 50%; border: 4px solid #1A1B4B; box-sizing: border-box"></div>
+<div style="position: absolute; right: 14px; top: 14px; width: 12px; height: 12px; border-radius: 50%; border: 4px solid #1A1B4B; box-sizing: border-box"></div>
+<div style="font-family: 'Bowlby One', sans-serif; font-size: {{ ukuran }}; line-height: 1.05; color: #C9125A; text-shadow: .035em .035em 0 #FFC91F, .06em .06em 0 #1A1B4B; overflow-wrap: anywhere">{{ namaTampil }}</div>
+<div style="font-size: 22px; font-weight: 600; color: #0A7A43; margin-top: 14px">Sudah buka juga di internet</div>
+</div>
+</div>
+
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 0; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<h1 style="margin: 0; font-size: clamp(38px, 4.8vw, 60px); line-height: 1.05; font-weight: 700; letter-spacing: -.015em; text-wrap: balance">Lihat dulu website usahamu, baru putuskan</h1>
+<p style="margin: 20px 0 32px; font-size: 20px; max-width: 34em">Ketik nama usahamu. Spanduk di atas dan contoh di HP ini langsung ikut berubah.</p>
+<label for="nama" style="display: block; font-weight: 600; margin-bottom: 8px">Nama usaha</label>
+<input id="nama" type="text" maxlength="26" placeholder="{{ contohNama }}" value="{{ nama }}" onChange="{{ gantiNama }}" style="width: 100%; box-sizing: border-box; font-size: 24px; font-weight: 600; padding: 16px 18px; border: 3px solid #1A1B4B; border-radius: 6px; background: #FFFFFF; color: #1A1B4B">
+<div id="jenis" style="font-weight: 600; margin: 24px 0 8px">Jenis usaha</div>
+<div role="group" aria-labelledby="jenis" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ jenis }}" as="j" hint-placeholder-count="4">
+<button type="button" onClick="{{ j.pilih }}" aria-pressed="{{ j.aktif }}" style="padding: 12px 18px; border-radius: 6px; border: 2px solid #1A1B4B; font-weight: 600; cursor: pointer; background: {{ j.latar }}; color: {{ j.warna }}">{{ j.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 36px">
+<a href="#harga" style="background: #C9125A; color: #FFFFFF; text-decoration: none; padding: 16px 26px; border-radius: 6px; font-weight: 600; font-size: 19px">Minta contoh lengkap</a>
+<div style="max-width: 15em; line-height: 1.35">Contohnya kami buat sebelum kamu membayar</div>
+</div>
+</div>
+<div style="flex: 0 1 340px; margin: 0 auto">
+<div style="width: 304px; max-width: 100%; margin: 0 auto; background: #1A1B4B; border-radius: 40px; padding: 12px; box-sizing: border-box">
+<div tabindex="0" aria-label="Contoh website di HP" style="width: 280px; height: 580px; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; border-radius: 29px; background: #FFFFFF">
+<div style="width: 390px; transform: scale(.718); transform-origin: 0 0; margin-bottom: -300px">
+<sc-if value="{{ kafe }}" hint-placeholder-val="{{ true }}"><dc-import name="KafePapan" nama="{{ namaTampil }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ salon }}" hint-placeholder-val="{{ false }}"><dc-import name="SalonMajalah" nama="{{ namaTampil }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ barber }}" hint-placeholder-val="{{ false }}"><dc-import name="BarberPoster" nama="{{ namaTampil }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ bengkel }}" hint-placeholder-val="{{ false }}"><dc-import name="BengkelRambu" nama="{{ namaTampil }}" hint-size="390px,1080px"></dc-import></sc-if>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<section id="template" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px 40px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -.01em">Tiap usaha punya gayanya sendiri</h2>
+<p style="margin: 14px 0 28px; max-width: 38em; font-size: 19px">Semua template kami gambar sendiri. Susunannya mengikuti cara usaha itu bekerja, bukan satu desain yang diganti warna.</p>
+<div role="group" aria-label="Saring template" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px">
+<sc-for list="{{ saringan }}" as="s" hint-placeholder-count="5">
+<button type="button" onClick="{{ s.pilih }}" aria-pressed="{{ s.aktif }}" style="padding: 11px 16px; border-radius: 6px; border: 1.5px solid {{ s.garis }}; cursor: pointer; font-weight: 500; background: {{ s.latar }}; color: {{ s.warna }}">{{ s.label }}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 36px 24px">
+<sc-if value="{{ g1 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="KafePapan" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Papan Menu</b><br>Kafe</figcaption></figure></sc-if>
+<sc-if value="{{ g1 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="KafeMalam" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Buka Malam</b><br>Kedai kopi</figcaption></figure></sc-if>
+<sc-if value="{{ g1 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="RumahMakan" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Meja Hidang</b><br>Rumah makan</figcaption></figure></sc-if>
+<sc-if value="{{ g1 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="KueLapis" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Kue Lapis</b><br>Toko kue dan katering</figcaption></figure></sc-if>
+<sc-if value="{{ g2 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="SalonMajalah" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Sampul Majalah</b><br>Salon rambut</figcaption></figure></sc-if>
+<sc-if value="{{ g2 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="StudioKuku" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Botol Kutek</b><br>Studio kuku</figcaption></figure></sc-if>
+<sc-if value="{{ g2 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="BarberPoster" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Poster Tembok</b><br>Barbershop</figcaption></figure></sc-if>
+<sc-if value="{{ g2 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="KlinikTenang" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Jadwal Dokter</b><br>Klinik</figcaption></figure></sc-if>
+<sc-if value="{{ g3 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="BengkelRambu" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Rambu Jalan</b><br>Bengkel mobil</figcaption></figure></sc-if>
+<sc-if value="{{ g3 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="BengkelNota" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Nota Servis</b><br>Bengkel motor</figcaption></figure></sc-if>
+<sc-if value="{{ g3 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="LaundryLabel" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Label Baju</b><br>Laundry</figcaption></figure></sc-if>
+<sc-if value="{{ g3 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="SewaMotor" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Gantungan Kunci</b><br>Sewa motor</figcaption></figure></sc-if>
+<sc-if value="{{ g4 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="FotoLembar" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Lembar Film</b><br>Fotografer</figcaption></figure></sc-if>
+<sc-if value="{{ g4 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="KontraktorDenah" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Denah</b><br>Kontraktor</figcaption></figure></sc-if>
+<sc-if value="{{ g4 }}" hint-placeholder-val="{{ true }}"><figure style="margin: 0"><div inert="" style="height: 400px; overflow: hidden; border-radius: 6px; border: 1px solid #D9DBE8"><div style="width: 390px; transform: scale(.54); transform-origin: 0 0"><dc-import name="TokoKatalog" hint-size="390px,1080px"></dc-import></div></div><figcaption style="margin-top: 10px; line-height: 1.35"><b style="font-weight: 600">Gantungan Baju</b><br>Toko pakaian</figcaption></figure></sc-if>
+</div>
+</section>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 88px">
+<h2 style="margin: 0 0 32px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -.01em">Bayar setelah melihat contohnya</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 32px 40px">
+<li style="flex: 1 1 260px; border-top: 6px solid #FFC91F; padding-top: 18px"><b style="font-size: 23px; font-weight: 600">1. Kirim nama usaha</b><p style="margin: 8px 0 0">Tambahkan jenis usaha dan nomor WhatsApp. Foto boleh menyusul.</p></li>
+<li style="flex: 1 1 260px; border-top: 6px solid #C9125A; padding-top: 18px"><b style="font-size: 23px; font-weight: 600">2. Buka tautan contoh</b><p style="margin: 8px 0 0">Kamu menerima website berisi nama, menu, dan warnamu sendiri. Coba dari HP.</p></li>
+<li style="flex: 1 1 260px; border-top: 6px solid #0A7A43; padding-top: 18px"><b style="font-size: 23px; font-weight: 600">3. Cocok, baru lanjut</b><p style="margin: 8px 0 0">Kami lengkapi isinya dan pasang di domain atas namamu. Tidak cocok, tidak perlu bayar.</p></li>
+</ol>
+</section>
+
+<section id="harga" style="background: #EEF1FB; padding: 88px 0">
+<div style="max-width: 1160px; margin: 0 auto; padding: 0 24px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -.01em">Harga tahun kedua juga kami tulis</h2>
+<p style="margin: 14px 0 36px; font-size: 19px; max-width: 36em">Domain, hosting, dan perbaikan kecil sudah termasuk.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<article style="flex: 1 1 300px; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 18px; border-radius: 6px"><h3 style="margin: 0; font-size: 26px; font-weight: 600">Etalase</h3><p style="margin: 0; flex-grow: 1">Profil usaha, lokasi, jam buka, tombol WhatsApp, dan Profil Bisnis Google.</p><dl style="margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; font-variant-numeric: tabular-nums"><dt>Tahun pertama</dt><dd style="margin: 0; font-weight: 700">Rp900.000</dd><dt>Tahun kedua</dt><dd style="margin: 0; font-weight: 700">Rp600.000</dd></dl><div style="border-top: 1px solid #D9DBE8; padding-top: 14px">Dibayar per tahun</div></article>
+<article style="flex: 1 1 300px; background: #1A1B4B; color: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 18px; border-radius: 6px"><h3 style="margin: 0; font-size: 26px; font-weight: 600">Pesan WhatsApp</h3><p style="margin: 0; flex-grow: 1">Etalase, ditambah menu atau katalog, keranjang ke WhatsApp, dan halaman admin di HP.</p><dl style="margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; font-variant-numeric: tabular-nums"><dt>Tahun pertama</dt><dd style="margin: 0; font-weight: 700; color: #FFC91F">Rp3.550.000</dd><dt>Tahun kedua</dt><dd style="margin: 0; font-weight: 700; color: #FFC91F">Rp1.800.000</dd></dl><div style="border-top: 1px solid #4A4C80; padding-top: 14px">Rp1.750.000 di awal, lalu Rp150.000 per bulan</div></article>
+<article style="flex: 1 1 300px; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 18px; border-radius: 6px"><h3 style="margin: 0; font-size: 26px; font-weight: 600">Booking</h3><p style="margin: 0; flex-grow: 1">Etalase, ditambah jadwal per pegawai, pengingat, dan cek status pesanan.</p><dl style="margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; font-variant-numeric: tabular-nums"><dt>Tahun pertama</dt><dd style="margin: 0; font-weight: 700">Rp5.750.000</dd><dt>Tahun kedua</dt><dd style="margin: 0; font-weight: 700">Rp3.000.000</dd></dl><div style="border-top: 1px solid #D9DBE8; padding-top: 14px">Rp2.750.000 di awal, lalu Rp250.000 per bulan</div></article>
+</div>
+</div>
+</section>
+
+<section id="tanya" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 32px 72px">
+<h2 style="margin: 0; flex: 1 1 280px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -.01em">Yang sering ditanyakan</h2>
+<div style="flex: 2 1 480px; min-width: 0; font-size: 18px">
+<details open style="border-top: 2px solid #1A1B4B; padding: 18px 0"><summary style="font-weight: 600; font-size: 20px">Domainnya punya siapa?</summary><p style="margin: 10px 0 0">Atas namamu, dan tertulis di perjanjian. Kalau berhenti, domain dan isi website ikut kamu.</p></details>
+<details style="border-top: 1px solid #C5C8DC; padding: 18px 0"><summary style="font-weight: 600; font-size: 20px">Saya tidak punya foto bagus</summary><p style="margin: 10px 0 0">Kami kirim panduan memotret dengan HP. Selama fotonya belum ada, contoh memakai gambar bertanda contoh.</p></details>
+<details style="border-top: 1px solid #C5C8DC; padding: 18px 0"><summary style="font-weight: 600; font-size: 20px">Bisa ganti harga sendiri?</summary><p style="margin: 10px 0 0">Bisa, mulai paket Pesan WhatsApp. Halaman adminnya dibuat untuk HP.</p></details>
+<details style="border-top: 1px solid #C5C8DC; border-bottom: 1px solid #C5C8DC; padding: 18px 0"><summary style="font-weight: 600; font-size: 20px">Bisa sekalian kasir dan struk?</summary><p style="margin: 10px 0 0">Bisa, sebagai tambahan. Struk dikirim lewat WhatsApp atau dicetak dari HP Android.</p></details>
+</div>
+</section>
+
+<footer style="background: #C9125A; color: #FFFFFF; padding: 64px 0">
+<div style="max-width: 1160px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center; justify-content: space-between">
+<div style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 700; line-height: 1.1; max-width: 17em; overflow-wrap: anywhere">Mau lihat website {{ namaTampil }} yang lengkap?</div>
+<a href="#template" style="background: #FFC91F; color: #1A1B4B; text-decoration: none; padding: 16px 26px; border-radius: 6px; font-weight: 600; font-size: 19px">Minta contoh lengkap</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { nama: '', jenis: 'kafe', grup: 0 }; }
+  renderVals() {
+    const { nama, jenis, grup } = this.state;
+    const contoh = { kafe: 'Kopi Serambi', salon: 'Salon Arunika', barber: 'Pangkas Bang Jali', bengkel: 'Bengkel Jaya Roda' };
+    const namaTampil = nama.trim() || contoh[jenis];
+    const label = { kafe: 'Kafe', salon: 'Salon', barber: 'Barbershop', bengkel: 'Bengkel' };
+    const saring = ['Semua', 'Makan dan minum', 'Perawatan', 'Kendaraan dan jasa', 'Karya dan toko'];
+    const g = (n) => grup === 0 || grup === n;
+    return {
+      nama, namaTampil, contohNama: contoh[jenis],
+      gantiNama: (e) => this.setState({ nama: e.target.value }),
+      ukuran: 'clamp(26px, ' + Math.min(8, 96 / namaTampil.length).toFixed(2) + 'vw, 108px)',
+      jenis: Object.keys(label).map((k) => ({ label: label[k], aktif: k === jenis, latar: k === jenis ? '#1A1B4B' : '#FFC91F', warna: k === jenis ? '#FFFFFF' : '#1A1B4B', pilih: () => this.setState({ jenis: k }) })),
+      kafe: jenis === 'kafe', salon: jenis === 'salon', barber: jenis === 'barber', bengkel: jenis === 'bengkel',
+      saringan: saring.map((l, i) => ({ label: l, aktif: i === grup, latar: i === grup ? '#1A1B4B' : '#FFFFFF', warna: i === grup ? '#FFFFFF' : '#1A1B4B', garis: i === grup ? '#1A1B4B' : '#9FA3C4', pilih: () => this.setState({ grup: i }) })),
+      g1: g(1), g2: g(2), g3: g(3), g4: g(4)
+    };
+  }
+}
+</script>
+</body>
+</html>

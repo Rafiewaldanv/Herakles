@@ -1,0 +1,84 @@
+---
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/source-sans-3";
+import Foto from "../layouts/Foto.astro";
+const { nama } = Astro.props;
+const turun = [
+  { f: "teh-lingkar", a: "Kebun teh melingkar di puncak bukit, dilihat dari udara", h: "1.500 m di atas laut", pos: "50% 60%" },
+  { f: "teh-pemetik", a: "Tiga pemetik di tengah kebun teh berkabut", h: "Setinggi pinggang", pos: "50% 60%", j: "Dipetik tangan sebelum matahari tinggi" },
+  { f: "teh-tangan", a: "Dua tangan memeriksa daun teh yang sudah layu", h: "Di telapak tangan", pos: "60% 50%", j: "Diolah di hari yang sama, di pabrik sendiri" },
+  { f: "teh-tuang", a: "Teh panas dituang ke cangkir kaca", h: "Di meja pelangganmu", pos: "50% 92%", j: "Sampai di cangkir dengan rasa yang sama" },
+];
+const tahap = [["Petik", "05.30 sampai 09.00", "Dua daun dan satu pucuk, dipetik tangan sebelum matahari tinggi.", "teh-daun", "Pucuk daun teh terkena matahari"], ["Layu", "14 jam", "Daun dihampar tipis sampai lentur dan harumnya keluar.", "teh-layu", "Daun teh segar dihampar di bak pelayuan"], ["Giling", "40 menit", "Digulung pelan supaya daun tidak hancur.", "teh-tangan", "Tangan memeriksa gulungan daun teh"], ["Kering", "25 menit", "Suhu dijaga, lalu daun disortir menurut ukuran.", "teh-kering", "Teh kering di dalam mangkuk"]];
+const teh = [["Teh hitam", "Pekat, sedikit manis", "250 kg", "#9A3412"], ["Teh hijau", "Segar, ringan", "120 kg", "#C5C04A"], ["Teh putih", "Halus, wangi bunga", "15 kg", "#EBD9A0"], ["Teh melati", "Untuk kedai dan kafe", "180 kg", "#DDA94A"]];
+const mitra = [["Kedai dan kafe", "Mulai 5 kg per bulan", "Kemasan 1 kg, kartu takaran seduh untuk barista"], ["Hotel dan restoran", "Mulai 20 kg per bulan", "Kantong saji satu teko, pengiriman terjadwal"], ["Merek sendiri", "Mulai 100 kg per panen", "Racikan khusus, dikemas dengan labelmu"]];
+---
+<div class="tl">
+  <header><b data-nama>{nama}</b><nav aria-label="Utama"><a href="#kebun">Kebun</a><a href="#proses">Proses</a><a href="#teh">Teh kami</a><a href="#mitra">Kemitraan</a></nav></header>
+  <main>
+    <section class="turun" data-gulir="tahan"><div class="panggung">
+      {turun.map((x, i) => <div class="lapis" style={`--i:${i}`}><Foto f={x.f} alt={x.a} segera={!i} posisi={x.pos} /></div>)}
+      <h1>Teh dari satu lereng, sejak 1974</h1><p class="antar">Kami menanam, mengolah, dan mengirim sendiri ke kedai, hotel, dan merek teh.</p>
+      {turun.slice(1).map((x, i) => <p class="kata" style={`--i:${i + 1}`}>{x.j}</p>)}
+      <ol class="ukur" aria-hidden="true">{turun.map((x, i) => <li style={`--i:${i}`}>{x.h}</li>)}</ol>
+    </div></section>
+
+    <section id="kebun" class="siapa"><div class="kata-siapa"><h2>Kebun keluarga yang masih mengenal setiap petaknya</h2><p>Dimulai dari empat hektare di kaki gunung, kini 42 hektare. Pemetiknya dari kampung di bawah kebun, sebagian sudah generasi ketiga. Tidak ada perantara, jadi kamu tahu daunnya dari petak mana.</p></div>
+      <figure data-gulir><Foto f="teh-lengkung" alt="Barisan tanaman teh melengkung seperti sidik jari, dilihat dari udara" ukuran="(min-width:900px) 60vw, 100vw" /></figure>
+      <dl><div><dd>42 ha</dd><dt>Luas kebun</dt></div><div><dd>63</dd><dt>Pemetik tetap</dt></div><div><dd>565 kg</dd><dt>Teh kering per bulan</dt></div></dl></section>
+
+    <section id="proses" class="proses"><div class="gbr">{tahap.map(([, , , f, a], i) => <div class:list={[!i && "ada"]}><Foto f={f} alt={a} ukuran="(min-width:900px) 50vw, 100vw" /></div>)}</div><div class="tahap"><h2>Satu hari di pabrik kecil kami</h2>{tahap.map(([a, b, c], i) => <details name="tahap" open={!i}><summary><span>{a}</span><span>{b}</span></summary><p>{c}</p></details>)}</div></section>
+
+    <section id="teh" class="teh"><div><h2>Pilih teh, minta sampelnya</h2><p>Sampel 50 gram per jenis. Yang tertulis adalah kesanggupan kirim per bulan.</p></div><form>{teh.map(([a, b, c, w], i) => <label style={`--w:${w}`}><input type="checkbox" value={a} checked={!i}><span class="n">{a}<small>{b}</small></span><span class="k">{c}</span></label>)}<button type="button" class="cta" id="kirim" data-wa="">Minta sampel</button></form></section>
+
+    <section id="mitra" class="kirim"><h2>Kami kirim ke tiga jenis mitra</h2><ul>{mitra.map(([a, b, c]) => <li data-muncul><h3>{a}</h3><b>{b}</b><p>{c}</p></li>)}</ul><p class="surat">Setiap kiriman disertai catatan petak, tanggal petik, dan hasil uji kadar air. Pabrik kami memegang izin edar dan sertifikat halal.</p><p class="ket-contoh">Angka dan sertifikat contoh</p></section>
+
+    <section class="datang" data-gulir><div class="kabut"><Foto f="teh-embun" alt="Kebun teh di lereng tertutup kabut" posisi="50% 70%" /></div><div><h2>Datang dan lihat sendiri</h2><p>Kunjungan mitra setiap Selasa dan Kamis pagi. Kami jemput dari terminal.</p><button type="button" class="cta" data-wa="Halo, saya mau mengunjungi kebun.&#10;Nama usaha: &#10;Tanggal: ">Atur kunjungan</button></div></section>
+  </main>
+  <footer><b data-nama>{nama}</b><span>Jalan Kebun Contoh, Kilometer 9</span><span>mitra@contoh.id</span></footer>
+</div>
+<style>
+.tl{--h:#10291F;--m:#D3E068;--k:#F1F4EC;--s:#4B6156;background:#fff;color:var(--h);font:400 18px/1.55 "Source Sans 3 Variable",sans-serif}
+.tl :focus-visible{outline:3px solid #2F7A54;outline-offset:3px}
+header{position:absolute;inset:auto 0 auto;z-index:5;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:16px 20px;color:#fff}header b{margin-right:auto;font:500 23px/1.1 "Newsreader Variable",serif;letter-spacing:-.02em;padding-block:10px}
+nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:500;padding-block:10px;background:linear-gradient(var(--m) 0 0) 0 calc(100% - 7px)/0 2px no-repeat;transition:background-size .3s var(--masuk)}nav a:hover{background-size:100% 2px}
+h1,h2,h3{font-family:"Newsreader Variable",serif;font-weight:400;letter-spacing:-.035em;line-height:1}
+h1,.kata{font-size:clamp(46px,7.6vw,124px)}h2{font-size:clamp(38px,4.9vw,76px)}
+/* Turun dari udara ke cangkir. --t berjalan 0 sampai 3, satu angka per foto. */
+.turun{height:440svh;background:var(--h)}.panggung{--t:calc(var(--p,0)*3.25);position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;color:#fff;isolation:isolate}
+.lapis{position:absolute;inset:0;z-index:-1;--q:clamp(0,var(--t) - var(--i) + 1,1);clip-path:circle(calc(var(--q)*var(--q)*120%) at 50% 54%)}.lapis:first-child{clip-path:none}.lapis :global(img){scale:calc(1 + max(0,var(--t) - var(--i))*.42 + (1 - var(--q))*.3)}.lapis::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(8 26 19/.55),rgb(8 26 19/.16) 40%,rgb(8 26 19/.72))}
+.panggung h1,.kata{position:absolute;inset:auto 20px 132px;max-width:8.6em;text-wrap:balance}.kata{font-family:"Newsreader Variable",serif;letter-spacing:-.035em;line-height:1;--d:calc(var(--t) - var(--i));opacity:calc(1.5 - max(var(--d),-1*var(--d))*3.4);translate:0 calc(var(--d)*-70px)}.kata:last-of-type{--d:min(0,var(--t) - var(--i))}
+.panggung h1{opacity:calc(1 - var(--t)*2.6);translate:0 calc(var(--t)*-70px)}.panggung .antar{position:absolute;inset:auto 20px 60px;max-width:26em;opacity:calc(1 - var(--t)*4)}
+@media (prefers-reduced-motion:no-preference){.lapis:first-child{animation:datang 2.2s var(--masuk) backwards}}@keyframes datang{from{transform:scale(1.18)}}
+.ukur{display:none}
+@media (prefers-reduced-motion:reduce),(scripting:none){.turun{height:100svh}.lapis:nth-child(n+2),.kata,.ukur{display:none!important}}
+.siapa{padding:88px 20px;display:grid;gap:40px}.kata-siapa p{margin-top:22px;max-width:32em;font-size:19px;color:var(--s)}.siapa figure{overflow:clip;aspect-ratio:4/3;border-radius:50% 50% 0 0/38% 38% 0 0}.siapa figure :global(img){scale:1.24;rotate:calc((var(--p,.5) - .5)*9deg);translate:0 calc((var(--p,.5) - .5)*-9%)}
+dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px}dl div{display:flex;flex-direction:column}dd{font:400 clamp(30px,4.4vw,68px)/1 "Newsreader Variable",serif;letter-spacing:-.04em;white-space:nowrap}dt{margin-top:8px;font-size:16px;color:var(--s)}
+.proses{background:var(--h);color:#fff;display:grid}.gbr{position:relative;height:86vw;max-height:900px;overflow:hidden}.gbr>div{position:absolute;inset:0;clip-path:inset(100% 0 0);transition:clip-path .8s var(--sapu)}.gbr :global(img){scale:1.14;transition:scale 1.4s var(--masuk)}.gbr .ada{clip-path:inset(0);z-index:1}.gbr .ada :global(img){scale:1}.gbr .lalu{clip-path:inset(0);transition:none}.tahap{padding:56px 20px 64px}.tahap h2{margin-bottom:32px}
+.proses :focus-visible,.turun :focus-visible,header :focus-visible,.datang :focus-visible{outline-color:var(--m)}
+details{border-top:1px solid rgb(255 255 255/.28)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:18px;font-size:18px;transition:color .2s}summary::-webkit-details-marker{display:none}summary span:first-child{font:400 34px/1.1 "Newsreader Variable",serif}summary:hover,details[open] summary{color:var(--m)}
+details p{padding-bottom:24px;max-width:28em}details::details-content{height:0;overflow:clip;transition:height .4s var(--masuk),content-visibility .4s allow-discrete}details[open]::details-content{height:auto}
+.teh{padding:88px 20px;display:grid;gap:32px}.teh>div p{margin-top:16px;max-width:26em;color:var(--s)}
+/* Lingkaran di depan nama adalah warna seduhannya. Terisi saat dipilih. */
+form label{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid #C3CFC3;cursor:pointer}
+input{appearance:none;width:52px;height:52px;margin:0;border:3px solid var(--w);border-radius:50%;background:radial-gradient(circle,var(--w) 98%,transparent) center/0 0 no-repeat;transition:background-size .5s var(--masuk),scale .4s var(--masuk)}input:checked{background-size:100% 100%;box-shadow:inset 0 0 0 4px #fff}
+.n{font-size:21px;font-weight:500;line-height:1.3;transition:translate .4s var(--masuk)}small{display:block;font-size:16px;font-weight:400;color:var(--s)}.k{font-weight:600;font-variant-numeric:tabular-nums}
+@media (hover:hover){form label:hover .n{translate:10px 0}form label:hover input{scale:1.1;background-size:100% 100%}}
+.cta{margin-top:24px;min-height:56px;padding:0 30px;border:0;border-radius:99px;background:var(--m);color:var(--h);font-weight:700;transition:background-color .24s,color .24s,scale .12s}.cta:hover{background:var(--h);color:var(--m)}.cta:active{scale:.96}
+.kirim{background:var(--k);padding:88px 20px}.kirim ul{display:grid;gap:32px;margin:40px 0}.kirim li{border-top:2px solid var(--h);padding-top:18px}.kirim h3{font-size:clamp(28px,2.7vw,42px)}.kirim li b{display:block;margin-top:14px;font-weight:600}.kirim li p{color:var(--s);max-width:20em}.surat{max-width:34em;font-size:20px}.kirim .ket-contoh{margin-top:14px}
+.datang{position:relative;height:max(600px,92svh);color:#fff;display:grid;align-items:end;isolation:isolate;overflow:clip}.kabut{position:absolute;inset:0;z-index:-1;scale:calc(1.22 - var(--p,1)*.2)}.kabut::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgb(8 26 19/.86))}.datang>div:last-child{padding:0 20px 52px}.datang p{max-width:28em;margin-top:16px}.datang .cta:hover{background:#fff;color:var(--h)}
+footer{display:flex;flex-wrap:wrap;gap:8px 32px;padding:28px 20px;background:var(--h);color:#D5E0D6}footer b{margin-right:auto;color:#fff}
+@media (max-width:600px){header b{width:100%}nav{gap:18px}}
+@media (min-width:900px){header{padding:28px 56px}nav{gap:32px}.panggung h1,.kata{inset:auto auto 150px 56px}.panggung .antar{inset:auto auto 72px 56px;font-size:21px}
+.ukur{position:absolute;right:56px;top:50%;translate:0 -50%;display:grid;gap:46px;padding-right:24px;text-align:right;font-weight:500}.ukur::before,.ukur::after{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:rgb(255 255 255/.35);transform-origin:0 0}.ukur::after{background:var(--m);transform:scaleY(clamp(.06,var(--t)/3,1))}.ukur li{--d:calc(var(--t) - var(--i));opacity:clamp(.55,1.3 - max(var(--d),-1*var(--d)),1)}
+.siapa{padding:152px 56px 136px;grid-template-columns:5fr 6fr;gap:72px 88px;align-items:center}.siapa figure{grid-row:1/3;grid-column:2;aspect-ratio:4/4.6}.siapa dl{align-self:end}.siapa h2{font-size:clamp(38px,4.2vw,66px)}
+.proses{grid-template-columns:1fr 1fr}.gbr{height:100%;max-height:none}.tahap{padding:128px 56px}.tahap h2{margin-bottom:72px}.teh{grid-template-columns:5fr 7fr;gap:80px;padding:152px 56px}form label{padding-block:22px}.n{font-size:27px}
+.kirim{padding:128px 56px}.kirim ul{grid-template-columns:repeat(3,1fr);gap:40px;margin:72px 0}.kirim h2{max-width:10em}.datang>div:last-child{padding:0 56px 80px}footer{padding:32px 56px}}
+</style>
+<script>
+const f = [...document.querySelectorAll<HTMLInputElement>("input[type=checkbox]")], k = document.querySelector<HTMLButtonElement>("#kirim")!;
+const susun = () => { const p = f.filter((x) => x.checked).map((x) => x.value.toLowerCase()); k.textContent = p.length ? `Minta ${p.length} sampel` : "Tanya dulu"; k.dataset.wa = p.length ? `Halo, saya mau minta sampel ${p.join(", ")}.\nNama usaha: \nAlamat kirim: ` : "Halo, saya mau tanya soal teh untuk usaha saya."; };
+f.forEach((x) => x.addEventListener("change", susun)); susun();
+const gbr = [...document.querySelectorAll<HTMLElement>(".gbr>div")];
+document.querySelectorAll("details").forEach((d, i) => d.addEventListener("toggle", () => { if (d.open && !gbr[i].classList.contains("ada")) gbr.forEach((g, n) => { const dulu = g.classList.contains("ada"); g.classList.toggle("lalu", dulu && n !== i); g.classList.toggle("ada", n === i); }); }));
+</script>

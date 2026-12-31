@@ -1,0 +1,102 @@
+---
+import "@fontsource-variable/rubik";
+const { nama } = Astro.props;
+const gelas = [["es-kopi", "Kopi susu dingin", 452, 1464, "#FFE14D"], ["matcha", "Matcha susu", 401, 701, "#CBE86F"], ["jeruk", "Jeruk peras", 671, 578, "#FFC04A"], ["stroberi", "Stroberi kental", 560, 625, "#FFC2D1"]] as const;
+---
+<div class="kp">
+  <header><div><b data-nama>{nama}</b><span>Meja 7</span></div><p id="status" hidden></p></header>
+  <section id="sampul" data-kursor style={`--w:${gelas[0][4]}`}><h1>Mau minum apa?</h1>
+    <div class="gelas">{gelas.map(([g, n, w, h], i) => <img class:list={["lepas", g, !i && "ada"]} src={`/foto/lepas/${g}.webp`} width={w} height={h} alt={n} fetchpriority={i ? "low" : "high"}>)}</div>
+    <div class="info"><p id="s-nama"></p><p id="s-ket"></p><button type="button" class="cta" id="s-tambah"></button></div>
+    <div class="ganti-g" role="group" aria-label="Pilih minuman">{gelas.map(([g, n, , , w], i) => <button type="button" data-g={i} data-w={w} style={`--w:${w}`} aria-label={n} aria-pressed={i ? "false" : "true"}><img src={`/foto/lepas/${g}.webp`} alt=""></button>)}</div>
+  </section>
+  <div class="tata">
+    <nav aria-label="Kelompok menu" id="kelompok"></nav>
+    <main><div id="menu"></div></main>
+    <aside id="keranjang" aria-label="Pesanan"><div id="isi"></div></aside>
+  </div>
+  <button type="button" id="buka" hidden></button>
+  <dialog id="atur" aria-labelledby="aj"></dialog>
+</div>
+<style is:global>
+.kp{--b:#2338D6;--n:#0E1550;--l:#E9EDFF;--k:#FFE14D;background:#fff;color:var(--n);font:400 17px/1.45 "Rubik Variable",sans-serif;min-height:100svh;padding-bottom:100px;
+  & :focus-visible{outline:3px solid var(--n);outline-offset:3px;border-radius:6px}
+  & h1{font-weight:700;font-size:clamp(42px,5vw,72px);letter-spacing:-.055em;line-height:.98;margin:28px 0 8px}& h2{font-weight:700;font-size:27px;letter-spacing:-.035em;line-height:1.1}& h3{font-size:18px;font-weight:600;line-height:1.25}
+  & header{background:var(--b);color:#fff;padding:18px 20px}& header div{display:flex;justify-content:space-between;align-items:center;gap:16px}& header b{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.1}& header span{background:var(--k);color:var(--n);font-weight:700;padding:6px 14px;border-radius:99px;white-space:nowrap}
+  & #status{margin-top:16px;padding-top:14px;border-top:1px solid rgb(255 255 255/.35);font-weight:600}& #status i{display:block;height:6px;border-radius:9px;margin-top:10px;background:linear-gradient(var(--k) 0 0) no-repeat 0 0/var(--maju,10%) 100%,rgb(255 255 255/.25);transition:background-size .8s cubic-bezier(.22,1,.36,1)}
+  & #kelompok{position:sticky;top:0;z-index:4;background:#fff;display:flex;gap:4px;padding:10px 12px;overflow-x:auto;scrollbar-width:none}& #kelompok a{white-space:nowrap;text-decoration:none;font-weight:600;padding:11px 16px;border-radius:99px;transition:background-color .2s,color .2s}& #kelompok a:hover{background:var(--l)}& #kelompok a[aria-current]{background:var(--n);color:#fff}
+  & main{padding:0 20px}& #menu section{padding-top:36px;scroll-margin-top:52px}& section ul{margin-top:8px}
+  & .item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding-block:16px;border-bottom:1px solid #D5DAF3}& .item p{color:#4C5488;font-size:16px}& .item strong{font-weight:600;font-variant-numeric:tabular-nums}& .item .gb{grid-column:1/-1;height:200px;border-radius:20px;overflow:hidden;margin-bottom:8px;background:var(--w,var(--l))}& .item .gb img{transition:transform .7s cubic-bezier(.22,1,.36,1)}& .item .gb .lepas{object-fit:contain;padding:14px;filter:drop-shadow(0 12px 10px rgb(14 21 80/.22))}& .item .gb .es-kopi{height:190%;margin-top:-128px}& .item:hover .gb img{transform:scale(1.07) rotate(-2deg)}
+  & .tambah{min-width:52px;height:52px;border:0;border-radius:99px;background:var(--l);color:var(--b);font-weight:700;font-size:22px;line-height:1;transition:background-color .2s,color .2s,scale .12s}& .tambah:hover,& .tambah.ada{background:var(--b);color:#fff}& .tambah:active{scale:.88}
+  & #keranjang{display:none}& #buka{position:fixed;z-index:6;inset:auto 16px max(16px,env(safe-area-inset-bottom));min-height:62px;border:0;border-radius:20px;background:var(--n);color:#fff;font-weight:700;padding:0 22px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 32px rgb(14 21 80/.34);animation:naik .36s cubic-bezier(.22,1,.36,1)}& #buka[hidden]{display:none}& #buka:active{scale:.98}
+  & .baris{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding-block:14px;border-bottom:1px solid #C6CEF2}& .baris small{display:block;font-size:15px;color:#4C5488;font-weight:400}& .hitung{display:flex;align-items:center;gap:4px;font-weight:700}& .hitung button{width:36px;height:36px;border:0;border-radius:50%;background:#fff;font-weight:700;line-height:1;transition:background-color .2s,scale .12s}& .hitung button:hover{background:var(--k)}& .hitung button:active{scale:.88}& .hitung span{min-width:24px;text-align:center}
+  & .jumlah{display:flex;justify-content:space-between;font-weight:700;font-size:23px;letter-spacing:-.03em;margin:20px 0}
+  & .cta{width:100%;min-height:58px;border:0;border-radius:18px;background:var(--b);color:#fff;font-weight:700;transition:background-color .2s,color .2s,scale .12s}& .cta:hover{background:var(--k);color:var(--n)}& .cta:active{scale:.98}
+  & dialog{border:0;margin:auto auto 0;width:min(560px,100vw);max-width:none;max-height:88svh;padding:28px 24px max(24px,env(safe-area-inset-bottom));border-radius:28px 28px 0 0;color:inherit;background:var(--l);overflow:auto}& dialog::backdrop{background:rgb(14 21 80/.6)}& dialog[open]{animation:naikpenuh .4s cubic-bezier(.22,1,.36,1)}
+  & fieldset{border:0;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}& legend{font-weight:600;margin-bottom:8px}& fieldset input{position:absolute;opacity:0}& fieldset span{display:grid;place-items:center;min-height:50px;border-radius:14px;background:#fff;font-weight:600;cursor:pointer;transition:background-color .2s,color .2s}& fieldset input:checked+span{background:var(--n);color:#fff}& fieldset input:focus-visible+span{outline:3px solid var(--b);outline-offset:2px}
+  & .catat{display:block;font-weight:600;margin:22px 0}& .catat input{display:block;width:100%;height:52px;margin-top:8px;border:2px solid #7A84BE;border-radius:14px;background:#fff;padding:0 14px;font-weight:400}& .tutup{width:100%;min-height:50px;margin-top:6px;border:0;background:none;font-weight:600}
+  & .kosong{color:#4C5488;margin-top:10px}
+}
+@keyframes naikpenuh{from{transform:translateY(100%)}}
+@media (min-width:1000px){.kp{padding-bottom:0;& header{padding:20px 40px;display:flex;justify-content:space-between;align-items:center;gap:40px}& header div{gap:24px}& #status{border:0;margin:0;padding:0;width:360px}& .tata{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;align-items:start}& #kelompok{flex-direction:column;top:0;padding:48px 24px}& #kelompok a{align-self:start}& main{padding:24px 40px 96px}& section ul{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}& .item{align-content:end}& #keranjang{display:block;position:sticky;top:0;height:100svh;overflow:auto;background:var(--l);padding:48px 28px}& #buka{display:none}& dialog{margin:auto;border-radius:28px;width:480px}}}
+/* Sampul: satu gelas besar di depan. Ganti pilihan, gelas dan warna latarnya ikut berganti. */
+.kp{& #sampul{position:relative;background:var(--w);transition:background-color .6s;overflow:clip;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:26px 20px 18px;min-height:min(660px,calc(100svh - 150px))}
+  & #sampul h1{margin:0;font-size:clamp(56px,16vw,92px);max-width:4em;line-height:.88;position:relative}
+  & .gelas{position:absolute;right:0;top:20px;bottom:84px;width:62%}& .gelas img{position:absolute;inset:0;object-position:60% 100%;opacity:0;transform:translateX(70%) rotate(18deg);transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .24s;translate:calc(var(--mx,0)*14px) calc(var(--my,0)*6px)}& .gelas .ada{opacity:1;transform:none}& .gelas .pergi{transform:translateX(-60%) rotate(-18deg)}& .gelas :is(.jeruk,.stroberi){padding:16% 0 0}
+  & .info{position:relative;align-self:end;max-width:46%}& #s-nama{font-weight:700;font-size:24px;letter-spacing:-.03em;line-height:1.08}& #s-ket{margin:6px 0 14px;line-height:1.3}& #s-tambah{min-height:52px;width:auto;padding:0 22px;white-space:nowrap}& #s-tambah:hover{background:var(--n);color:#fff}
+  & .ganti-g{position:relative;display:flex;gap:8px;z-index:1}& .ganti-g button{width:58px;height:58px;padding:7px;border:0;border-radius:18px;background:rgb(255 255 255/.62);transition:background-color .2s,transform .3s cubic-bezier(.22,1,.36,1)}& .ganti-g img{object-fit:contain}& .ganti-g [aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 3px var(--n)}& .ganti-g button:hover{background:#fff;transform:translateY(-4px)}}
+@media (min-width:1000px){.kp{& #sampul{grid-template-columns:5fr 4fr 3fr;grid-template-rows:1fr auto;padding:44px 40px 36px;min-height:min(620px,calc(100svh - 190px))}& #sampul h1{font-size:clamp(90px,10.6vw,180px);grid-column:1/3;align-self:start}& .gelas{left:46%;right:auto;width:30%;top:24px;bottom:-34px}& .gelas img{object-position:50% 100%}& .gelas :is(.jeruk,.stroberi){padding:9% 0 34px}& .info{grid-column:3;grid-row:1/3;max-width:none;justify-self:end;width:min(100%,280px)}& #s-nama{font-size:38px}& #s-ket{font-size:19px;margin:10px 0 20px}& .ganti-g{grid-row:2;align-self:end}& .ganti-g button{width:72px;height:72px}}}
+.terbang{position:fixed;z-index:30;width:26px;height:26px;margin:-13px;border-radius:50%;background:#FFE14D;box-shadow:0 0 0 4px #0E1550;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.kp .gelas .awal-g{animation:muncratnaik 1s .1s cubic-bezier(.2,.9,.2,1.1) backwards}.kp #sampul h1{animation:naik .7s cubic-bezier(.22,1,.36,1) backwards}.kp .tulis-ulang{animation:naik .4s cubic-bezier(.22,1,.36,1)}.kp .ganti-g button{animation:naik .5s calc(.3s + var(--u,0)*70ms) cubic-bezier(.22,1,.36,1) backwards}
+@supports (animation-timeline:view()){.kp .item{animation:naik both linear;animation-timeline:view();animation-range:entry 0% entry 70%}}}@keyframes muncratnaik{from{transform:translateY(120%)}}
+</style>
+<script>
+import { $, $$, esc, rp, kode, isi } from "../scripts/alat";
+type Item = { n: string; k: string; h: number; f: string; w?: string; atur?: boolean };
+const menu: [string, Item[]][] = [
+  ["Kopi", [{ n: "Latte panas", k: "Dua shot, susu lembut", h: 26000, f: "kafe-latte-hp", atur: true }, { n: "Kopi susu dingin", k: "Gula aren, daun mint", h: 22000, f: "lepas/es-kopi", w: "#FFE14D", atur: true }]],
+  ["Bukan kopi", [{ n: "Matcha susu", k: "Matcha dan ubi ungu", h: 24000, f: "lepas/matcha", w: "#CBE86F", atur: true }, { n: "Jeruk peras", k: "Diperas saat dipesan", h: 18000, f: "lepas/jeruk", w: "#FFC04A", atur: true }, { n: "Stroberi kental", k: "Stroberi segar, yoghurt", h: 25000, f: "lepas/stroberi", w: "#FFC2D1", atur: true }]],
+  ["Makan", [{ n: "Nasi goreng", k: "Daging, acar, telur iris", h: 28000, f: "lepas/nasi", w: "#D6DEFF" }, { n: "Pempek kuah cuko", k: "Isi enam, digoreng saat dipesan", h: 24000, f: "pempek-piring-hp" }, { n: "Sate ayam", k: "Sepuluh tusuk", h: 32000, f: "resto-sate-hp" }, { n: "Tahu goreng", k: "Cabai rawit dan bawang", h: 16000, f: "lepas/tahu", w: "#FFD9BD" }]],
+];
+const semua = menu.flatMap((m) => m[1]); type Baris = { i: number; a: string; j: number }; let kr: Baris[] = [], terkirim = false;
+const jml = () => kr.reduce((a, b) => a + b.j, 0), total = () => kr.reduce((a, b) => a + b.j * semua[b.i].h, 0), d = $<HTMLDialogElement>("#atur");
+$("#kelompok").innerHTML = menu.map(([n], i) => `<a href="#g${i}" ${i ? "" : 'aria-current="true"'}>${n}</a>`).join("");
+$("#menu").innerHTML = menu.map(([n, x], g) => `<section id="g${g}"><h2>${n}</h2><ul>${x.map((m) => { const i = semua.indexOf(m); return `<li class="item"><div class="gb" ${m.w ? `style="--w:${m.w}"` : ""}><img ${m.w ? `class="lepas ${m.f.slice(6)}"` : ""} src="/foto/${m.f}.webp" alt="" ${g ? 'loading="lazy"' : ""}></div><div><h3>${m.n}</h3><p>${m.k}</p><strong>${rp(m.h)}</strong></div><button type="button" class="tambah" data-i="${i}" aria-label="Tambah ${m.n}">+</button></li>`; }).join("")}</ul></section>`).join("");
+const isiKeranjang = () => `<h2 id="aj">Pesanan meja 7</h2>${kr.length ? kr.map((b, k) => `<div class="baris"><div><b>${semua[b.i].n}</b><small>${esc(b.a) || "Tanpa catatan"}</small></div><div class="hitung"><button type="button" data-k="min${k}" data-u="${k}" data-v="-1" aria-label="Kurangi ${semua[b.i].n}">−</button><span>${b.j}</span><button type="button" data-k="plus${k}" data-u="${k}" data-v="1" aria-label="Tambah ${semua[b.i].n}">+</button></div></div>`).join("") + `<p class="jumlah"><span>Total</span><span>${rp(total())}</span></p><button type="button" class="cta" data-kirim data-k="kirim">Kirim ke dapur</button>` : `<p class="kosong">${terkirim ? "Pesananmu sedang dibuat. Mau tambah lagi?" : "Belum ada. Pilih dari menu, nanti muncul di sini."}</p>`}`;
+function gambar() {
+  isi($("#isi"), isiKeranjang()); const b = $("#buka"); b.hidden = !kr.length; b.innerHTML = `<span>${jml()} pesanan</span><span>${rp(total())}</span>`;
+  $$(".tambah").forEach((t) => { const n = kr.filter((x) => x.i === Number(t.dataset.i)).reduce((a, x) => a + x.j, 0); t.textContent = n ? String(n) : "+"; t.classList.toggle("ada", !!n); });
+  if (d.open && d.dataset.isi === "kr") kr.length ? isi(d, isiKeranjang() + '<button type="button" class="tutup">Tambah menu lain</button>') : d.close();
+}
+// Titik terbang dari tombol ke keranjang.
+const terbang = (dari: DOMRect) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const b = $("#buka"), k = (b.offsetParent || !b.hidden && innerWidth < 1000 ? b : $("#keranjang")).getBoundingClientRect(); if (!k.width) return;
+  const s = document.createElement("span"), x = dari.left + dari.width / 2, y = dari.top + dari.height / 2; s.className = "terbang"; s.style.left = x + "px"; s.style.top = y + "px"; document.body.append(s);
+  const tx = k.left + Math.min(60, k.width / 2) - x, ty = k.top + 60 - y; s.animate([{ transform: "none" }, { transform: `translate(${tx * 0.5}px,${Math.min(0, ty) - 90}px) scale(1.2)`, offset: 0.45 }, { transform: `translate(${tx}px,${ty}px) scale(.4)` }], { duration: 620, easing: "cubic-bezier(.4,0,.3,1)" }).finished.finally(() => s.remove());
+};
+let dari: HTMLElement | null = null; // tombol sampul, kalau pesanannya datang dari sana
+const masuk = (i: number, a: string) => { const r = (dari ?? $(`.tambah[data-i="${i}"]`)).getBoundingClientRect(); dari = null; requestAnimationFrame(() => terbang(r)); const ada = kr.find((x) => x.i === i && x.a === a); ada ? ada.j++ : kr.push({ i, a, j: 1 }); gambar(); };
+const pil = (n: string, j: string, o: string[], k = 0) => `<fieldset><legend>${j}</legend>${o.map((x, i) => `<label><input type="radio" name="${n}" value="${x}" ${i === k ? "checked" : ""}><span>${x}</span></label>`).join("")}</fieldset>`;
+const langkah = [["Dapur menerima pesananmu", 12], ["Sedang dibuat", 55], ["Diantar ke meja 7", 100]] as const;
+let jadwal: number[] = []; // penghitung pesanan sebelumnya dibatalkan, supaya nomor yang tampil selalu yang terbaru
+function kirim() {
+  jadwal.forEach(clearTimeout);
+  const k = kode("M7"), s = $("#status"); kr = []; terkirim = true; if (d.open) d.close(); gambar(); s.hidden = false;
+  jadwal = langkah.map(([t, p], i) => window.setTimeout(() => { if (!i) s.innerHTML = "<span class='tx'></span><i></i>"; const x = s.firstElementChild!; x.className = ""; x.setAttribute("style", "background:none;color:inherit;padding:0"); x.textContent = `${t}. Nomor ${k}`; s.style.setProperty("--maju", p + "%"); }, i * 3500)); $(".kp").scrollIntoView({ block: "start" });
+}
+$(".kp").addEventListener("click", (e) => {
+  const el = e.target as Element, b = el.closest<HTMLElement>("button"); if (el === d) return d.close(); if (!b) return; if (b.matches(".tambah")) dari = null;
+  if (b.matches(".tambah")) { const i = Number(b.dataset.i), m = semua[i]; if (!m.atur) return masuk(i, ""); d.dataset.isi = "atur"; d.innerHTML = `<form><h2 id="aj">${m.n}</h2>${pil("s", "Suhu", ["Dingin", "Panas"], /panas/i.test(m.n) ? 1 : 0)}${pil("g", "Gula", ["Normal", "Sedikit", "Tanpa"])}<label class="catat">Catatan<input name="c" maxlength="50" placeholder="Es dipisah"></label><button class="cta">Tambah, ${rp(m.h)}</button><button type="button" class="tutup">Batal</button></form>`; $("form", d).dataset.i = String(i); d.showModal(); }
+  if (b.id === "buka") { d.dataset.isi = "kr"; d.innerHTML = isiKeranjang() + '<button type="button" class="tutup">Tambah menu lain</button>'; d.showModal(); }
+  if (b.dataset.u) { const x = kr[Number(b.dataset.u)]; x.j += Number(b.dataset.v); kr = kr.filter((y) => y.j > 0); gambar(); }
+  if ("kirim" in b.dataset) kirim(); if (b.matches(".tutup")) d.close();
+});
+d.addEventListener("submit", (e) => { e.preventDefault(); const t = e.target as HTMLFormElement, f = new FormData(t); d.close(); masuk(Number(t.dataset.i), [f.get("s"), `gula ${String(f.get("g")).toLowerCase()}`, String(f.get("c")).trim()].filter(Boolean).join(", ")); });
+const amati = new IntersectionObserver((x) => x.forEach((e) => { if (e.isIntersecting) $$("#kelompok a").forEach((a) => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }), { rootMargin: "-20% 0px -70% 0px" });
+const sampul = $("#sampul"), gl = $$(".gelas img"), tg = $$("[data-g]"), sama = (n: number) => semua.findIndex((m) => m.n === gl[n].getAttribute("alt")); let g = 0;
+const tampil = () => { const m = semua[sama(g)]; ([["#s-nama", m.n], ["#s-ket", m.k], ["#s-tambah", `Pesan, ${rp(m.h)}`]] as const).forEach(([s, t]) => { const e = $(s); e.textContent = t; if (e.id === "s-tambah") return; e.classList.remove("tulis-ulang"); void e.offsetWidth; e.classList.add("tulis-ulang"); }); };
+const pilihGelas = (n: number) => { if (n === g) return; g = n; sampul.style.setProperty("--w", tg[n].dataset.w!); gl.forEach((x, i) => { x.classList.remove("awal-g"); x.classList.toggle("ada", i === n); x.classList.toggle("pergi", i < n); }); tg.forEach((x, i) => x.setAttribute("aria-pressed", String(i === n))); tampil(); };
+gl[0].classList.add("awal-g"); tg.forEach((x, i) => { x.style.setProperty("--u", String(i)); x.addEventListener("click", () => pilihGelas(i)); x.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") pilihGelas(i); }); }); tampil();
+$("#s-tambah").addEventListener("click", (e) => { e.stopPropagation(); $(`.tambah[data-i="${sama(g)}"]`).click(); dari = $("#s-tambah"); });
+$$("#menu section").forEach((s) => amati.observe(s)); gambar();
+</script>

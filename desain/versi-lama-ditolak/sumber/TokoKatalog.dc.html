@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Gantungan Baju, toko pakaian</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; min-height: 1080px; box-sizing: border-box; background: #D6DADB; color: #15171C; font-family: 'Instrument Sans', sans-serif; font-size: 16px; line-height: 1.4">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 18px 14px"><h1 style="margin: 0; font-size: 30px; line-height: 1; font-weight: 700; letter-spacing: -.03em; overflow-wrap: anywhere">{{ nama }}</h1><button type="button" style="flex: none; min-height: 44px; border: 0; background: #2438C7; color: #FFFFFF; border-radius: 22px; padding: 0 16px; font: inherit; font-weight: 600; cursor: pointer">Tas, {{ isiTas }}</button></div>
+<div style="position: relative; height: 474px; overflow: hidden">
+<svg aria-hidden="true" width="390" height="474" viewBox="0 0 390 474" style="position: absolute; inset: 0"><path d="M0 34h390" stroke="#15171C" stroke-width="9"/><path d="M0 446h390v28H0z" fill="#BFC5C7"/><ellipse cx="195" cy="452" rx="120" ry="9" fill="#A3ABAE"/><path d="M195 74V52c0-8 12-8 12-18s-14-14-18-4M195 72L96 128h198z" stroke="#15171C" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="{{ d1 }}" fill="{{ warna }}"/><path d="{{ d2 }}" fill="none" stroke="#15171C" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<div style="background: #FFFFFF; padding: 20px 18px 22px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 24px; font-weight: 600; line-height: 1.15"><h2 style="margin: 0; font: inherit">{{ judul }}</h2><span>{{ harga }}</span></div>
+<p style="margin: 6px 0 16px">{{ bahan }}</p>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 14px">
+<div role="group" aria-label="Ukuran" style="display: flex; gap: 6px"><sc-for list="{{ ukuran }}" as="u" hint-placeholder-count="4"><button type="button" onClick="{{ u.pilih }}" aria-pressed="{{ u.aktif }}" style="width: 48px; height: 48px; border: 1.5px solid #15171C; border-radius: 0; font: inherit; font-weight: 600; cursor: pointer; background: {{ u.latar }}; color: {{ u.teks }}">{{ u.label }}</button></sc-for></div>
+<div role="group" aria-label="Warna" style="display: flex; gap: 4px"><sc-for list="{{ rona }}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{ c.pilih }}" aria-pressed="{{ c.aktif }}" aria-label="{{ c.nama }}" style="width: 44px; height: 44px; border: 0; background: none; padding: 5px; cursor: pointer"><span style="display: block; width: 34px; height: 34px; border-radius: 50%; box-sizing: border-box; background: {{ c.w }}; border: {{ c.tepi }}"></span></button></sc-for></div>
+</div>
+<p style="margin: 14px 0">Ukuran {{ ukuranKini }}: lebar dada {{ dada }} cm, sisa {{ sisa }}</p>
+<button type="button" onClick="{{ beli }}" style="width: 100%; min-height: 58px; border: 0; background: #2438C7; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Masukkan ke tas</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0"><sc-for list="{{ lain }}" as="l" hint-placeholder-count="4"><button type="button" onClick="{{ l.pilih }}" aria-pressed="{{ l.aktif }}" style="border: 0; border-top: 9px solid {{ l.rel }}; background: {{ l.alas }}; padding: 8px 4px 14px; font: inherit; font-size: 15px; line-height: 1.2; color: #15171C; cursor: pointer"><svg aria-hidden="true" width="84" height="96" viewBox="80 60 230 370" preserveAspectRatio="xMidYMid meet" style="display: block; margin: 0 auto 6px"><path d="{{ l.d }}" fill="{{ l.w }}"/></svg>{{ l.nama }}</button></sc-for></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nama":{"editor":"text","default":"Toko Sandang Ayu"},"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { b: 0, u: 1, c: 0, tas: 1 }; }
+  renderVals() {
+    const B = [
+      { nama: 'Kemeja', judul: 'Kemeja lengan pendek', harga: 'Rp189.000', bahan: 'Katun tenun, longgar, kancing batok kelapa', d: 'M160 92c20 16 50 16 70 0l66 34 30 82-52 20-8-22v200H124V206l-8 22-52-20 30-82z', g: 'M195 104v300M160 92l35 34 35-34M195 150h.1M195 200h.1M195 250h.1M195 300h.1M216 170h36v40h-36z' },
+      { nama: 'Terusan', judul: 'Terusan selutut', harga: 'Rp245.000', bahan: 'Linen campur, ada saku di kedua sisi', d: 'M162 92c10 34 56 34 66 0l38 26-10 108 52 200H82l52-200-10-108z', g: 'M134 226h122M150 250l-26 160M195 250v170M240 250l26 160' },
+      { nama: 'Celana', judul: 'Celana lurus', harga: 'Rp215.000', bahan: 'Kanvas ringan, pinggang karet di belakang', d: 'M130 112h130l22 316h-66l-21-196-21 196h-66z', g: 'M130 136h130M195 136v96M150 140c0 24-8 32-18 36M240 140c0 24 8 32 18 36' },
+      { nama: 'Outer', judul: 'Outer tanpa kancing', harga: 'Rp265.000', bahan: 'Tenun tebal, lengan panjang', d: 'M156 92l36 60v276H112V214l-14 170-46-8 28-216c2-24 12-34 30-42zM234 92l-36 60v276h80V214l14 170 46-8-28-216c-2-24-12-34-30-42z', g: 'M126 330h46v50h-46zM218 330h46v50h-46z' }
+    ];
+    const C = [['Bata muda', '#D96A4A'], ['Lumut', '#5F7348'], ['Putih tulang', '#F3EFE4']], U = ['S', 'M', 'L', 'XL'], s = this.state, b = B[s.b];
+    return {
+      nama: this.props.nama || 'Toko Sandang Ayu', isiTas: s.tas, d1: b.d, d2: b.g, warna: C[s.c][1], judul: b.judul, harga: b.harga, bahan: b.bahan,
+      ukuran: U.map((label, i) => ({ label, aktif: i === s.u, latar: i === s.u ? '#15171C' : '#FFFFFF', teks: i === s.u ? '#FFFFFF' : '#15171C', pilih: () => this.setState({ u: i }) })),
+      rona: C.map(([nama, w], i) => ({ nama, w, aktif: i === s.c, tepi: i === s.c ? '4px solid #15171C' : '1px solid #8A9194', pilih: () => this.setState({ c: i }) })),
+      ukuranKini: U[s.u], dada: 48 + s.u * 4, sisa: [3, 5, 2, 1][s.u],
+      beli: () => this.setState((o) => ({ tas: o.tas + 1 })),
+      lain: B.map((x, i) => ({ nama: x.nama, d: x.d, w: i === s.b ? C[s.c][1] : '#8E989C', aktif: i === s.b, rel: '#15171C', alas: i === s.b ? '#FFFFFF' : '#D6DADB', pilih: () => this.setState({ b: i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

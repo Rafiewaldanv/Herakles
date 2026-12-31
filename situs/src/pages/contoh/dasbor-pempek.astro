@@ -1,0 +1,7 @@
+---
+import Contoh from "../../layouts/Contoh.astro";
+import Isi from "../../templates/DasborPempek.astro";
+import { template } from "../../data/template";
+const t = template.find((x) => x.slug === "dasbor-pempek")!;
+---
+<Contoh t={t}><Isi nama={t.contoh} /></Contoh>

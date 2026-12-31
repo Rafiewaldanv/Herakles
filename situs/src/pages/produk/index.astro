@@ -1,0 +1,57 @@
+---
+import Situs from "../../layouts/Situs.astro";
+import { template, daftarProduk } from "../../data/template";
+import { rp, paket, sisaPembukaan } from "../../data/bisnis";
+const harga = (i: number) => "Mulai " + rp(sisaPembukaan ? paket[i].pembukaan : paket[i].biasa);
+const biaya = { landing: harga(0), portofolio: harga(0), profil: harga(2), transaksi: "Dihitung dari alurnya", dashboard: "Dihitung dari alurnya" };
+---
+<Situs judul="Produk" ket="Landing page, portofolio, company profile, web transaksi, dan dashboard admin. Lengkap dengan template per bidang usaha yang bisa langsung dicoba.">
+  <section class="lebar mula"><h1>Pilih dari masalahnya, bukan dari istilahnya</h1><p class="antar">Lima jenis website, {template.length} template per bidang usaha. Semuanya bisa dibuka dan dicoba.</p></section>
+  {daftarProduk.map(([k, x]) => <section class="lebar baris">
+    <a class="gambar muncul" href={`/produk/${x.url}/`} tabindex="-1" aria-hidden="true"><picture><source media="(max-width:899px)" srcset={`/potret/${x.wakil}-390.webp`} width="480" height="935"><img src={`/potret/${x.wakil}.webp`} srcset={`/potret/${x.wakil}-hp.webp 800w, /potret/${x.wakil}.webp 1600w`} sizes="54vw" alt="" width="1600" height="1875" loading="lazy"></picture></a>
+    <div class="isi"><p class="masalah">{x.masalah}?</p><h2><a href={`/produk/${x.url}/`}>{x.nama}</a></h2><p class="ket"><b>{x.arti}.</b> {x.ket}</p>
+      <ul>{template.filter((t) => t.jenis === k).map((t) => <li><a href={`/template/${t.slug}/`} data-potret={t.slug} class:list={[t.slug === x.wakil && "kini"]}>{t.usaha}</a></li>)}</ul>
+      <p class="biaya">{biaya[k]}</p></div>
+  </section>)}
+</Situs>
+<script>
+// Gambar di samping mengikuti judul yang disorot kursor atau keyboard. Gambar baru menyapu dari arah judulnya.
+const halus = matchMedia("(prefers-reduced-motion: no-preference)").matches;
+const isiGambar = async (p: HTMLPictureElement, s: string) => { p.querySelector("source")!.srcset = `/potret/${s}-390.webp`; const i = p.querySelector("img")!; i.loading = "eager"; i.srcset = `/potret/${s}-hp.webp 800w, /potret/${s}.webp 1600w`; i.src = `/potret/${s}.webp`; await i.decode().catch(() => {}); };
+document.querySelectorAll<HTMLElement>(".baris").forEach((b) => {
+  const g = b.querySelector<HTMLAnchorElement>(".gambar")!, a = [...b.querySelectorAll<HTMLAnchorElement>("[data-potret]")]; let kini = Math.max(0, a.findIndex((x) => x.matches(".kini"))), siap = false;
+  const salin = () => g.querySelector("picture")!.cloneNode(true) as HTMLPictureElement;
+  // Semua gambar bagian ini dimuat saat kursor masuk, supaya pergantiannya tidak menunggu.
+  const muat = () => { if (siap) return; siap = true; a.forEach((x) => isiGambar(salin(), x.dataset.potret!)); };
+  const ganti = async (n: number) => {
+    if (n === kini) return; const turun = n > kini; kini = n; a.forEach((x, i) => x.classList.toggle("kini", i === n)); g.href = a[n].href;
+    const p = salin(); await isiGambar(p, a[n].dataset.potret!); if (kini !== n) return;
+    const lama = [...g.children]; g.append(p); const buang = () => lama.forEach((x) => x.remove()); if (!halus) return buang();
+    const o = { duration: 620, easing: "cubic-bezier(.7,0,.2,1)" }; lama.at(-1)!.animate([{ transform: "none" }, { transform: `translateY(${turun ? -14 : 14}%)` }], { ...o, fill: "forwards" });
+    p.querySelector("img")!.animate([{ transform: `translateY(${turun ? 14 : -14}%) scale(1.06)` }, { transform: "none" }], o);
+    p.animate([{ clipPath: turun ? "inset(100% 0 0 0)" : "inset(0 0 100% 0)" }, { clipPath: "inset(0)" }], o).finished.then(buang, () => {});
+  };
+  b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") muat(); });
+  a.forEach((x, i) => { x.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") ganti(i); }); x.addEventListener("focus", () => { if (x.matches(":focus-visible")) ganti(i); }); });
+});
+</script>
+<style>
+.mula{padding-block:48px 24px}
+.baris{display:grid;gap:28px;padding-block:40px}
+.gambar{position:relative;display:block;aspect-ratio:16/11;overflow:hidden;border-radius:var(--r-kartu);box-shadow:0 0 0 1px var(--tipis)}
+.gambar img{width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .9s var(--masuk)}
+.gambar picture{display:block;height:100%}.gambar picture+picture{position:absolute;inset:0;background:var(--krem)}
+.masalah{color:var(--abu);margin-bottom:8px}
+h2 a{text-decoration:none;background:linear-gradient(var(--kuning) 0 0) 0 92%/0 .24em no-repeat;transition:background-size .4s var(--sapu)}
+.ket{margin-top:16px;max-width:30em}
+ul{list-style:none;margin:20px 0;padding:0}
+li a{display:flex;justify-content:space-between;padding-block:12px;border-top:1px solid var(--tipis);text-decoration:none;font-weight:500;transition:padding .3s var(--masuk),box-shadow .3s var(--masuk)}
+li a::after{content:"→";opacity:.5;transition:opacity .2s}
+.ket b,.biaya{font-weight:600}
+@media (hover:hover){.baris:has(h2 a:hover,.gambar:hover) h2 a{background-size:100% .24em}.baris:has(h2 a:hover,.gambar:hover) img{scale:1.03}li a.kini{padding-inline:16px 4px;box-shadow:inset 5px 0 var(--kuning)}li a.kini::after{opacity:1}li a:hover::after{opacity:1}}
+@media (max-width:899px){.gambar{aspect-ratio:1;background:var(--krem);box-shadow:none}.gambar img{width:64%;height:auto;margin:7% auto 0;border-radius:16px 16px 0 0;box-shadow:0 12px 40px rgb(22 21 46/.2)}}
+@media (min-width:900px){
+  .mula{padding-block:88px 40px;display:grid;grid-template-columns:8fr 4fr;gap:64px;align-items:end}.mula .antar{margin:0}
+  .baris{grid-template-columns:7fr 5fr;gap:72px;align-items:center;padding-block:72px}.baris:nth-of-type(odd) .gambar{order:1}.baris:nth-of-type(odd){grid-template-columns:5fr 7fr}
+}
+</style>

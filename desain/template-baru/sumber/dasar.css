@@ -1,0 +1,4 @@
+body{margin:0}
+[data-muncul]{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}[data-muncul].tunggu{opacity:0;transform:translateY(26px)}
+[data-buka]{transition:clip-path 1s cubic-bezier(.7,0,.2,1);clip-path:inset(0)}[data-buka].tunggu{clip-path:inset(100% 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

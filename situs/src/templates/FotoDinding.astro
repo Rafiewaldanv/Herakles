@@ -1,0 +1,95 @@
+---
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/fira-code";
+import Foto from "../layouts/Foto.astro";
+const { nama } = Astro.props;
+const judul = "Saya memotret orang yang lupa sedang difoto".split(" ");
+const karya = [
+  { j: "Teduh di pelataran candi", p: "Foto dan arah gaya", t: 2026, k: "Dua jam sebelum tamu datang", a: "nikah-candi", al: "Pasangan berbaju beludru merah duduk di bawah pohon besar", b: "nikah-siluet", bl: "Siluet pasangan di tengah gerbang candi",
+    l: "Mereka tidak suka bergaya. Permintaannya satu: jangan sampai terlihat seperti foto katalog.", c: "Kami datang pukul enam, sebelum pelataran ramai. Saya minta mereka duduk dan mengobrol, lalu menjauh dan memakai lensa panjang.", h: "Foto di bawah pohon dicetak satu meter dan digantung di ruang tamu orang tua mereka." },
+  { j: "Kursi yang belum terisi", p: "Liputan sehari", t: 2026, k: "Akad di joglo, langit sisa hujan", a: "nikah-joglo", al: "Tamu duduk di halaman menghadap joglo", b: "nikah-kursi", bl: "Lengkung bunga di ujung deretan kursi putih",
+    l: "Hujan turun sampai siang. Panitia sempat ingin memindahkan semua kursi ke dalam.", c: "Saya memotret persiapannya juga, dari kursi yang dilap sampai karpet yang digelar ulang. Tidak ada lampu tambahan.", h: "Seri 40 foto yang bercerita dari halaman basah sampai semua orang duduk." },
+  { j: "Dua mahkota", p: "Foto upacara", t: 2025, k: "Upacara adat Bali, satu pagi", a: "nikah-bali", al: "Pasangan dengan mahkota emas dan kain merah", b: "nikah-bali-dekat", bl: "Tangan pengantin memegang kain songket",
+    l: "Upacaranya padat dan tidak bisa diulang. Keluarga meminta saya tidak berdiri di jalur prosesi.", c: "Sehari sebelumnya saya hadir di gladi dan mencatat urutannya. Hari itu saya hanya memakai dua titik berdiri.", h: "Semua tahap terekam lengkap, tanpa satu pun permintaan ulang." },
+  { j: "Di depan dapur nenek", p: "Foto sebelum menikah", t: 2025, k: "Tanpa sewa tempat, tanpa alas kaki", a: "nikah-batik", al: "Pasangan berkain batik berdiri di rumah tua", b: "nikah-batik-dekat", bl: "Kain batik cokelat dan biru dari dekat",
+    l: "Mereka ingin foto di tempat yang punya arti, bukan yang sedang ramai.", c: "Kami memakai rumah keluarga apa adanya. Cahaya masuk dari satu pintu, jadi semuanya selesai dalam empat puluh menit.", h: "Dua belas foto. Rumah itu dibongkar tahun berikutnya." },
+  { j: "Sebelum pelaminan ramai", p: "Liputan akad", t: 2025, k: "Lima menit yang paling tenang", a: "nikah-akad", al: "Pasangan berbaju putih berdiri di depan bunga", b: "nikah-kerudung", bl: "Pengantin perempuan memegang buket",
+    l: "Tamu lebih dari enam ratus. Waktu untuk berdua hampir tidak ada.", c: "Kami menyisihkan lima menit setelah akad, dengan pintu ditutup. Setelah itu saya kembali ke pojok ruangan.", h: "Foto yang paling sering mereka kirim ke keluarga adalah foto dari lima menit itu." },
+  { j: "Kertas di mana-mana", p: "Liputan sehari", t: 2024, k: "Dari pintu keluar sampai lantai dansa", a: "nikah-kertas", al: "Pasangan keluar pintu disambut taburan kertas", b: "nikah-tari", bl: "Tamu menari di lantai dansa",
+    l: "Mereka mau fotonya terasa berisik.", c: "Saya berdiri di tengah tamu, bukan di depannya. Lampu kilat dipakai hanya saat malam.", h: "Album 60 halaman tanpa satu foto berbaris pun." },
+];
+const no = (i: number) => String(i + 1).padStart(2, "0");
+---
+<div class="fd">
+  <header><b data-nama>{nama}</b><nav aria-label="Utama"><a href="#karya">Karya</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></nav></header>
+  <main>
+    <section class="buka"><div class="jejak" aria-hidden="true">{["nikah-candi","nikah-kertas","nikah-joglo","nikah-bali","nikah-tari","nikah-batik","nikah-siluet","nikah-akad"].map((f) => <img src={`/foto/${f}-hp.webp`} alt="" loading="lazy" />)}</div><h1>{judul.map((k, i) => <><span class="k"><span style={`--i:${i}`}>{k}</span></span>{" "}</>)}</h1><div><p>Fotografer pernikahan di Semarang. Datang lebih awal, bicara seperlunya, pulang paling akhir.</p><p class="m">Terbuka untuk 2027</p></div></section>
+
+    <section id="karya" class="karya" aria-label="Karya pilihan">{karya.map((x, i) => <article><button type="button" data-i={i} aria-haspopup="dialog" aria-label={`Buka cerita ${x.j}`}><Foto f={x.a} alt={x.al} segera={i < 2} ukuran="(min-width:900px) 50vw, 92vw" /><span class="dua" aria-hidden="true"><Foto f={x.b} alt="" ukuran="(min-width:900px) 50vw, 1px" /></span></button><div class="ket"><span class="m">{no(i)}</span><div><h2>{x.j}</h2><p>{x.k}</p></div><p class="m">{x.p}<br>{x.t}</p></div></article>)}</section>
+
+    <section id="tentang" class="tentang"><p class="besar">Saya mulai dari foto jurnalistik. Kebiasaannya terbawa: <i>menunggu lebih lama</i> daripada memotret.</p>
+      <dl><div><dt class="m">Pengalaman</dt><dd>Sembilan tahun memotret. Empat tahun pertama di koran daerah.</dd></div><div><dt class="m">Pernah bekerja dengan</dt><dd>Sanggar Rias Kinasih, Pendopo Tirta, Penerbit Lembar Kedua <span class="ket-contoh">(contoh)</span></dd></div><div><dt class="m">Yang dikerjakan sendiri</dt><dd>Memotret, memilih, mewarnai, dan menyusun album. Tidak ada foto yang dikerjakan orang lain.</dd></div></dl></section>
+
+    <section id="kontak" class="kontak"><h2>Ceritakan harinya, <i>bukan konsepnya</i></h2><div class="aksi"><button type="button" class="salin" data-email="halo@galihwiratama.example"><span>halo@galihwiratama.example</span><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path class="kertas" d="M9 9h11v12H9zM6 17V5h10"/><path class="centang" pathLength="1" d="M5 14l5.5 5.5L21 8"/></svg></button><a class="magnet" href="#kontak" data-wa="Halo, saya mau bertanya tentang foto pernikahan.&#10;Tanggal: &#10;Tempat: &#10;Yang penting buat kami: "><span>Kirim pesan</span></a></div><p class="sosial m"><a href="https://www.instagram.com/" rel="noreferrer">Instagram</a><a href="https://www.behance.net/" rel="noreferrer">Behance</a><a href="https://www.linkedin.com/" rel="noreferrer">LinkedIn</a></p><p class="sembunyi" role="status" id="kabar"></p></section>
+  </main>
+  <dialog id="cerita" aria-labelledby="cj"><div class="bar"><span class="m" id="ke"></span><button type="button" data-g="-1">Sebelumnya</button><button type="button" data-g="1">Berikutnya</button><button type="button" data-g="0">Tutup</button></div>
+    {karya.map((x, i) => <article hidden data-c={i}><h2 id={i ? undefined : "cj"} tabindex="-1">{x.j}</h2><p class="m">{x.p}, {x.t}</p><Foto f={x.a} alt={x.al} ukuran="(min-width:900px) 52vw, 100vw" /><div class="tiga"><h3>Latar</h3><p>{x.l}</p><h3>Pengerjaan</h3><p>{x.c}</p><h3>Hasil</h3><p>{x.h}</p></div><Foto f={x.b} alt={x.bl} ukuran="(min-width:900px) 52vw, 100vw" /></article>)}</dialog>
+</div>
+<style>
+.fd{--t:#1B1A19;--m:#A83E26;--g:#D9D6D2;background:#fff;color:var(--t);font:400 17px/1.55 "Outfit Variable",sans-serif}
+.fd :focus-visible{outline:2px solid var(--m);outline-offset:4px}
+h1,.besar,h2{font-family:"Instrument Serif",serif;font-weight:400;line-height:1;letter-spacing:-.015em}
+.m{font:400 12px/1.6 "Fira Code Variable",monospace;letter-spacing:.08em;text-transform:uppercase}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding:14px 20px}header b{font-weight:500;padding-block:11px}nav{display:flex;gap:22px}nav a{text-decoration:none;padding-block:11px;transition:color .18s}nav a:hover{color:var(--m)}
+/* Foto muncul mengikuti kursor. Di HP, atau sebelum kursor bergerak, foto muncul bergantian sendiri. */
+.jejak{isolation:isolate;position:relative;order:3;height:min(96vw,440px);margin-inline:-20px}.jejak img{position:absolute;left:var(--kx,50%);top:var(--ky,50%);width:min(52vw,230px);height:auto;aspect-ratio:4/5;object-fit:cover;translate:-50% -50%;rotate:var(--kr,0deg);opacity:0;scale:.72;clip-path:inset(0 0 100%);transition:opacity .5s,scale .7s var(--masuk),clip-path .6s var(--masuk)}.jejak img.ada{opacity:1;scale:1;clip-path:inset(0)}
+.buka{position:relative;overflow:clip;padding:56px 20px 64px;display:grid;gap:32px}h1{font-size:clamp(2.75rem,5vw,4.5rem);max-width:10.5em}.buka p{max-width:24em}.buka .m{color:var(--m);margin-top:14px}
+/* Tiap kata naik dari balik batasnya sendiri. */
+.k{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}.k>span{display:inline-block}
+.karya{display:grid;gap:72px;padding:0 20px 96px}
+.karya button{position:relative;display:block;width:100%;padding:0;border:0;background:none;overflow:clip}.karya button :global(img){transition:transform .6s var(--masuk)}.karya button:active :global(img){transform:scale(1.015)}
+.karya article:nth-child(1) button{aspect-ratio:4/5}.karya article:nth-child(2){margin-left:-20px}.karya article:nth-child(2) button{aspect-ratio:1}.karya article:nth-child(3){width:78%;margin-left:auto}.karya article:nth-child(3) button{aspect-ratio:3/4}.karya article:nth-child(4) button{aspect-ratio:4/5}.karya article:nth-child(5){width:84%}.karya article:nth-child(5) button{aspect-ratio:2/3}.karya article:nth-child(6){margin-inline:-20px}.karya article:nth-child(6) button{aspect-ratio:3/2}
+.karya article:is(:nth-child(2),:nth-child(6)) .ket{padding-inline:20px}
+.dua{display:none;position:absolute;inset:0;clip-path:inset(0 0 100%);transition:clip-path .55s var(--masuk)}
+@media (hover:hover) and (pointer:fine){.dua{display:block}.karya button:hover .dua,.karya button:focus-visible .dua{clip-path:inset(0)}}
+.ket{display:grid;grid-template-columns:36px 1fr auto;gap:4px 8px;padding-top:14px}.ket h2{font-size:27px}.ket div p{color:#55514D;margin-top:4px}.ket>.m:first-child{color:var(--m);padding-top:6px}.ket>.m:last-child{text-align:right;padding-top:6px;max-width:12em}
+.tentang{border-top:1px solid var(--t);margin-inline:20px;padding-block:72px;display:grid;gap:48px}.besar{font-size:clamp(2rem,4vw,3.6rem);line-height:1.06;max-width:13em}dl{display:grid;gap:26px}dt{color:var(--m);margin-bottom:4px}dd{max-width:30em}
+.kontak{background:var(--t);color:#fff;padding:80px 20px 40px}.kontak :focus-visible{outline-color:#fff}.kontak h2{font-size:clamp(2.75rem,5vw,4.5rem);max-width:9em}
+.aksi{display:grid;gap:36px;justify-items:start;margin:44px 0 72px}.salin{display:flex;align-items:center;gap:14px;max-width:100%;min-height:52px;padding:0;border:0;border-bottom:1px solid #fff;background:none;font-size:clamp(17px,2vw,26px);overflow-wrap:anywhere;text-align:left}.salin svg{flex:none}.centang{stroke-dasharray:1;stroke-dashoffset:1}.salin:global(.sudah) .kertas{opacity:0}.salin:global(.sudah) .centang{stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--masuk)}
+.magnet{display:grid;place-items:center;width:148px;height:148px;border-radius:50%;background:var(--m);color:#fff;font-weight:500;text-decoration:none;transform:translate(calc(var(--x,0)*1px),calc(var(--y,0)*1px));transition:transform .4s var(--masuk),background-color .2s}.magnet:hover{background:#C04A2F}.magnet:active{transform:scale(.97)}
+.sosial{display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1px solid #55514D;padding-top:20px}.sosial a{padding-block:12px;text-underline-offset:5px}
+#cerita{border:0;padding:0 20px 56px;margin:0 0 0 auto;width:min(100%,820px);max-width:none;height:100dvh;max-height:none;background:#fff;color:var(--t);overflow:auto}#cerita::backdrop{background:rgb(27 26 25/.6)}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;background:#fff;margin-inline:-20px;padding:8px 20px;border-bottom:1px solid var(--g)}.bar .m{margin-right:auto;color:var(--m)}.bar button{min-height:46px;padding:0;border:0;background:none;font-size:16px}.bar button:hover{color:var(--m)}
+#cerita h2{font-size:clamp(2.4rem,4vw,3.6rem);margin:36px 0 10px;outline:0}#cerita article :global(img){height:auto;margin-top:24px}.tiga{display:grid;gap:6px 32px;margin-block:36px 12px}h3{margin:0;font-weight:500;font-size:17px}.tiga p{margin-bottom:18px;max-width:34em}
+@media (min-width:900px){header{padding:24px 48px}.buka{padding:112px 48px 72px;min-height:calc(100svh - 124px);grid-template-columns:8fr 4fr;align-items:end}.jejak{position:absolute;inset:0;height:auto;margin:0}.jejak img{width:clamp(190px,17vw,270px)}.buka h1,.buka>div:last-child{position:relative;z-index:1;color:#fff;mix-blend-mode:difference;pointer-events:none}.buka h1{font-size:clamp(4.5rem,8.4vw,8.6rem);max-width:8em}.buka .m{color:inherit}
+.karya{grid-template-columns:repeat(12,1fr);gap:0 24px;padding:0 48px 160px}.karya article{margin:0!important;width:auto!important}
+.karya article:nth-child(1){grid-column:1/6}.karya article:nth-child(2){grid-column:7/13;margin-top:200px!important;margin-right:-48px!important}.karya article:nth-child(3){grid-column:3/7;margin-top:120px!important}.karya article:nth-child(4){grid-column:8/12;margin-top:200px!important}.karya article:nth-child(5){grid-column:1/5;margin-top:120px!important}.karya article:nth-child(6){grid-column:6/13;margin-top:240px!important;margin-right:-48px!important}
+.karya article:nth-child(2) button{aspect-ratio:5/4}.karya article:is(:nth-child(2),:nth-child(6)) .ket{padding-inline:0 48px}
+.tentang{margin-inline:48px;padding-block:120px;grid-template-columns:7fr 5fr;gap:64px}.kontak{padding:136px 48px 40px}.aksi{grid-template-columns:1fr auto;align-items:center;margin:88px 8vw 112px 0}
+#cerita{padding:0 48px 72px}.bar{margin-inline:-48px;padding:12px 48px}.tiga{grid-template-columns:130px 1fr}}
+@media (prefers-reduced-motion:no-preference){.k>span{animation:katanaik .7s calc(var(--i)*60ms) var(--masuk) backwards}#cerita[open]{animation:lacimasuk .36s var(--masuk)}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.karya button :global(img){scale:1.16;animation:hanyut linear both;animation-timeline:view()}}}@keyframes hanyut{from{translate:0 -6%}to{translate:0 6%}}
+@keyframes katanaik{from{transform:translateY(110%)}}@keyframes lacimasuk{from{transform:translateX(100%)}}
+</style>
+<script>
+import "../scripts/porto";
+const buka = document.querySelector<HTMLElement>(".buka")!, kotak = buka.querySelector<HTMLElement>(".jejak")!, foto = [...kotak.querySelectorAll("img")];
+let n = 0, x0 = -999, y0 = -999, sendiri = 0;
+const taruh = (x: string, y: string, simpan: number) => {
+  const f = foto[n % foto.length]; f.style.cssText = `--kx:${x};--ky:${y};--kr:${((n * 37) % 13) - 6}deg;z-index:${n}`;
+  f.classList.add("ada"); foto[(n - simpan + foto.length * 2) % foto.length].classList.remove("ada"); n++;
+};
+const lebar = matchMedia("(min-width:900px)"), titik = [["28%", "46%"], ["70%", "56%"], ["48%", "44%"], ["76%", "42%"], ["26%", "58%"]], jauh = [["50%", "24%"], ["84%", "42%"], ["66%", "56%"], ["28%", "20%"], ["72%", "28%"]];
+const giliran = () => { const [x, y] = (lebar.matches ? jauh : titik)[n % 5]; taruh(x, y, lebar.matches ? 4 : 3); };
+giliran(); giliran(); giliran(); if (lebar.matches) giliran();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let tampak = true; new IntersectionObserver((e) => { tampak = e[0].isIntersecting; }).observe(buka);
+  sendiri = window.setInterval(() => { if (tampak && !document.hidden) giliran(); }, 1300);
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) buka.addEventListener("pointermove", (e) => {
+    if (!lebar.matches || Math.hypot(e.clientX - x0, e.clientY - y0) < 110) return;
+    clearInterval(sendiri); x0 = e.clientX; y0 = e.clientY; const r = kotak.getBoundingClientRect(); taruh(`${x0 - r.left}px`, `${y0 - r.top}px`, 4);
+  });
+}
+</script>

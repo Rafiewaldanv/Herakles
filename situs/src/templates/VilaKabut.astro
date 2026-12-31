@@ -1,0 +1,91 @@
+---
+import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource-variable/dm-sans";
+import Foto from "../layouts/Foto.astro";
+import Peta from "../layouts/Peta.astro";
+import Bilah from "../layouts/Bilah.astro";
+const { nama } = Astro.props;
+---
+<div class="vk">
+  <header><b data-nama>{nama}</b><nav aria-label="Utama"><a href="#cerita">Cerita</a><a href="#kamar">Kamar</a><a href="#pagi">Suasana</a></nav><a class="cta kecil" href="#datang">Tanya tanggal</a></header>
+  <main>
+    <section class="awal" data-gulir="keluar">
+      <img class="lapis langit" src="/foto/vila-gunung.webp" alt="Gunung berlapis kabut saat matahari terbit" width="1920" height="1143" fetchpriority="high">
+      <h1>Menginap di atas awan</h1>
+      <img class="lapis tengah" src="/foto/lepas/gunung-tengah.webp" alt="" width="1920" height="1143"><img class="lapis depan" src="/foto/lepas/gunung-depan.webp" alt="" width="1920" height="1143">
+      <div class="bawah"><p>Tiga kamar kayu di lereng Pagaralam, jauh dari jalan besar dan dekat dengan kabut.</p><a class="cta" href="#datang">Tanya tanggal kosong</a></div>
+    </section>
+
+    <section id="cerita" class="cerita"><h2>Rumah ini dulu tempat berteduh pemetik kebun</h2><div><p>Kakek membangunnya di titik yang paling dulu kena matahari. Dindingnya kayu, jendelanya menghadap lembah, dan sinyal ponselnya memang jelek.</p><p>Kami memperbaiki atapnya, menambah air panas, lalu membiarkan sisanya. Tamu yang datang biasanya tidur lebih awal dan bangun tanpa alarm.</p></div></section>
+
+    <section id="kamar" class="selang">
+      <article><figure><Foto f="vila-kamar" alt="Tempat tidur menghadap balkon dan gunung" ukuran="(min-width:900px) 58vw, 100vw" /></figure><div><h2>Bangun langsung melihat lereng</h2><p>Kasur Kamar Lereng menghadap balkon. Tirainya dibuka sekali, sisanya urusan matahari.</p></div></article>
+      <article><figure><Foto f="vila-kayu" alt="Jendela kabin kayu menghadap pepohonan" ukuran="(min-width:900px) 42vw, 100vw" /></figure><div><h2>Kayu yang menyimpan hangat</h2><p>Malam di sini bisa 16 derajat. Dinding Kabin Kayu tebal, selimutnya dua lapis, dan teko selalu terisi.</p></div></article>
+      <article><figure><Foto f="vila-jendela" alt="Tempat tidur di samping jendela besar" ukuran="(min-width:900px) 50vw, 100vw" /></figure><div><h2>Cukup untuk sekeluarga</h2><p>Loteng Hutan muat berempat. Anak-anak tidur di sisi jendela, orang tua dekat tangga.</p></div></article>
+    </section>
+
+    <section id="pagi" class="pagi"><figure><Foto f="vila-bukit" alt="Kabut bergerak di antara bukit hijau" /><figcaption>05.40, dari teras depan</figcaption></figure><figure><Foto f="vila-kabut" alt="Pohon pinus tertutup kabut" ukuran="(min-width:900px) 34vw, 70vw" /><figcaption>16.10, jalan ke mata air</figcaption></figure></section>
+
+    <section class="kata" aria-label="Kata tamu"><blockquote><p>Kami berencana jalan-jalan. Ternyata dua hari cuma duduk di teras.</p><footer>Ratna, datang berdua</footer></blockquote><blockquote><p>Anak saya bertanya kapan bisa lihat awan dari atas lagi.</p><footer>Hendra, datang berempat</footer></blockquote><p class="ket-contoh">Kutipan contoh</p></section>
+
+    <section id="lokasi" class="arah"><div><h2>Jalan menanjak, pelan saja</h2><p>Jalan Kebun Atas 12, Dempo Selatan, Pagaralam. Satu jam terakhir jalannya menanjak, jadi usahakan tiba sebelum gelap.</p><p class="aksi"><button type="button" class="cta" data-peta="Jalan Kebun Atas 12, Dempo Selatan, Pagaralam">Petunjuk arah</button><button type="button" class="tel" data-telp>Telepon penjaga vila</button></p></div><Peta jalan="Jalan Kebun Atas" dekat="Mata air" /></section>
+
+    <section id="datang" class="datang"><h2>Kapan mau naik ke sini?</h2><p>Pilih tanggalnya. Kami balas kamar mana yang masih kosong.</p>
+      <form><label>Tanggal datang<input type="date" name="a" required></label><label>Menginap<select name="m">{[1, 2, 3, 4, 5].map((n) => <option value={n} selected={n === 2}>{n} malam</option>)}</select></label><label>Tamu<select name="t">{[1, 2, 3, 4].map((n) => <option value={n} selected={n === 2}>{n} orang</option>)}</select></label><button class="cta" data-wa="">Tanya lewat WhatsApp</button></form>
+      <p class="jam">Pesan dibalas setiap hari, 07.00 sampai 20.00</p></section>
+  </main>
+  <footer class="kaki"><b data-nama>{nama}</b><span>Datang mulai 14.00, pulang sebelum 12.00</span></footer>
+  <Bilah wa="Halo, apakah masih ada kamar kosong?" />
+</div>
+<style>
+.vk{--t:#1D3A30;--k:#F6F1E4;--o:#E9AE3C;background:var(--k);color:var(--t);font:400 17px/1.6 "DM Sans Variable",sans-serif;--bilah:var(--k);--bilah-t:var(--t);--bilah-u:var(--t);--pin:#A8641A}
+.vk :focus-visible{outline:3px solid var(--o);outline-offset:3px}
+h1,h2,blockquote p{font-family:"Fraunces Variable",serif;font-weight:400;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(1.9rem,3.4vw,3rem)}
+.vk>header{position:absolute;z-index:5;width:100%;display:flex;align-items:center;gap:20px 28px;padding:12px 20px;color:#fff}
+header b{margin-right:auto;font:500 21px/1.15 "Fraunces Variable",serif;min-width:0}header nav{display:none}header nav a{text-decoration:none;padding-block:12px}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+/* Tombol terisi dari kiri saat disorot, mengecil sedikit saat ditekan. */
+.cta{position:relative;z-index:0;overflow:hidden;display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border:0;border-radius:99px;background:var(--o);color:var(--t);font-weight:600;text-decoration:none;white-space:nowrap;transition:color .22s,transform .16s var(--masuk)}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .36s var(--masuk)}.cta:active{transform:scale(.97)}
+.kecil{min-height:44px;padding:0 18px;background:#fff}.kecil::before{background:var(--o)}
+@media (hover:hover) and (pointer:fine){.cta:hover::before{transform:none}}
+.awal{position:relative;height:max(560px,calc(100svh - 28px - var(--bawah,64px)));max-height:1040px;overflow:clip;background:#0A1A1E;color:#fff}
+.awal::after{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(rgb(10 26 30/.7),transparent);pointer-events:none}
+.lapis{position:absolute;inset:0;object-fit:cover;object-position:50% 60%}
+.langit{transform:translateY(calc(var(--p,0)*14%))}.tengah{transform:translateY(calc(var(--p,0)*7%))}
+h1{position:absolute;inset:auto 0 67%;padding:0 20px;text-align:center;font-size:clamp(2.4rem,5vw,4.25rem);transform:translateY(calc(var(--p,0)*90px));text-shadow:0 2px 30px rgb(10 26 30/.45)}
+.bawah{position:absolute;z-index:3;inset:auto 0 0;padding:0 20px 44px;display:grid;gap:20px;justify-items:start}.bawah p{font-size:19px;line-height:1.5;max-width:25em}
+.cerita{padding:88px 20px;display:grid;gap:28px}.cerita div{display:grid;gap:16px;max-width:36em}
+.selang{display:grid;gap:64px;padding-bottom:88px}article>div{padding:22px 20px 0;max-width:30em}article p{margin-top:12px}
+figure :global(img){border-radius:0}article:nth-child(1) figure{aspect-ratio:4/3}article:nth-child(2) figure{aspect-ratio:4/5;margin-left:56px}article:nth-child(3) figure{aspect-ratio:1;margin-right:32px}
+/* Tirai kamar terbuka saat digulir. */
+.selang figure{position:relative;overflow:clip}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.selang article:nth-child(1) figure::before,.selang article:nth-child(1) figure::after{content:"";position:absolute;z-index:1;inset:0 50% 0 0;background:repeating-linear-gradient(90deg,#E4DAC2 0 22px,#F3EBD8 34px,#D6CAAE 46px);transform-origin:0 0;animation:tirai linear both;animation-timeline:view();animation-range:entry 45% cover 52%}.selang article:nth-child(1) figure::after{inset:0 0 0 50%;transform-origin:100% 0}
+.selang article:nth-child(2) figure{animation:jendela linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+.selang article:nth-child(3) :global(img),.pagi :global(img){animation:napas-foto linear both;animation-timeline:view()}.pagi figure{overflow:clip}}}
+@keyframes tirai{to{transform:scaleX(.045)}}@keyframes jendela{from{clip-path:inset(22% 26% round 200px)}to{clip-path:inset(0)}}@keyframes napas-foto{from{scale:1.2}to{scale:1}}
+.pagi{background:var(--t);color:var(--k);padding-bottom:64px}.pagi figure:first-child :global(img){aspect-ratio:4/3;height:auto}.pagi figure:last-child{width:68vw;margin:32px 20px 0 auto;position:relative}.pagi figure:last-child :global(img){aspect-ratio:3/4;height:auto}figcaption{padding:12px 20px 0;font-size:16px}.pagi figure:last-child figcaption{padding-inline:0}
+.kata{padding:88px 20px;display:grid;gap:48px}blockquote{margin:0}blockquote p{font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.2;max-width:17em}blockquote footer{margin-top:14px}
+.arah{padding:0 20px 88px;display:grid;gap:32px}.arah p{margin-top:16px;max-width:32em}.aksi{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}.arah .aksi{margin-top:24px}.tel{border:0;background:none;padding:12px 0;font-weight:600;text-decoration:underline;text-underline-offset:6px}
+.datang{background:#fff;padding:88px 20px;display:grid;justify-items:center;text-align:center;gap:18px}.datang>p{max-width:34em}
+form{width:100%;max-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;text-align:left}label{font-weight:600;font-size:16px;min-width:0}label:first-child,form .cta{grid-column:1/-1}
+input,select{display:block;width:100%;min-width:0;height:52px;margin-top:4px;padding:0 2px;border:0;border-bottom:1.5px solid var(--t);border-radius:0;background:none;font-size:17px;font-weight:400}.jam{font-size:16px}
+.kaki{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;padding:26px 20px}
+@media (min-width:800px){.vk{--bawah:0px}}@media (min-width:900px){header nav{display:flex;gap:28px}.vk>header{padding:20px 56px}.arah{grid-template-columns:5fr 6fr;gap:8vw;align-items:center;padding:0 56px 128px}.bawah{padding:0 56px 56px;grid-template-columns:1fr auto;align-items:end}.bawah p{font-size:21px}h1{bottom:66%}
+.cerita{padding:136px 56px 120px;grid-template-columns:5fr 6fr;gap:8vw}.cerita h2{max-width:10em}.cerita div{font-size:19px}
+.selang{gap:112px;padding-bottom:136px}article{display:grid;align-items:center;gap:6vw}article>div{padding:0}
+article:nth-child(1){grid-template-columns:58vw 1fr;padding-right:56px}article:nth-child(1) figure{aspect-ratio:16/11}
+article:nth-child(2){grid-template-columns:1fr 34vw;padding:0 12vw 0 56px}article:nth-child(2) figure{order:1;margin:0}article:nth-child(2)>div{justify-self:end}
+article:nth-child(3){grid-template-columns:46vw 1fr;padding-inline:56px}article:nth-child(3) figure{aspect-ratio:6/5;margin:0}
+.pagi{display:grid;grid-template-columns:62fr 30fr;gap:0 4vw;align-items:end;padding:0 56px 88px 0}.pagi figure:first-child :global(img){aspect-ratio:16/10}.pagi figure:last-child{width:auto;margin:120px 0 0}.pagi figcaption{padding-left:56px}
+.kata{padding:128px 56px;grid-template-columns:6fr 5fr;gap:32px 8vw}.kata blockquote:nth-child(2){margin-top:88px}.kata .ket-contoh{grid-column:1/-1}
+.datang{padding:128px 56px}form{max-width:820px;grid-template-columns:1.2fr 1fr 1fr auto;align-items:end}label:first-child,form .cta{grid-column:auto}.kaki{padding:28px 56px}}
+</style>
+<script>
+const f = document.querySelector("form")!, a = f.querySelector<HTMLInputElement>("[name=a]")!, kirim = f.querySelector<HTMLElement>(".cta")!;
+const iso = (d: Date) => d.toLocaleDateString("en-CA"), d = new Date(); a.min = iso(d); d.setDate(d.getDate() + 7); a.value = iso(d);
+const susun = () => { const x = new FormData(f); kirim.dataset.wa = `Halo, apakah masih ada kamar kosong?\nDatang: ${a.value && new Date(a.value + "T00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" })}\nMenginap: ${x.get("m")} malam\nTamu: ${x.get("t")} orang`; };
+f.addEventListener("input", susun); f.addEventListener("submit", (e) => e.preventDefault()); susun();
+kirim.addEventListener("click", (e) => { if (!f.checkValidity()) { e.preventDefault(); e.stopPropagation(); f.reportValidity(); } });
+</script>

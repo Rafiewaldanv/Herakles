@@ -1,0 +1,10 @@
+---
+import Situs from "../layouts/Situs.astro";
+import kredit from "../data/kredit.json";
+---
+<Situs judul="Kredit foto" ket="Pembuat dan lisensi foto di contoh website Herakles." ajak={false}>
+  <article class="lebar"><h1>Terima kasih untuk fotonya</h1>
+    <p class="antar">Foto berikut dari Wikimedia Commons, diperkecil, dipotong, dan sebagian dilepas dari latarnya. Potongan itu memakai lisensi yang sama dengan foto aslinya. Foto lainnya dari Unsplash, StockSnap, dan rawpixel. Di website klien, semuanya diganti foto asli usahanya.</p>
+    <ul>{kredit.map((k) => <li><a href={k.hal}>{k.judul}</a><span>{k.oleh}</span>{k.tautan ? <a href={k.tautan}>{k.lisensi}</a> : <span>{k.lisensi}</span>}</li>)}</ul></article>
+</Situs>
+<style>article{padding-block:48px 96px}ul{list-style:none;padding:0;margin:48px 0 0}li{display:grid;gap:4px 24px;padding-block:16px;border-top:1px solid var(--tipis);overflow-wrap:anywhere}li a{padding-block:10px}@media (min-width:900px){article{padding-block:80px 144px}li{grid-template-columns:6fr 3fr 2fr}}</style>

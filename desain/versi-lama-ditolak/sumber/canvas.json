@@ -1,0 +1,184 @@
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-12-30T05:45:00Z"
+},
+"title": "Desain website jasa dan koleksi template",
+"launch": {
+"view": "canvas",
+"page": "situs"
+},
+"pages": [
+{
+"id": "situs",
+"name": "Website kita"
+},
+{
+"id": "template",
+"name": "Template"
+}
+],
+"boards": {
+"Main.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1280,
+"h": 4100,
+"title": "Beranda publik",
+"page": "situs",
+"expand": "fill",
+"is_interactive": true
+},
+"KafePapan.dc.html": {
+"x": 0,
+"y": 0,
+"w": 390,
+"h": 1010,
+"title": "Papan Menu, kafe",
+"page": "template",
+"is_interactive": true
+},
+"KafeMalam.dc.html": {
+"x": 470,
+"y": 0,
+"w": 390,
+"h": 1242,
+"title": "Buka Malam, kedai kopi",
+"page": "template",
+"is_interactive": true
+},
+"RumahMakan.dc.html": {
+"x": 940,
+"y": 0,
+"w": 390,
+"h": 1146,
+"title": "Meja Hidang, rumah makan",
+"page": "template",
+"is_interactive": true
+},
+"KueLapis.dc.html": {
+"x": 1410,
+"y": 0,
+"w": 390,
+"h": 1054,
+"title": "Kue Lapis, toko kue dan katering",
+"page": "template",
+"is_interactive": true
+},
+"SalonMajalah.dc.html": {
+"x": 0,
+"y": 1662,
+"w": 390,
+"h": 1158,
+"title": "Sampul Majalah, salon",
+"page": "template",
+"is_interactive": true
+},
+"StudioKuku.dc.html": {
+"x": 470,
+"y": 1662,
+"w": 390,
+"h": 1060,
+"title": "Botol Kutek, studio kuku",
+"page": "template",
+"is_interactive": true
+},
+"BarberPoster.dc.html": {
+"x": 940,
+"y": 1662,
+"w": 390,
+"h": 1000,
+"title": "Poster Tembok, barbershop",
+"page": "template",
+"is_interactive": true
+},
+"KlinikTenang.dc.html": {
+"x": 1410,
+"y": 1662,
+"w": 390,
+"h": 1080,
+"title": "Jadwal Dokter, klinik",
+"page": "template",
+"is_interactive": true
+},
+"BengkelRambu.dc.html": {
+"x": 0,
+"y": 3240,
+"w": 390,
+"h": 1146,
+"title": "Rambu Jalan, bengkel mobil",
+"page": "template",
+"is_interactive": true
+},
+"BengkelNota.dc.html": {
+"x": 470,
+"y": 3240,
+"w": 390,
+"h": 1080,
+"title": "Nota Servis, bengkel motor",
+"page": "template",
+"is_interactive": true
+},
+"LaundryLabel.dc.html": {
+"x": 940,
+"y": 3240,
+"w": 390,
+"h": 1080,
+"title": "Label Baju, laundry",
+"page": "template",
+"is_interactive": true
+},
+"SewaMotor.dc.html": {
+"x": 1410,
+"y": 3240,
+"w": 390,
+"h": 1080,
+"title": "Gantungan Kunci, sewa motor",
+"page": "template",
+"is_interactive": true
+}
+},
+"order": [
+"Main.dc.html",
+"KafePapan.dc.html",
+"KafeMalam.dc.html",
+"RumahMakan.dc.html",
+"KueLapis.dc.html",
+"SalonMajalah.dc.html",
+"StudioKuku.dc.html",
+"BarberPoster.dc.html",
+"KlinikTenang.dc.html",
+"BengkelRambu.dc.html",
+"BengkelNota.dc.html",
+"LaundryLabel.dc.html",
+"SewaMotor.dc.html"
+],
+"notes": {
+"judul1": {
+"x": 0,
+"y": -250,
+"text": "Makan dan minum",
+"kind": "title1",
+"maxW": 1800,
+"page": "template"
+},
+"judul2": {
+"x": 0,
+"y": 1412,
+"text": "Perawatan",
+"kind": "title1",
+"maxW": 1800,
+"page": "template"
+},
+"judul3": {
+"x": 0,
+"y": 2990,
+"text": "Kendaraan dan jasa",
+"kind": "title1",
+"maxW": 1800,
+"page": "template"
+}
+},
+"designSystems": []
+}

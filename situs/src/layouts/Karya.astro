@@ -1,0 +1,15 @@
+---
+import { tautanWA } from "../data/bisnis";
+import { paketMulai, type Template } from "../data/template";
+interface Props { t: Template; segera?: boolean; h?: "h2" | "h3" }
+const { t, segera = false, h: H = "h3" } = Astro.props;
+const muat = segera ? "eager" : "lazy", isian = { jenis: t.usaha, template: t.nama }, demo = `/template/${t.slug}/`, mulai = paketMulai(t);
+---
+<article class="karya">
+  <a class="panel" href={demo} tabindex="-1" aria-hidden="true">
+    <span class="layar" style={`view-transition-name:t-${t.slug}`}><img src={`/potret/${t.slug}.webp`} srcset={`/potret/${t.slug}-hp.webp 800w, /potret/${t.slug}.webp 1600w`} sizes="(min-width:900px) 52vw, 84vw" alt="" loading={muat} decoding="async"></span>
+    <span class="ponsel"><img src={`/potret/${t.slug}-390.webp`} alt="" width="480" height="935" loading={muat} decoding="async"></span>
+  </a>
+  <div class="teks"><H>{t.usaha}</H><p class="kail">{t.kail}</p><p class="mulai-paket">{mulai ? `Mulai paket ${mulai}` : "Biaya dihitung setelah ngobrol"}</p>
+    <p class="aksi-karya"><a class="coba" href={demo} aria-label={`Lihat contoh ${t.usaha.toLowerCase()}`}>Lihat contoh</a><a class="pesan" href={tautanWA(isian)} data-wa={JSON.stringify(isian)} target="_blank" rel="noopener" aria-label={`Pakai template ini untuk ${t.usaha.toLowerCase()}, lewat WhatsApp`}>Pakai template ini</a></p></div>
+</article>

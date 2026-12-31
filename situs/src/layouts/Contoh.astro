@@ -1,0 +1,25 @@
+---
+import "./contoh.css";
+import type { Template } from "../data/template";
+interface Props { t: Template }
+const { t } = Astro.props;
+---
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t.contoh} (contoh rancangan)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<slot name="kepala" />
+<script is:inline>if (new URLSearchParams(location.search).has("bingkai") && window.top !== window.self) document.documentElement.classList.add("dibingkai");</script>
+</head>
+<body>
+<div class="tanda-contoh"><span>Contoh rancangan Herakles</span><a href={`/template/${t.slug}/`}>Pakai template ini</a></div>
+{(t.jenis === "transaksi" || t.jenis === "dashboard") && <noscript><p class="tanpa-js">Contoh ini perlu JavaScript. Nyalakan di pengaturan browser, lalu muat ulang.</p></noscript>}
+<slot />
+<dialog id="wa-contoh" aria-labelledby="wa-j"><p id="wa-j">Di website sungguhan, tombol ini <span id="wa-a">membuka WhatsApp</span> <b data-nama>{t.contoh}</b><span id="wa-b"> dengan pesan:</span></p><p id="wa-isi"></p><form method="dialog"><button>Tutup contoh</button></form></dialog>
+<script>import "../scripts/contoh";</script>
+</body>
+</html>

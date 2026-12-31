@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Gudang template, khusus kita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#1A1B4B}a:hover{color:#C9125A}
+:focus-visible{outline:3px solid #C9125A;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Gabarito, system-ui, sans-serif; font-size: 16px; line-height: 1.4; color: #1A1B4B; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: stretch">
+<nav aria-label="Menu utama" style="flex: 1 0 190px; max-width: 100%; box-sizing: border-box; background: #EEF1FB; padding: 22px 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 20px; font-weight: 700; padding: 0 12px 18px">Nama Kita</div>
+<a href="GudangTemplate.dc.html" aria-current="page" style="text-decoration: none; padding: 11px 12px; border-radius: 6px; background: #1A1B4B; color: #FFFFFF; font-weight: 600">Gudang template</a>
+<a href="DaftarKlien.dc.html" style="text-decoration: none; padding: 11px 12px; border-radius: 6px; font-weight: 500">Daftar klien</a>
+<a href="Main.dc.html" style="text-decoration: none; padding: 11px 12px; border-radius: 6px; font-weight: 500">Lihat situs publik</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap">
+<section style="flex: 999 1 460px; min-width: 0; padding: 24px 28px 28px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px"><h1 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 700">Gudang template</h1><div style="color: #4D4F7C">Angka dan status di halaman ini data contoh</div></div>
+<div role="group" aria-label="Saring" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 12px"><sc-for list="{{ saringan }}" as="s" hint-placeholder-count="5"><button type="button" onClick="{{ s.pilih }}" aria-pressed="{{ s.aktif }}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; border: 1.5px solid {{ s.garis }}; background: {{ s.latar }}; color: {{ s.warna }}; font: inherit; font-weight: 500; cursor: pointer">{{ s.label }}</button></sc-for></div>
+<sc-for list="{{ daftar }}" as="t" hint-placeholder-count="16">
+<button type="button" onClick="{{ t.pilih }}" aria-pressed="{{ t.aktif }}" style="width: 100%; min-height: 48px; display: grid; grid-template-columns: 58px minmax(0, 1.1fr) minmax(0, 1.5fr) 118px; gap: 14px; align-items: center; padding: 5px 10px 5px 6px; border: 0; border-bottom: 1px solid #DDE0EF; background: {{ t.latar }}; color: #1A1B4B; font: inherit; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="display: flex; height: 36px"><span style="flex: 2; background: {{ t.c1 }}"></span><span style="flex: 1; background: {{ t.c2 }}"></span><span style="flex: 1; background: {{ t.c3 }}; box-shadow: inset 0 0 0 1px #DDE0EF"></span></span>
+<span style="line-height: 1.2"><b style="font-weight: 600; font-size: 17px">{{ t.nama }}</b><br><span style="color: #4D4F7C">{{ t.usaha }}</span></span>
+<span style="line-height: 1.25; color: #4D4F7C">{{ t.fitur }}</span>
+<span style="display: flex; align-items: center; gap: 8px; font-weight: 500"><span aria-hidden="true" style="width: 11px; height: 11px; flex: none; box-sizing: border-box; border-radius: 50%; border: 2px solid {{ t.titik }}; background: {{ t.isi }}"></span>{{ t.status }}</span>
+</button>
+</sc-for>
+</section>
+<section aria-label="Buat contoh" style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #FFC91F; padding: 24px 28px 28px">
+<h2 style="margin: 0 0 14px; font-size: 24px; line-height: 1.1; font-weight: 700">Buat contoh dari {{ pilihan }}</h2>
+<label for="usaha" style="display: block; font-weight: 600; margin-bottom: 6px">Nama usaha calon klien</label>
+<input id="usaha" type="text" maxlength="28" placeholder="Misalnya Kopi Serambi" value="{{ nama }}" onChange="{{ ganti }}" style="width: 100%; min-height: 50px; box-sizing: border-box; border: 2px solid #1A1B4B; border-radius: 6px; padding: 0 14px; font: inherit; font-size: 19px; font-weight: 600; background: #FFFFFF; color: #1A1B4B">
+<div style="height: 640px; margin: 18px 0; overflow: hidden; border-radius: 10px; background: #1A1B4B; display: flex; justify-content: center; align-items: {{ rata }}">
+<div inert="" style="flex: none; width: {{ lebar }}; height: {{ tinggi }}; margin-top: {{ jarak }}; overflow: hidden"><div style="width: {{ asli }}; transform: scale({{ skala }}); transform-origin: 0 0">
+<sc-if value="{{ v.KafePapan }}" hint-placeholder-val="{{ true }}"><dc-import name="KafePapan" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.KafeMalam }}" hint-placeholder-val="{{ false }}"><dc-import name="KafeMalam" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.RumahMakan }}" hint-placeholder-val="{{ false }}"><dc-import name="RumahMakan" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.KueLapis }}" hint-placeholder-val="{{ false }}"><dc-import name="KueLapis" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.SalonMajalah }}" hint-placeholder-val="{{ false }}"><dc-import name="SalonMajalah" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.StudioKuku }}" hint-placeholder-val="{{ false }}"><dc-import name="StudioKuku" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.BarberPoster }}" hint-placeholder-val="{{ false }}"><dc-import name="BarberPoster" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.KlinikTenang }}" hint-placeholder-val="{{ false }}"><dc-import name="KlinikTenang" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.BengkelRambu }}" hint-placeholder-val="{{ false }}"><dc-import name="BengkelRambu" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.BengkelNota }}" hint-placeholder-val="{{ false }}"><dc-import name="BengkelNota" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.LaundryLabel }}" hint-placeholder-val="{{ false }}"><dc-import name="LaundryLabel" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.SewaMotor }}" hint-placeholder-val="{{ false }}"><dc-import name="SewaMotor" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.FotoLembar }}" hint-placeholder-val="{{ false }}"><dc-import name="FotoLembar" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.KontraktorDenah }}" hint-placeholder-val="{{ false }}"><dc-import name="KontraktorDenah" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.TokoKatalog }}" hint-placeholder-val="{{ false }}"><dc-import name="TokoKatalog" nama="{{ nama }}" hint-size="390px,1080px"></dc-import></sc-if>
+<sc-if value="{{ v.KasirRingan }}" hint-placeholder-val="{{ false }}"><dc-import name="KasirRingan" nama="{{ nama }}" hint-size="1024px,720px"></dc-import></sc-if>
+</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="HalamanContoh.dc.html" style="flex: 1 1 150px; min-height: 52px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #1A1B4B; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px">Buka halaman contoh</a><button type="button" onClick="{{ salin }}" style="flex: 1 1 130px; min-height: 52px; border: 2px solid #1A1B4B; border-radius: 6px; background: #FFC91F; color: #1A1B4B; font: inherit; font-weight: 600; font-size: 17px; cursor: pointer">{{ tombolSalin }}</button></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { g: 0, t: 'KafePapan', nama: 'Kopi Senja Utara', salin: false }; }
+  renderVals() {
+    const T = [
+      ['KafePapan', 'Papan Menu', 'Kafe', 'Menu, keranjang ke WhatsApp', 2, '#4A2618', '#9AD1E8', '#FFFFFF', 1],
+      ['KafeMalam', 'Buka Malam', 'Kedai kopi', 'Jam buka, menu yang masih ada', 1, '#2C1440', '#FF7F50', '#FFB066', 1],
+      ['RumahMakan', 'Meja Hidang', 'Rumah makan', 'Pilih lauk, hitung bungkusan', 1, '#C4141C', '#1F5C2A', '#FFFFFF', 1],
+      ['KueLapis', 'Kue Lapis', 'Toko kue dan katering', 'Isi kotak, jumlah, tanggal acara', 1, '#F7A8BE', '#B7DB7C', '#17391B', 1],
+      ['SalonMajalah', 'Sampul Majalah', 'Salon rambut', 'Layanan, pilih jam, booking', 2, '#F4B9C6', '#7C1535', '#FFFFFF', 2],
+      ['StudioKuku', 'Botol Kutek', 'Studio kuku', 'Coba warna, paket, booking', 0, '#D5EDE6', '#F0557E', '#123A36', 2],
+      ['BarberPoster', 'Poster Tembok', 'Barbershop', 'Harga, nomor antrean', 2, '#E4ECEF', '#A81E17', '#3A0805', 2],
+      ['KlinikTenang', 'Jadwal Dokter', 'Klinik', 'Jadwal per hari, ambil nomor', 0, '#0B5C73', '#BFDCE5', '#F6C445', 2],
+      ['BengkelRambu', 'Rambu Jalan', 'Bengkel mobil', 'Telepon darurat, biaya, cek nota', 2, '#00623B', '#FFCC00', '#0A4DA2', 3],
+      ['BengkelNota', 'Nota Servis', 'Bengkel motor', 'Centang servis, kirim nota', 1, '#FBD5DD', '#23307A', '#FFF1A8', 3],
+      ['LaundryLabel', 'Label Baju', 'Laundry', 'Hitung kilo, minta jemput, lacak', 1, '#34588C', '#FFFFFF', '#F2A73B', 3],
+      ['SewaMotor', 'Gantungan Kunci', 'Sewa motor', 'Jumlah hari, stok, hitung harga', 0, '#45CDBF', '#FFE14D', '#06302E', 3],
+      ['FotoLembar', 'Lembar Film', 'Fotografer', 'Pilih gaya foto, paket, tanggal', 1, '#000000', '#E3202B', '#FFFFFF', 4],
+      ['KontraktorDenah', 'Denah', 'Kontraktor', 'Sentuh ruangan, perkiraan biaya', 0, '#17336E', '#FFB21A', '#FFFFFF', 4],
+      ['TokoKatalog', 'Gantungan Baju', 'Toko pakaian', 'Ukuran, warna, tas belanja', 0, '#D6DADB', '#2438C7', '#15171C', 4],
+      ['KasirRingan', 'Meja Kasir', 'Kasir ringan', 'Pesanan, bayar, struk', 0, '#13212A', '#3CC48A', '#F4B72F', 1]
+    ];
+    const S = [['Rencana', '#6D70A0', 'transparent'], ['Dikerjakan', '#C9125A', '#FFFFFF'], ['Siap jual', '#0A7A43', '#0A7A43']], s = this.state;
+    const kasir = s.t === 'KasirRingan', v = {}; T.forEach((x) => { v[x[0]] = x[0] === s.t; });
+    return {
+      v, nama: s.nama, pilihan: T.find((x) => x[0] === s.t)[1],
+      ganti: (e) => this.setState({ nama: e.target.value, salin: false }),
+      salin: () => this.setState({ salin: true }), tombolSalin: s.salin ? 'Tautan disalin' : 'Salin tautan',
+      asli: kasir ? '1024px' : '390px', skala: kasir ? .31 : .72, lebar: kasir ? '317px' : '281px', tinggi: kasir ? '223px' : '620px', jarak: kasir ? '0px' : '20px', rata: kasir ? 'center' : 'flex-start',
+      saringan: ['Semua', 'Makan dan minum', 'Perawatan', 'Kendaraan dan jasa', 'Karya dan toko'].map((label, i) => ({ label, aktif: i === s.g, latar: i === s.g ? '#1A1B4B' : '#FFFFFF', warna: i === s.g ? '#FFFFFF' : '#1A1B4B', garis: i === s.g ? '#1A1B4B' : '#9FA3C4', pilih: () => this.setState({ g: i }) })),
+      daftar: T.filter((x) => !s.g || x[8] === s.g).map((x) => ({ nama: x[1], usaha: x[2], fitur: x[3], status: S[x[4]][0], titik: S[x[4]][1], isi: S[x[4]][2], c1: x[5], c2: x[6], c3: x[7], aktif: x[0] === s.t, latar: x[0] === s.t ? '#FFF1BF' : '#FFFFFF', pilih: () => this.setState({ t: x[0], salin: false }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

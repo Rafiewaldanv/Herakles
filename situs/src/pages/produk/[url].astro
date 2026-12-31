@@ -1,0 +1,92 @@
+---
+import Situs from "../../layouts/Situs.astro";
+import Karya from "../../layouts/Karya.astro";
+import Ikon from "../../layouts/Ikon.astro";
+import Tombol from "../../layouts/Tombol.astro";
+import { template, daftarProduk, PER_HALAMAN, type Produk } from "../../data/template";
+import { rp, paket, sisaPembukaan } from "../../data/bisnis";
+export const getStaticPaths = () => daftarProduk.map(([k, x]) => ({ params: { url: x.url }, props: { k, x } }));
+const { k, x } = Astro.props as { k: Produk; x: (typeof daftarProduk)[number][1] };
+const milik = template.filter((t) => t.jenis === k), mulai = paket[k === "profil" ? 2 : 0], harga = (p: (typeof paket)[number]) => rp(sisaPembukaan ? p.pembukaan : p.biasa), ngitung = k === "transaksi" || k === "dashboard";
+---
+<Situs judul={x.nama} ket={`${x.judul}. ${x.ket}`} isian={{ jenis: "", template: x.nama }} gambar={`/bagikan-${x.url}.jpg`}>
+  <nav class="pindah lebar" aria-label="Produk">{daftarProduk.map(([, y]) => <a href={`/produk/${y.url}/`} aria-current={y.url === x.url ? "page" : undefined}>{y.nama}</a>)}</nav>
+  <section class="lebar buka"><h1>{x.judul}</h1><div><p class="antar">{x.ket}</p>
+    {ngitung && <p class="mulai">Yang bisa dicoba di sini tampilannya. Sistemnya dibuat setelah kita sepakat.</p>}</div></section>
+  <section class="lebar galeri" id="galeri" data-per={PER_HALAMAN}>
+    <h2 class="sembunyi">Template {x.nama}</h2>
+    <div class="kisi">{milik.map((t, i) => <div data-kartu={k}><Karya t={t} segera={i < 2} /></div>)}</div>
+    <div class="bawah"><p class="ket" id="hitung" aria-live="polite">{milik.length} template. Nama usaha di dalamnya hanya contoh.</p><nav class="nomor" aria-label="Halaman template" hidden></nav></div>
+  </section>
+  <section class="pita gelap rinci"><div class="lebar">
+    <div><h2>Cocok kalau</h2><ul>{x.cocok.map((c) => <li>{c}</li>)}</ul></div>
+    <div><h2>Isinya</h2><ul>{x.isi.map((c) => <li><Ikon n="centang" />{c}</li>)}</ul></div>
+  </div></section>
+  <section class="lebar biaya"><h2>Biayanya</h2><p>{ngitung ? "Alurnya berbeda di tiap usaha, jadi dihitung setelah ngobrol gratis. Kamu menerima satu angka tertulis sebelum mulai." : <>Mulai <b>{harga(mulai)}</b> dengan paket {mulai.nama}{k !== "profil" && <>. Kalau perlu daftar harga dan galeri foto, mulai <b>{harga(paket[1])}</b> dengan paket Usaha</>}. Tiap template menulis paket paling kecil yang memuatnya.</>}</p><Tombol href="/harga/" rupa="tipis">Bandingkan paket</Tombol></section>
+</Situs>
+<style>
+.pindah{display:flex;gap:4px 28px;overflow-x:auto;scrollbar-width:none;padding-top:20px}
+.pindah a{white-space:nowrap;text-decoration:none;padding-block:11px;color:var(--abu);font-weight:500;position:relative;transition:color .2s}
+.pindah a:hover{color:var(--tinta)}.pindah a[aria-current]{color:var(--tinta)}.pindah a[aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--kuning);view-transition-name:tab-produk}
+.buka{padding-block:36px 40px}
+.mulai{margin-top:20px;font-size:19px}.mulai b{font-weight:600}
+.biaya{padding-top:var(--ruang);display:grid;gap:20px;justify-items:start}.biaya p{font-size:19px;max-width:32em}.biaya b{font-weight:600}
+.rinci{margin-top:var(--ruang)}
+.rinci .lebar{display:grid;gap:56px}.rinci ul{list-style:none;padding:0;margin:28px 0 0}
+.rinci li{display:flex;gap:16px;align-items:center;padding-block:18px;border-top:1px solid rgb(255 255 255/.2);font-size:19px}.rinci li :global(svg){color:var(--kuning);flex:none}
+.kisi{display:grid;gap:56px;view-transition-name:galeri}
+.kisi>div[hidden]{display:none}
+.bawah{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;margin-top:56px;padding-top:20px;border-top:3px solid var(--tinta)}
+.nomor{display:flex;gap:4px}
+.nomor[hidden]{display:none}
+.nomor :global(a){display:grid;place-items:center;width:48px;height:48px;border-radius:50%;text-decoration:none;font-weight:600;transition:background-color .2s,color .2s,scale .12s}
+.nomor :global(a.lagi){width:auto;padding:0 20px;border-radius:99px;background:var(--dingin)}
+.nomor :global(a[href]:hover){background:var(--kuning)}
+.nomor :global(a:active){scale:.92}
+.nomor :global(a[aria-current]){background:var(--tinta)!important;color:#fff}
+.nomor :global(a:not([href])){color:#8C8BA0}
+@media (min-width:900px){
+  .buka{padding-block:72px 88px;display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end}.buka .antar{margin:0}
+  .kisi{grid-template-columns:1fr 1fr;gap:88px 56px}
+  .kisi>div:only-child{grid-column:span 2}
+  .biaya{grid-template-columns:4fr 6fr auto;gap:48px;align-items:center}
+  .rinci .lebar{grid-template-columns:1fr 1fr;gap:96px}.rinci ul{margin-top:48px}.rinci li{font-size:22px;padding-block:22px}
+}
+:global(::view-transition-group(galeri)){animation-duration:.24s}
+</style>
+<script>
+const akar = document.querySelector<HTMLElement>("#galeri")!, per = Number(akar.dataset.per);
+const kartu = [...akar.querySelectorAll<HTMLElement>("[data-kartu]")], nomor = akar.querySelector<HTMLElement>(".nomor")!;
+const hitung = akar.querySelector("#hitung")!;
+const tenang = matchMedia("(prefers-reduced-motion: reduce)");
+const url = (hal: number) => location.pathname + (hal > 1 ? "?hal=" + hal : "");
+
+function gambar() {
+  const p = new URLSearchParams(location.search), jml = Math.ceil(kartu.length / per);
+  const hal = Math.min(jml, Math.max(1, parseInt(p.get("hal") || "1") || 1)), tampil = kartu.slice((hal - 1) * per, hal * per);
+  kartu.forEach((k) => { k.hidden = !tampil.includes(k); });
+  nomor.hidden = jml < 2;
+  const buat = (teks: string, ke: number, nama: string, kini = false) => {
+    const a = document.createElement("a"); a.textContent = teks; a.setAttribute("aria-label", nama);
+    if (ke >= 1 && ke <= jml) a.href = url(ke); else { a.setAttribute("role", "link"); a.setAttribute("aria-disabled", "true"); }
+    if (kini) a.setAttribute("aria-current", "page"); return a;
+  };
+  nomor.replaceChildren(buat("←", hal - 1, "Halaman sebelumnya"), ...Array.from({ length: jml }, (_, i) => buat(String(i + 1), i + 1, "Halaman " + (i + 1), i + 1 === hal)), buat("→", hal + 1, "Halaman berikutnya"));
+  // Tombol berikutnya menyebut sisanya, supaya template di halaman lain tidak terlewat.
+  const sisa = kartu.length - hal * per, lanjut = nomor.lastElementChild as HTMLAnchorElement;
+  if (sisa > 0) { lanjut.textContent = `${sisa} template lagi →`; lanjut.classList.add("lagi"); lanjut.setAttribute("aria-label", `Halaman berikutnya, ${sisa} template lagi`); }
+  hitung.textContent = `${kartu.length} template${jml > 1 ? `, halaman ${hal} dari ${jml}` : ""}. Nama usaha di dalamnya hanya contoh.`;
+}
+function ganti(ke: string, fokus: string | null) {
+  history.pushState(null, "", ke);
+  const jalan = () => { gambar(); if (fokus) (nomor.querySelector<HTMLElement>(`[aria-label^="${fokus.split(",")[0]}"][href]`) || nomor.querySelector<HTMLElement>("[aria-current]"))?.focus({ preventScroll: true }); };
+  "startViewTransition" in document && !tenang.matches ? document.startViewTransition(jalan) : jalan();
+}
+akar.addEventListener("click", (e) => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>(".nomor a[href]");
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  e.preventDefault(); ganti(a.href, a.closest(".nomor") ? a.getAttribute("aria-label") : null);
+});
+addEventListener("popstate", gambar);
+gambar();
+</script>

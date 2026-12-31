@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Gantungan Kunci, sewa motor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; min-height: 1080px; box-sizing: border-box; background: #45CDBF; color: #06302E; font-family: Lexend, sans-serif; font-size: 16px; line-height: 1.45; padding: 24px 18px 26px">
+<h1 style="margin: 0; font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -.03em; overflow-wrap: anywhere">{{ nama }}</h1>
+<p style="margin: 12px 0 0; font-size: 18px">Motor diantar ke penginapan, helm dua, bensin terisi</p>
+<div style="display: flex; align-items: center; gap: 10px; background: #06302E; color: #FFFFFF; border-radius: 16px; padding: 10px 10px 10px 18px; margin: 22px 0 28px"><div style="flex: 1 1 0; font-weight: 600; line-height: 1.25" aria-live="polite">{{ hari }} hari, mulai besok 09.00</div><button type="button" onClick="{{ kurang }}" aria-label="Kurangi satu hari" style="width: 48px; height: 48px; border: 0; border-radius: 10px; background: #45CDBF; color: #06302E; font: inherit; font-size: 24px; font-weight: 700; line-height: 1; cursor: pointer">−</button><button type="button" onClick="{{ tambah }}" aria-label="Tambah satu hari" style="width: 48px; height: 48px; border: 0; border-radius: 10px; background: #45CDBF; color: #06302E; font: inherit; font-size: 24px; font-weight: 700; line-height: 1; cursor: pointer">+</button></div>
+<sc-for list="{{ motor }}" as="m" hint-placeholder-count="3">
+<button type="button" onClick="{{ m.pilih }}" aria-pressed="{{ m.aktif }}" style="position: relative; display: block; width: 100%; height: 196px; margin-bottom: 16px; border: 0; padding: 0; background: {{ m.latar }}; color: {{ m.teks }}; border-radius: 98px 26px 26px 98px; font: inherit; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="position: absolute; left: 22px; top: 80px; width: 36px; height: 36px; border-radius: 50%; background: #45CDBF"></span>
+<span aria-hidden="true" style="position: absolute; left: -30px; top: 66px; width: 62px; height: 62px; box-sizing: border-box; border-radius: 50%; border: 6px solid #DDE7E6"></span>
+<svg aria-hidden="true" width="190" height="116" viewBox="0 0 190 116" style="position: absolute; right: 14px; top: 12px"><circle cx="40" cy="88" r="20" fill="none" stroke="#06302E" stroke-width="9"/><circle cx="152" cy="88" r="20" fill="none" stroke="#06302E" stroke-width="9"/><path d="{{ m.badan }}" fill="{{ m.cat }}"/><path d="{{ m.jok }}" fill="#06302E"/><path d="M144 20l14 66M134 18h20" stroke="#06302E" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="148" cy="34" r="7" fill="#FFFFFF"/></svg>
+<span style="position: absolute; left: 82px; bottom: 16px; line-height: 1.2"><b style="font-size: 21px; font-weight: 700">{{ m.nama }}</b><br>{{ m.sisa }}</span>
+<span style="position: absolute; right: 20px; bottom: 16px; text-align: right; line-height: 1.2"><b style="font-size: 21px; font-weight: 700">{{ m.total }}</b><br>{{ m.perhari }}</span>
+</button>
+</sc-for>
+<button type="button" style="width: 100%; min-height: 62px; margin-top: 8px; border: 0; border-radius: 16px; background: #06302E; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Sewa {{ pilih }}, {{ total }}</button>
+<p style="margin: 16px 0 0">Jaminan cukup foto KTP dan SIM. Bayar saat motor datang.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nama":{"editor":"text","default":"Sewa Motor Pantai Timur"},"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { m: 1, h: 3 }; }
+  renderVals() {
+    const M = [['Matik kecil', 75, 'Sisa 4 motor', '#F2F7F6', '#E4483B', 'M18 74c4-20 20-28 44-28h30l14 18h22l10-38 12 4 6 46-30 10H66C60 72 24 66 18 74z', 'M44 36h48c6 0 8 6 6 12H48c-8 0-10-10-4-12z'], ['Matik besar', 130, 'Sisa 2 motor', '#F2F7F6', '#2C5BD8', 'M8 72c2-24 20-34 50-32l40 4 12 20h16l6-42 18-6 14 58-28 14H70C62 72 20 60 8 72z', 'M28 34c20-8 50-6 70 4l-4 12H40C28 48 22 40 28 34z'], ['Bebek', 65, 'Sisa 6 motor', '#F2F7F6', '#F2A413', 'M20 66c10-14 26-16 46-14l36 14 28-6 12-34 10 4 6 44-28 4-30 8H76c-12-14-40-22-56-20z', 'M40 40h44c8 0 10 8 4 12H46c-10 0-12-10-6-12z']], s = this.state;
+    const rp = (n) => 'Rp' + (n * 1000).toLocaleString('id-ID');
+    return {
+      nama: this.props.nama || 'Sewa Motor Pantai Timur', hari: s.h, pilih: M[s.m][0].toLowerCase(), total: rp(M[s.m][1] * s.h),
+      motor: M.map(([nama, h, sisa, , cat, badan, jok], i) => ({ nama, sisa, cat, badan, jok, total: rp(h * s.h), perhari: rp(h) + ' per hari', aktif: i === s.m, latar: i === s.m ? '#FFE14D' : '#FFFFFF', teks: '#06302E', pilih: () => this.setState({ m: i }) })),
+      kurang: () => this.setState((o) => ({ h: Math.max(1, o.h - 1) })), tambah: () => this.setState((o) => ({ h: Math.min(30, o.h + 1) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

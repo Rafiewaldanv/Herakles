@@ -1,0 +1,15 @@
+---
+// Bilah tombol yang menempel di bawah layar HP: tanya, telepon, lokasi. Warna dari --bilah, --bilah-t, --bilah-u, --bilah-ut.
+interface Props { wa: string; id?: string; teks?: string }
+const { wa, id, teks = "Tanya di WA" } = Astro.props;
+---
+<nav class="bilah" aria-label="Hubungi"><button type="button" class="utama" id={id} data-wa={wa}>{teks}</button><button type="button" data-telp>Telepon</button><a href="#lokasi">Lokasi</a></nav>
+<style>
+.bilah{display:none}
+@media (max-width:799px){
+  .bilah{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:1fr auto auto;gap:4px;padding:8px 12px max(8px,env(safe-area-inset-bottom));background:var(--bilah,#fff);color:var(--bilah-t,#1c1c1c);box-shadow:0 -1px 0 rgb(0 0 0/.14)}
+  .bilah>*{display:grid;place-items:center;min-height:48px;padding:0 14px;border:0;border-radius:var(--bilah-r,99px);background:none;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap;transition:scale .12s}
+  .bilah>*:active{scale:.96}.bilah .utama{background:var(--bilah-u,#1c1c1c);color:var(--bilah-ut,#fff)}
+  :global(body:has(.bilah)){padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+}
+</style>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Daftar klien, khusus kita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#1A1B4B}a:hover{color:#C9125A}
+:focus-visible{outline:3px solid #C9125A;outline-offset:2px}
+.k{border-collapse:separate;border-spacing:0;overflow:clip}
+.k th,.k td{padding:14px 12px;border-bottom:1px solid #DDE0EF;text-align:left;vertical-align:top;font-weight:400}
+.k thead th{font-weight:600;border-bottom:2px solid #1A1B4B;padding-top:0}
+.k tbody th{font-weight:600;font-size:18px;line-height:1.25}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Gabarito, system-ui, sans-serif; font-size: 16px; line-height: 1.4; color: #1A1B4B; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: stretch">
+<nav aria-label="Menu utama" style="flex: 1 0 190px; max-width: 100%; box-sizing: border-box; background: #EEF1FB; padding: 22px 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 20px; font-weight: 700; padding: 0 12px 18px">Nama Kita</div>
+<a href="GudangTemplate.dc.html" style="text-decoration: none; padding: 11px 12px; border-radius: 6px; font-weight: 500">Gudang template</a>
+<a href="DaftarKlien.dc.html" aria-current="page" style="text-decoration: none; padding: 11px 12px; border-radius: 6px; background: #1A1B4B; color: #FFFFFF; font-weight: 600">Daftar klien</a>
+<a href="Main.dc.html" style="text-decoration: none; padding: 11px 12px; border-radius: 6px; font-weight: 500">Lihat situs publik</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px"><h1 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 700">Tiga hal menunggu hari ini</h1><div style="color: #4D4F7C">Semua nama dan angka di halaman ini data contoh</div></div>
+<ul style="list-style: none; margin: 18px 0 34px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px">
+<li style="flex: 1 1 260px; background: #FFC91F; padding: 18px; border-radius: 6px"><b style="font-weight: 600; font-size: 19px">Kirim contoh ke Salon Mawar Tiga</b><br>Minta lewat situs kemarin, 19.40</li>
+<li style="flex: 1 1 260px; background: #FFC91F; padding: 18px; border-radius: 6px"><b style="font-weight: 600; font-size: 19px">Tanya kabar Kopi Senja Utara</b><br>Contoh sudah dibuka 4 kali, belum membalas</li>
+<li style="flex: 1 1 260px; background: #C9125A; color: #FFFFFF; padding: 18px; border-radius: 6px"><b style="font-weight: 600; font-size: 19px">Perpanjang domain Bengkel Tiga Saudara</b><br>Habis 9 hari lagi</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px"><h2 style="margin: 0; font-size: 22px; font-weight: 700">Semua klien</h2><a href="GudangTemplate.dc.html" style="background: #1A1B4B; color: #FFFFFF; text-decoration: none; border-radius: 6px; padding: 12px 18px; font-weight: 600">Buat contoh baru</a></div>
+<div style="overflow-x: auto">
+<table class="k" style="width: 100%; min-width: 900px; font-variant-numeric: tabular-nums">
+<thead><tr><th scope="col" style="width: 23%">Usaha</th><th scope="col" style="width: 14%">Tahap</th><th scope="col" style="width: 17%">Paket</th><th scope="col" style="width: 22%">Langkah berikutnya</th><th scope="col" style="width: 12%">Domain habis</th><th scope="col" style="width: 12%; text-align: right">Tagihan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Salon Mawar Tiga</th><td><span style="background: #FFF1BF; padding: 4px 10px; border-radius: 4px; font-weight: 500">Baru masuk</span></td><td>Belum dipilih</td><td>Kirim contoh Sampul Majalah</td><td>Belum ada</td><td style="text-align: right">Belum ada</td></tr>
+<tr><th scope="row">Kopi Senja Utara</th><td><span style="background: #DCE3FF; padding: 4px 10px; border-radius: 4px; font-weight: 500">Melihat contoh</span></td><td>Pesan WhatsApp</td><td>Tanya kabar lewat WhatsApp</td><td>Belum ada</td><td style="text-align: right">Belum ada</td></tr>
+<tr><th scope="row">Dapur Nenek Imah</th><td><span style="background: #DCE3FF; padding: 4px 10px; border-radius: 4px; font-weight: 500">Melihat contoh</span></td><td>Etalase</td><td>Ganti foto kue, kirim ulang</td><td>Belum ada</td><td style="text-align: right">Belum ada</td></tr>
+<tr><th scope="row">Pangkas Rapi Selatan</th><td><span style="background: #1A1B4B; color: #FFFFFF; padding: 4px 10px; border-radius: 4px; font-weight: 500">Dikerjakan</span></td><td>Booking</td><td>Tunggu daftar harga dari pemilik</td><td>4 Jan 2028</td><td style="text-align: right">Uang muka lunas</td></tr>
+<tr><th scope="row">Laundry Busa Biru</th><td><span style="background: #1A1B4B; color: #FFFFFF; padding: 4px 10px; border-radius: 4px; font-weight: 500">Dikerjakan</span></td><td>Pesan WhatsApp</td><td>Pasang di domain setelah lunas</td><td>12 Jan 2028</td><td style="text-align: right; font-weight: 600">Rp875.000</td></tr>
+<tr><th scope="row">Bengkel Tiga Saudara</th><td><span style="background: #D3EFDF; padding: 4px 10px; border-radius: 4px; font-weight: 500">Tayang</span></td><td>Booking</td><td>Perpanjang domain</td><td style="color: #B00E4E; font-weight: 600">8 Jan 2027</td><td style="text-align: right">Lunas</td></tr>
+<tr><th scope="row">Warung Sudut Lama</th><td><span style="background: #D3EFDF; padding: 4px 10px; border-radius: 4px; font-weight: 500">Tayang</span></td><td>Pesan WhatsApp</td><td>Tambah menu baru dari pemilik</td><td>21 Agu 2027</td><td style="text-align: right">Lunas</td></tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

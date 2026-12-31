@@ -1,0 +1,28 @@
+---
+import Situs from "../layouts/Situs.astro";
+import TabelHarga from "../layouts/TabelHarga.astro";
+import Tombol from "../layouts/Tombol.astro";
+import { sisaGratis, kuotaGratis, kuotaPer, rp, paket } from "../data/bisnis";
+---
+<Situs judul="Harga" ket="Harga pembuatan website, lengkap dengan biaya tahun kedua dan apa saja yang tidak termasuk.">
+  <section class="lebar mula"><div class="atas"><h1>Tahu biayanya sebelum mulai</h1><p class="antar">Bayar separuh setelah contohnya cocok, separuh lagi sebelum tayang. Khusus Hemat, dibayar sekali di awal.</p></div>
+    <TabelHarga />
+    <div class="khusus"><h2>Web transaksi dan dashboard</h2><p>Alurnya berbeda di tiap usaha, jadi biayanya dihitung setelah ngobrol gratis. Kamu menerima satu angka tertulis, dan baru memutuskan setelah itu.</p><Tombol rupa="tipis" isian={{ template: "Web transaksi atau dashboard" }}>Minta hitungan</Tombol></div></section>
+  {sisaGratis > 0 && <section class="pita gelap gratis"><div class="lebar"><h2>Atau gratis setahun. Sisa {sisaGratis}.</h2><div><p>Untuk {kuotaGratis} usaha pertama: satu halaman, dengan alamat di bawah domain kami. Mulai tahun kedua {rp(paket[0].tahunan)} per tahun, atau boleh berhenti.</p><p>Gantinya, hasilnya boleh kami tampilkan di sini dan kamu memberi pendapat jujur.</p><p class="per">Jumlah sisa diperiksa {kuotaPer}.</p><Tombol rupa="kuning" isian={{ paket: "Website gratis setahun" }}>Ambil yang gratis</Tombol></div></div></section>}
+  <section class="lebar ruang tidak"><h2>Yang tidak termasuk</h2>
+    <dl>
+      <div><dt>Foto profesional</dt><dd>Kami beri panduan memotret pakai HP.</dd></div>
+      <div><dt>Potongan pembayaran online</dt><dd>Ditentukan bank atau penyedia pembayarannya.</dd></div>
+      <div><dt>Iklan</dt><dd>Kalau perlu, anggarannya kamu yang pegang.</dd></div>
+      <div><dt>Janji nomor satu di Google</dt><dd>Tidak ada yang bisa menjanjikannya, termasuk kami.</dd></div>
+      <div><dt>Revisi di luar jatah</dt><dd>Mulai Rp50.000 sekali revisi.</dd></div>
+    </dl></section>
+</Situs>
+<style>
+.mula{padding-top:48px}.khusus{margin-top:56px;padding-top:28px;border-top:3px solid var(--tinta);display:grid;gap:16px;justify-items:start}.khusus h2{font-size:clamp(32px,3vw,44px)}.khusus p{max-width:32em}
+.gratis{margin-top:var(--ruang)}.gratis .lebar{display:grid;gap:28px}.gratis p{margin-bottom:20px;max-width:32em;color:#D5D4E2}.gratis h2{color:var(--kuning)}
+.tidak{display:grid;gap:32px}
+dl div{display:grid;gap:4px 32px;padding-block:20px;border-top:1px solid var(--tipis)}dl div:last-child{border-bottom:1px solid var(--tipis)}
+dt{font-weight:600;font-size:20px}dd{color:var(--abu)}
+@media (min-width:900px){.mula{padding-top:88px}.khusus{grid-template-columns:4fr 5fr auto;gap:48px;align-items:center;margin-top:88px;padding-top:40px}.atas{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end}.atas .antar{margin:0}.gratis .lebar{grid-template-columns:1fr 1fr;gap:64px}.tidak{grid-template-columns:5fr 7fr;gap:64px}dl div{grid-template-columns:1fr 1fr}}
+</style>

@@ -1,0 +1,74 @@
+---
+import Situs from "../layouts/Situs.astro";
+import Tombol from "../layouts/Tombol.astro";
+import { kuotaGratis, sisaPembukaan, rp, paket } from "../data/bisnis";
+const biaya = sisaPembukaan ? paket[1].pembukaan : paket[1].biasa;
+const langkah = [
+  ["Ngobrol dulu", "15 sampai 20 menit di WhatsApp. Kamu cerita masalahnya, kami bilang perlu website jenis apa, atau <b>belum perlu</b>.", "Gratis"],
+  ["Lihat contohnya", "Nama dan fotomu kami pasang di template yang paling dekat. Kamu <b>buka di HP sendiri</b>, lalu bilang cocok atau tidak.", "Belum bayar"],
+  ["Sepakat tertulis", "Isi, biaya, dan jumlah revisi ditulis di satu pesan. <b>Yang tidak tertulis tidak ditagih.</b>", "Bayar 50% (paket Hemat: penuh di awal)"],
+  ["Kami kerjakan", "Kamu mendapat <b>tautan untuk memantau</b>. Perubahan cukup lewat chat.", "Belum ada tagihan baru"],
+  ["Tayang", "Kamu <b>periksa sekali lagi</b>. Setelah lunas, website dibuka untuk umum.", "Bayar sisanya"],
+];
+const ragu = [
+  ["Saya sudah punya Instagram. Buat apa website?", "Instagram bagus untuk dilihat. Website menjawab harga, jam buka, dan alamat tanpa harus menggulir postingan."],
+  ["Saya gaptek. Nanti repot nggak?", "Untuk landing page, portofolio, dan company profile, tidak ada yang perlu dipelajari. Ganti harga atau foto cukup lewat WhatsApp. Untuk web transaksi dan dashboard, kami temani sampai kamu dan karyawanmu lancar."],
+  ["Foto saya seadanya", "Tidak apa-apa. Kami beri panduan memotret pakai HP. Foto asli tempatmu lebih dipercaya daripada foto bagus dari internet."],
+  ["Kalau saya berhenti, websitenya hilang?", "Foto, tulisan, dan file websitenya kami serahkan. Kalau pakai domain sendiri, domainnya tetap milikmu."],
+  ["Yang gratis itu benar-benar gratis?", `Benar, setahun penuh, untuk ${kuotaGratis} usaha pertama. Isinya landing page satu halaman dengan alamat di bawah domain kami. Mulai tahun kedua ${rp(paket[0].tahunan)} per tahun, atau boleh berhenti. Gantinya, hasilnya boleh kami tampilkan dan kamu memberi pendapat jujur.`],
+  ["Kenapa web transaksi dan dashboard tidak ada harganya?", "Karena alurnya berbeda di tiap usaha. Lima lapangan dengan bayar di tempat jauh lebih ringan daripada pembayaran online dengan banyak cabang. Setelah ngobrol, kamu menerima satu angka tertulis."],
+];
+---
+<Situs judul="Cara kerja" ket="Dari obrolan pertama sampai website tayang: lima langkah, kapan bayar, dan jawaban untuk yang masih ragu.">
+  <section class="lebar mula"><h1>Lihat contohnya dulu, baru bayar</h1></section>
+  <ol class="lebar">{langkah.map(([a, b, c], i) => <li class="muncul"><div class="isi-l"><h2>{a}</h2><p set:html={b} /><b class="status">{c}</b></div>{[
+    <div class="chat"><p class="saya">Bengkel saya ramai, tapi orang baru susah nemu tempatnya.</p><p>Sudah ada di Google Maps?</p><p class="saya">Sudah, fotonya masih yang lama.</p><p>Kalau begitu mulai dari satu halaman saja dulu.</p><p class="ketik saya" aria-hidden="true"><i></i><i></i><i></i></p></div>,
+    <div class="hp"><div class="kipas">{[["interior-lapis", ""], ["kafe-pesan", ""], ["foto-pita", "Tiga contoh template di layar HP: fotografer, kafe, dan desainer interior"]].map(([s, a]) => <img src={`/potret/${s}-390.webp`} alt={a} width="480" height="935" loading="lazy">)}</div></div>,
+    <div class="chat"><div class="nota"><strong>Kesepakatan</strong><dl><div><dt>Paket</dt><dd>{paket[1].nama}</dd></div><div><dt>Biaya</dt><dd>{rp(biaya)}</dd></div><div><dt>Bayar sekarang</dt><dd>{rp(biaya / 2)}</dd></div><div><dt>Revisi</dt><dd>2 kali</dd></div></dl></div><p class="saya">Oke, setuju</p><p class="ketik" aria-hidden="true"><i></i><i></i><i></i></p></div>,
+    <div class="chat"><p>Ini tautan pantauannya, buka kapan saja.</p><p class="saya">Jam bukanya ganti 09.00 ya</p><p>Sudah diganti. Coba muat ulang.</p><p class="ketik saya" aria-hidden="true"><i></i><i></i><i></i></p></div>,
+    <div class="tayang"><div class="layar-t"><span>namavilamu.com</span><div class="jendela"><img src="/potret/vila-kabut-hp.webp" srcset="/potret/vila-kabut-hp.webp 800w, /potret/vila-kabut.webp 1600w" sizes="(min-width:900px) 40vw, 90vw" alt="Contoh website vila dan penginapan yang sudah tayang" width="800" height="938" loading="lazy"></div></div></div>,
+  ][i]}</li>)}</ol>
+  <p class="lebar mulai-l"><Tombol>Mulai langkah 1</Tombol><span>Percakapan dan angka di atas hanya contoh.</span></p>
+  <section class="lebar ruang ragu"><h2>Yang biasanya bikin ragu</h2><div>{ragu.map(([a, b], i) => <details name="ragu" open={i === 0}><summary>{a}</summary><p>{b}</p></details>)}</div></section>
+</Situs>
+<style>
+.mula{padding-block:48px 40px}
+ol{list-style:none;margin:0 auto;counter-reset:l}
+li{counter-increment:l;display:grid;grid-template-columns:56px 1fr;gap:8px 8px;padding-block:28px;border-top:1px solid var(--tipis)}li:last-child{border-bottom:1px solid var(--tipis)}
+li::before{content:counter(l);font:400 40px/1 var(--judul)}
+li h2{font-size:clamp(32px,3.4vw,52px)}.isi-l>p{margin-top:12px;font-size:19px;max-width:30em}.isi-l :global(p b){font-weight:600}
+.status{display:inline-block;font-weight:600;background:var(--kuning);padding:4px 14px;border-radius:14px;font-size:15px;margin-top:16px}
+/* Gambaran tiap langkah */
+.chat,.hp,.tayang{grid-column:1/-1;margin-top:20px;border-radius:32px;background:var(--krem);overflow:hidden}
+.chat{display:grid;gap:8px;padding:24px 20px;align-content:center}.chat>*{justify-self:start;max-width:84%;background:#fff;border-radius:16px 16px 16px 4px;padding:10px 16px;font-size:16px;line-height:1.4}.chat .saya{justify-self:end;background:var(--tinta);color:#fff;border-radius:16px 16px 4px 16px}
+/* Saat disorot: gelembung melonjak bergantian, lalu lawan bicara tampak sedang mengetik. */
+.ketik{display:none}@media (hover:hover){.chat .ketik{display:flex;gap:5px;padding:13px 16px;animation:none;opacity:0;transform:translateY(8px) scale(.8);transition:opacity .24s,transform .36s var(--masuk)}.ketik i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.75}.chat:hover .ketik{opacity:1;transform:none;transition-delay:.55s}.chat>:not(.ketik){transition:scale .3s var(--masuk)}.chat>:not(.ketik):hover{scale:1.035}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.chat:hover .ketik i{animation:titik .9s ease-in-out infinite}.ketik i:nth-child(2){animation-delay:.14s!important}.ketik i:nth-child(3){animation-delay:.28s!important}}@keyframes titik{40%{transform:translateY(-5px)}80%{transform:none}}
+.nota{width:300px;padding-block:14px}.nota dl{margin-top:8px}.nota dl div{display:flex;justify-content:space-between;gap:12px;padding-block:6px;border-top:1px solid var(--tipis)}.nota strong,.nota dd{font-weight:600}
+/* Tiga HP bertumpuk utuh. Saat disorot, dua di belakang mengembang dan tumpukannya miring mengikuti kursor. */
+.hp{padding:36px 0;display:grid;place-items:center;perspective:900px}.kipas{position:relative;width:min(46vw,200px);transform:rotateY(calc(var(--mx,0)*16deg)) rotateX(calc(var(--my,0)*-12deg));transition:transform .5s var(--masuk)}.kipas img{width:100%;height:auto;border:5px solid var(--tinta);border-radius:24px;background:#fff;box-shadow:0 16px 40px rgb(22 21 46/.2);transition:transform .7s var(--masuk)}.kipas img:last-child{position:relative;z-index:1}.kipas img:not(:last-child){position:absolute;inset:0}.kipas img:nth-child(1){transform:translateX(-34%) rotate(-7deg) scale(.86)}.kipas img:nth-child(2){transform:translateX(34%) rotate(7deg) scale(.86)}
+@media (hover:hover){.hp:hover img:nth-child(1){transform:translateX(-58%) rotate(-9deg) scale(.86)}.hp:hover img:nth-child(2){transform:translateX(58%) rotate(9deg) scale(.86)}.hp:hover img:nth-child(3){transform:translateY(-8px)}
+.tayang:hover img{transform:translateY(calc(-100% + 100cqh));transition-duration:3.4s;transition-timing-function:cubic-bezier(.3,0,.4,1)}.tayang:hover{background-color:transparent}.tayang:hover .layar-t{scale:1.09;box-shadow:0 18px 44px rgb(22 21 46/.18)}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.chat>:not(.ketik){animation:gelembung linear both;animation-timeline:view();animation-range:entry 10% cover 30%;transform-origin:0 100%}.chat .saya{transform-origin:100% 100%}}}@keyframes gelembung{from{opacity:0;transform:translateY(20px) scale(.9)}}
+.tayang{padding:24px;transition:background-color .4s}.layar-t{border-radius:24px;transition:scale .6s var(--masuk),box-shadow .6s}.jendela{aspect-ratio:16/11;overflow:hidden;container-type:size;border-radius:0 0 24px 24px}.tayang span{display:block;background:#fff;border-radius:24px 24px 0 0;padding:12px 24px;font-size:15px;font-weight:600;border-bottom:1px solid var(--tipis)}.tayang img{width:100%;height:auto;transition:transform .9s var(--masuk)}
+.mulai-l{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding-top:36px}.mulai-l span{color:var(--abu)}.mulai-l :global(.tombol span){color:inherit}
+.ragu{display:grid;gap:32px}
+details{border-top:1px solid var(--tipis)}details:last-child{border-bottom:1px solid var(--tipis)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:20px;font-size:20px;font-weight:600;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(var(--tinta) 0 0) center/14px 2px no-repeat,linear-gradient(var(--tinta) 0 0) center/2px 14px no-repeat,var(--dingin);transition:rotate .36s var(--sapu),background-color .24s}
+summary:hover::after{background-color:var(--krem)}
+details[open] summary::after{rotate:135deg;background-color:var(--kuning)}
+details p{padding-bottom:28px;max-width:38em;color:var(--abu)}
+details::details-content{height:0;overflow:clip;transition:height .36s var(--masuk),content-visibility .36s allow-discrete}
+details[open]::details-content{height:auto}
+@media (min-width:900px){.mula{padding-block:88px 72px}li{grid-template-columns:120px 6fr 5fr;align-items:center;gap:32px;padding-block:48px}li::before{font-size:72px;align-self:start}.chat,.hp,.tayang{grid-column:auto;margin:0}.chat{min-height:280px;padding:28px}.isi-l>p{font-size:21px}.ragu{grid-template-columns:5fr 7fr;gap:64px}}
+</style>
+<script>
+const hp = document.querySelector<HTMLElement>(".hp")!, k = hp.querySelector<HTMLElement>(".kipas")!;
+if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+  hp.addEventListener("pointermove", (e) => { const r = hp.getBoundingClientRect(); k.style.setProperty("--mx", String((e.clientX - r.left) / r.width - 0.5)); k.style.setProperty("--my", String((e.clientY - r.top) / r.height - 0.5)); });
+  hp.addEventListener("pointerleave", () => { k.style.removeProperty("--mx"); k.style.removeProperty("--my"); });
+}
+document.querySelectorAll<HTMLElement>(".chat").forEach((c) => c.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return; [...c.children].forEach((x, i) => { if (!x.matches(".ketik")) x.animate([{ translate: "0 0", rotate: "0deg" }, { translate: "0 -9px", rotate: x.matches(".saya") ? "1.2deg" : "-1.2deg", offset: 0.4 }, { translate: "0 0", rotate: "0deg" }], { duration: 560, delay: i * 90, easing: "cubic-bezier(.3,0,.3,1)" }); }); }));
+</script>

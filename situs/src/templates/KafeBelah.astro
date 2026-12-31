@@ -1,0 +1,93 @@
+---
+import "@fontsource/young-serif/latin-400.css";
+import "@fontsource-variable/albert-sans";
+import Foto from "../layouts/Foto.astro";
+import Peta from "../layouts/Peta.astro";
+import Bilah from "../layouts/Bilah.astro";
+const { nama } = Astro.props;
+const jalan = [
+  { f: "kopi-mentah", alt: "Tangan memilah biji kopi mentah", j: "Datang masih hijau", k: "Dari petani di Gayo dan Kintamani, dua karung sebulan. Kami sortir di meja panjang, yang pecah disisihkan.", l: "Mentah" },
+  { f: "kopi-sangrai", alt: "Biji kopi yang baru keluar dari mesin sangrai", j: "Selasa pagi, mesinnya menyala", k: "Sepuluh kilo sekali sangrai. Tingkatnya sedang, supaya manis buahnya masih tertinggal.", l: "Sangrai" },
+  { f: "kopi-genggam", alt: "Segenggam biji kopi sangrai di atas wajan", j: "Didiamkan tiga hari", k: "Kopi yang baru disangrai masih galak. Kami tunggu sampai rasanya tenang, baru digiling.", l: "Istirahat" },
+  { f: "kafe-latte", alt: "Susu dituang ke cangkir kopi", j: "Sampai di mejamu hari Jumat", k: "Digiling setelah kamu pesan. Mau manis, pahit, atau tanpa kopi sama sekali, bilang saja di bar.", l: "Seduh" },
+];
+const betah = [["Colokan di semua meja", "Termasuk meja kecil dekat tangga. Kami sudah menghitungnya."], ["Air putih selalu diisi", "Duduk tiga jam dengan satu cangkir tidak akan ditegur."], ["Sudut jendela tanpa musik", "Pengeras suaranya sengaja tidak menghadap ke sana."]];
+---
+<div class="kf">
+  <div class="kiri">
+    <header><b data-nama>{nama}</b><nav aria-label="Utama"><a href="#cerita">Cerita</a><a href="#suasana">Suasana</a><a href="#lokasi">Lokasi</a></nav></header>
+    <main>
+      <section class="awal" data-foto="awal"><h1>{"Duduk sebentar, kopinya lama terasa".split(" ").map((k, i) => <><span class="kt"><span style={`--i:${i}`}>{k}</span></span>{" "}</>)}</h1><p>Kafe dan sangrai kopi rumahan di Tembalang, Semarang. Bijinya kami sangrai sendiri setiap Selasa.</p><div class="aksi"><button type="button" class="cta" data-wa="Halo, hari ini masih ada meja kosong?">Tanya meja kosong</button><a class="tel" href="#cerita">Ikuti perjalanan bijinya</a></div></section>
+      <section id="cerita" class="cerita"><h2>Selasa, jalan di depan ikut wangi</h2>
+        <ol>{jalan.map((x, i) => <li class="langkah" data-foto={i}><figure class="hp" data-buka><Foto f={x.f} alt={x.alt} ukuran="(min-width:800px) 1px, 100vw" /></figure><h3>{x.j}</h3><p>{x.k}</p></li>)}</ol></section>
+      <section id="suasana" class="betah" data-foto="ruang"><h2>Dibuat untuk yang suka berlama-lama</h2><figure class="hp" data-buka><Foto f="kafe-bar" alt="Bar kafe dengan lampu gantung" ukuran="(min-width:800px) 1px, 100vw" /></figure><ul>{betah.map(([a, b]) => <li data-muncul><h3>{a}</h3><p>{b}</p></li>)}</ul></section>
+      <section class="ulas" aria-label="Kata tamu" data-foto="ruang"><blockquote data-muncul><p>Niatnya satu jam mengerjakan skripsi. Pulangnya waktu kursi mulai dinaikkan.</p><footer>Naya, meja nomor 4</footer></blockquote><blockquote data-muncul><p>Saya bilang tidak suka kopi asam. Dibuatkan yang lain, dan sekarang saya langganan.</p><footer>Bagas, tiap Jumat sore</footer></blockquote><p class="ket-contoh">Ulasan contoh. Di website sungguhan, isinya dari tamumu.</p></section>
+      <section id="lokasi" data-foto="awal"><h2>Mampir</h2><div class="dua"><p><b>Jalan Contoh 12, Tembalang</b><br>Parkir motor di belakang</p><p><b>Tiap hari 08.00–22.00</b><br>Dapur tutup 21.30</p></div><Peta jalan="Jalan Contoh" dekat="Kampus" balik /><div class="aksi"><button type="button" class="cta" data-peta="Jalan Contoh 12, Tembalang, Semarang">Petunjuk arah</button><button type="button" class="tel" data-telp>Telepon</button></div></section>
+    </main>
+    <footer class="kaki"><b data-nama>{nama}</b><a href="https://www.instagram.com/" rel="noreferrer">Instagram</a></footer>
+    <Bilah wa="Halo, hari ini masih ada meja kosong?" />
+  </div>
+  <div class="kanan" data-kursor><div class="cap" data-gulir="keluar" aria-hidden="true"><svg viewBox="0 0 200 200"><path id="ling" d="M100 22a78 78 0 1 1-.01 0" fill="none"/><text><textPath href="#ling" textLength="482">Sangrai Selasa, seduh hari ini, sangrai Selasa, </textPath></text></svg><img src="/foto/lepas/kopi.webp" alt="" width="598" height="792"></div>
+    <div class="tumpuk">
+      <div class="ft ada" data-f="awal"><Foto f="kafe-ruang" alt="Ruang kafe dengan meja kayu panjang dan jendela besar" segera ukuran="(min-width:800px) 54vw, 100vw" posisi="70% 50%" /></div>
+      {jalan.map((x, i) => <div class="ft" data-f={i} aria-hidden="true"><Foto f={x.f} alt="" ukuran="(min-width:800px) 54vw, 1px" /></div>)}
+      <div class="ft" data-f="ruang" aria-hidden="true"><Foto f="kafe-bar" alt="" ukuran="(min-width:800px) 54vw, 1px" /></div>
+      <ol class="garis" aria-hidden="true">{jalan.map((x) => <li>{x.l}</li>)}</ol>
+    </div></div>
+</div>
+<style>
+.kf{--l:#E4EBE3;--t:#14241F;--a:#A3470C;--g:#B9C6BB;--r:#4A5F55;background:var(--l);color:var(--t);font:400 18px/1.5 "Albert Sans Variable",sans-serif;display:grid;--bilah:#fff;--bilah-t:var(--t);--bilah-u:var(--t);--pin:var(--a)}
+.kiri{padding-inline:24px;min-width:0}
+.kf :focus-visible{outline:3px solid var(--a);outline-offset:3px;border-radius:4px}
+.kiri>header{display:flex;align-items:center;gap:20px;padding-block:18px}header b{font-weight:600;margin-right:auto}
+nav{display:flex;gap:20px}header nav a{text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .36s var(--masuk)}header nav a:hover{background-size:100% 1.5px}
+.awal{padding-block:28px 56px}
+h1{font:400 clamp(40px,5.9vw,92px)/1 "Young Serif",serif;letter-spacing:-.02em}
+h2{font:400 clamp(34px,4vw,60px)/1.06 "Young Serif",serif;letter-spacing:-.02em}
+h3{font:400 clamp(25px,2.2vw,34px)/1.16 "Young Serif",serif;letter-spacing:-.01em}
+.awal p{margin:18px 0 26px;font-size:20px;max-width:27em}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(var(--a) 0 0) 0 100%/100% 0 no-repeat var(--t);color:#fff;font-weight:600;transition:background-size .36s var(--sapu),scale .12s}.cta:active{scale:.97}@media (hover:hover){.cta:hover{background-size:100% 100%}}
+.aksi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}.tel{border:0;padding:12px 0;text-decoration:none;background:linear-gradient(currentColor 0 0) 0 calc(100% - 8px)/100% 1.5px no-repeat;font-weight:600;transition:background-size .36s var(--masuk)}.tel:hover{background-size:0 1.5px}
+.cerita ol{display:grid;gap:56px;margin-top:36px}.langkah p,.betah p{margin-top:10px;max-width:26em}
+.hp{height:88vw;margin:0 -24px 22px;overflow:hidden}
+.betah{padding-top:88px}.betah .hp{margin-top:28px}.betah ul{display:grid;gap:24px;margin-top:32px}.betah li{padding-top:20px;border-top:1px solid var(--g)}.betah p{color:var(--r)}
+.ulas{padding-block:80px;display:grid;gap:40px}blockquote{margin:0}blockquote p{font:400 clamp(28px,2.8vw,42px)/1.16 "Young Serif",serif;letter-spacing:-.015em}blockquote footer{margin-top:12px;color:var(--r)}blockquote+blockquote{padding-left:12%}
+#lokasi{border-top:1px solid var(--t);padding-block:56px;display:grid;gap:24px}.dua{display:grid;grid-template-columns:1fr 1fr;gap:24px}.dua b{font-weight:600}#cerita,#suasana,#lokasi{scroll-margin-top:24px}
+.kaki{display:flex;justify-content:space-between;align-items:center;padding-block:16px 24px;border-top:1px solid var(--g)}.kaki a{padding-block:10px}
+.kanan{order:-1;height:62vw;position:relative}
+.tumpuk{position:relative;height:100%;overflow:hidden}
+.ft{position:absolute;inset:0;clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--sapu)}.ft.ada{clip-path:inset(0)}.ft.lalu{clip-path:inset(0);transition:none}
+.ft :global(img){scale:1.06;translate:calc(var(--mx,0)*-12px) calc(var(--my,0)*-10px)}
+.garis{display:none}
+@media (min-width:800px){
+  .kf{grid-template-columns:46fr 54fr}.kiri{padding-inline:clamp(24px,4.4vw,64px)}
+  .awal{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:40px 72px}
+  .kanan{order:0;height:auto}.tumpuk{position:sticky;top:0;height:100svh}.hp{display:none}
+  .cerita{padding-top:18svh}.cerita ol{gap:0;margin:0}.langkah{min-height:78svh;display:flex;flex-direction:column;justify-content:center}.langkah :is(h3,p){transition:color .5s}.langkah h3{font-size:clamp(34px,3.6vw,56px)}.langkah p{font-size:21px;margin-top:16px}
+  .langkah:global(.redup),.langkah:global(.redup) :is(h3,p){color:#55685E}
+  .betah{padding-block:14svh 88px}.betah ul{margin-top:56px;gap:32px}.betah li{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:baseline;padding-top:24px}.betah li p{margin:0}.ulas{padding-block:120px;gap:72px}
+  /* Empat tahap di tepi foto. Yang sedang dibaca menyala. */
+  .garis{position:absolute;z-index:4;left:32px;bottom:36px;display:grid;gap:2px;color:#fff;font-weight:600;font-size:17px;opacity:0;translate:-16px 0;transition:opacity .4s,translate .5s var(--masuk)}.garis:global(.ada){opacity:1;translate:none}
+  .garis li{display:flex;align-items:center;gap:12px;text-shadow:0 1px 12px rgb(0 0 0/.6)}.garis li::before{content:"";width:34px;height:3px;background:#fff;transform:scaleX(.3);transform-origin:0;opacity:.6;transition:transform .5s var(--masuk),opacity .3s}.garis li:global(.kini)::before{transform:none;opacity:1}
+  .tumpuk::after{content:"";position:absolute;z-index:3;inset:60% 40% 0 0;background:radial-gradient(100% 100% at 0 100%,rgb(12 22 18/.6),transparent);pointer-events:none}
+}
+.kt{display:inline-block;overflow:clip;overflow-clip-margin:.12em;padding-bottom:.08em;margin-bottom:-.08em}.kt span{display:inline-block}
+.cap{position:absolute;z-index:4;right:16px;bottom:12px;width:96px;height:96px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center}
+.cap svg{position:absolute;inset:0;font:600 19px "Albert Sans Variable",sans-serif;fill:#fff;rotate:calc(var(--p,0)*220deg)}.cap img{width:46%;height:auto;margin-top:-26%;filter:drop-shadow(0 6px 8px rgb(0 0 0/.3))}
+@media (min-width:800px){.cap{position:fixed;right:40px;bottom:40px;width:clamp(140px,12.4vw,190px);height:clamp(140px,12.4vw,190px)}}
+@media (prefers-reduced-motion:no-preference){.kt span{animation:darikata .8s calc(var(--i)*70ms + .1s) var(--masuk) backwards}.cap{animation:capmasuk .7s .7s var(--masuk) backwards}.cap svg{animation:putar 26s linear infinite}.ft.ada :global(img){animation:dekati 9s linear both}}
+@keyframes darikata{from{transform:translateY(110%)}}@keyframes capmasuk{from{transform:scale(0) rotate(-90deg)}}@keyframes putar{to{transform:rotate(1turn)}}@keyframes dekati{to{transform:scale(1.08)}}
+</style>
+<script>
+// Foto di kanan mengikuti bagian yang sedang dibaca.
+const $ = (s: string) => [...document.querySelectorAll<HTMLElement>(s)], foto = $(".ft"), langkah = $(".langkah"), garis = $(".garis")[0];
+function tampil(kunci: string) {
+  langkah.forEach((l) => l.classList.toggle("redup", l.dataset.foto !== kunci));
+  garis.classList.toggle("ada", /^\d$/.test(kunci)); [...garis.children].forEach((g, i) => g.classList.toggle("kini", i === Number(kunci)));
+  const baru = foto.find((f) => f.dataset.f === kunci)!, lama = foto.find((f) => f.classList.contains("ada"))!;
+  if (baru === lama) return;
+  foto.forEach((f) => { f.classList.remove("lalu"); f.style.zIndex = ""; });
+  lama.classList.replace("ada", "lalu"); baru.style.zIndex = "1"; baru.classList.add("ada");
+}
+if (matchMedia("(min-width:800px)").matches) { const amati = new IntersectionObserver((e) => { const x = e.find((v) => v.isIntersecting)?.target as HTMLElement | undefined; if (x) tampil(x.dataset.foto!); }, { rootMargin: "-48% 0px -48% 0px" }); $("[data-foto]").forEach((x) => amati.observe(x)); }
+</script>

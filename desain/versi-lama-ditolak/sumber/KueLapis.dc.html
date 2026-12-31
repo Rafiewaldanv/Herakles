@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kue Lapis, toko kue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; min-height: 1054px; box-sizing: border-box; background: #FFFFFF; color: #17391B; font-family: 'Baloo 2', sans-serif; font-weight: 500; font-size: 18px; line-height: 1.35">
+<div style="background: #F7A8BE; padding: 24px 22px 20px"><h1 style="margin: 0; font-size: 50px; line-height: .95; font-weight: 700; overflow-wrap: anywhere">{{ nama }}</h1><p style="margin: 8px 0 0; font-size: 20px">Kue basah, dibuat subuh, dikirim sebelum 08.00</p></div>
+<sc-for list="{{ lapis }}" as="k" hint-placeholder-count="5">
+<button type="button" onClick="{{ k.pilih }}" aria-pressed="{{ k.aktif }}" style="width: 100%; min-height: 96px; display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; border: 0; padding: 6px 22px; background: {{ k.latar }}; color: #17391B; font: inherit; text-align: left; cursor: pointer">
+<svg aria-hidden="true" width="84" height="76" viewBox="0 0 84 76"><path d="{{ k.a }}" fill="{{ k.wa }}"/><path d="{{ k.b }}" fill="{{ k.wb }}"/><path d="{{ k.c }}" fill="{{ k.wc }}"/></svg>
+<span><span style="font-size: 25px; font-weight: 700; line-height: 1.05">{{ k.nama }}</span><br>{{ k.isi }}</span>
+<span style="width: 38px; height: 38px; border-radius: 10px; border: 3px solid #17391B; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px; line-height: 1">{{ k.tanda }}</span>
+</button>
+</sc-for>
+<div style="background: #17391B; color: #FFFFFF; padding: 26px 22px 28px">
+<h2 style="margin: 0; font-size: 31px; line-height: 1.05; font-weight: 700">Isi kotak untuk acara</h2>
+<p style="margin: 6px 0 14px">{{ ringkas }}</p>
+<label for="kotak" style="display: flex; justify-content: space-between; font-size: 21px; font-weight: 700"><span>Jumlah kotak</span><span>{{ kotak }}</span></label>
+<input id="kotak" type="range" min="20" max="300" step="10" value="{{ kotak }}" onChange="{{ geser }}" style="width: 100%; height: 44px; accent-color: #F7A8BE">
+<label for="tgl" style="display: block; font-weight: 700; margin: 6px 0">Tanggal acara</label>
+<input id="tgl" type="date" value="2027-01-16" style="width: 100%; min-height: 50px; box-sizing: border-box; border: 0; border-radius: 10px; padding: 0 14px; font: inherit; color: #17391B; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 14px"><span>{{ perKotak }} per kotak</span><span style="font-size: 32px; font-weight: 700; line-height: 1">{{ total }}</span></div>
+<button type="button" style="width: 100%; min-height: 56px; border: 0; border-radius: 14px; background: #B7DB7C; color: #17391B; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">Kirim pesanan ke WhatsApp</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nama":{"editor":"text","default":"Dapur Bu Sekar"},"$preview":{"width":390,"height":1054}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { p: { 0: true, 1: true, 3: true }, kotak: 80 }; }
+  renderVals() {
+    const L = [
+      { nama: 'Klepon', isi: 'Gula merah cair, 3 butir', h: 4000, latar: '#FFFFFF', wa: '#6FA83A', wb: '#8CC152', wc: '#FFFFFF', a: 'M22 50a19 19 0 1 0 .1 0zM60 50a19 19 0 1 0 .1 0z', b: 'M42 34a19 19 0 1 0 .1 0z', c: 'M30 44h5v2h-5zM46 42h5v2h-5zM36 56h5v2h-5zM62 26h5v2h-5zM18 26h5v2h-5zM52 60h5v2h-5z' },
+      { nama: 'Lapis pelangi', isi: 'Dikukus sembilan lapis', h: 3500, latar: '#B7DB7C', wa: '#D94A7A', wb: '#FFFFFF', wc: '#4E9A3B', a: 'M12 10h60v12H12zM12 46h60v12H12z', b: 'M12 22h60v12H12zM12 58h60v8H12z', c: 'M12 34h60v12H12z' },
+      { nama: 'Risol sayur', isi: 'Pakai rawit hijau', h: 4500, latar: '#FBD9A0', wa: '#C97A22', wb: '#E39A3C', wc: '#4E9A3B', a: 'M10 44c0-10 8-16 18-16h30c10 0 16 6 16 14s-6 16-16 16H28c-10 0-18-4-18-14z', b: 'M18 34c0-10 8-16 18-16h26c10 0 14 6 14 12s-6 12-14 12H36c-10 0-18 0-18-8z', c: 'M60 62c6-8 14-8 18-4-4 8-12 8-18 4z' },
+      { nama: 'Putu ayu', isi: 'Kelapa parut di atasnya', h: 3500, latar: '#FFFFFF', wa: '#6FA83A', wb: '#F4F4E8', wc: '#4E9A3B', a: 'M14 36h56l-8 30H22z', b: 'M12 36c0-16 12-26 30-26s30 10 30 26z', c: 'M30 36h4l2 30h-4zM50 36h4l-2 30h-4z' },
+      { nama: 'Dadar gulung', isi: 'Kulit pandan, isi unti', h: 4000, latar: '#F7A8BE', wa: '#7DB546', wb: '#5E9632', wc: '#7A4316', a: 'M8 30h56v26H8z', b: 'M64 30a13 13 0 1 1 0 26 13 13 0 0 1 0-26z', c: 'M64 37a6 6 0 1 1 0 12 6 6 0 0 1 0-12z' }
+    ];
+    const s = this.state, pilih = L.filter((_, i) => s.p[i]);
+    const per = 2000 + pilih.reduce((a, x) => a + x.h, 0), rp = (n) => 'Rp' + n.toLocaleString('id-ID');
+    return {
+      nama: this.props.nama || 'Dapur Bu Sekar', kotak: s.kotak,
+      lapis: L.map((x, i) => ({ ...x, aktif: !!s.p[i], tanda: s.p[i] ? '✓' : '', pilih: () => this.setState((o) => ({ p: { ...o.p, [i]: !o.p[i] } })) })),
+      ringkas: pilih.length ? pilih.map((x) => x.nama).join(', ') + ', air mineral' : 'Pilih kue di atas dulu',
+      geser: (e) => this.setState({ kotak: Number(e.target.value) }),
+      perKotak: rp(per), total: rp(per * s.kotak)
+    };
+  }
+}
+</script>
+</body>
+</html>

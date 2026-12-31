@@ -1,0 +1,70 @@
+---
+import "@fontsource-variable/libre-caslon-condensed";
+import "@fontsource-variable/hanken-grotesk";
+import hurufJudul from "@fontsource-variable/libre-caslon-condensed/files/libre-caslon-condensed-latin-wght-normal.woff2?url";
+import hurufIsi from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
+import "./situs.css";
+import Tombol from "./Tombol.astro";
+import { NAMA, nomorWA, pemilik, tautanWA, type Isian } from "../data/bisnis";
+import { daftarProduk } from "../data/template";
+interface Props { judul: string; ket: string; index?: boolean; kuning?: boolean; ajak?: boolean; isian?: Isian; gambar?: string }
+const { judul, ket, index = true, kuning = false, ajak = true, isian = {}, gambar = "/bagikan.jpg" } = Astro.props;
+const jalur = Astro.url.pathname;
+const nav = [["/", "Beranda"], ["/produk/", "Produk"], ["/cara-kerja/", "Cara kerja"], ["/harga/", "Harga"], ["/tentang/", "Tentang"]];
+// Beranda harus sama persis, sebab semua alamat diawali "/".
+const kini = (u: string) => (u === "/" ? jalur === "/" : jalur.startsWith(u) || (u === "/produk/" && jalur.startsWith("/template/"))) ? "page" : undefined;
+// Dinding website di belakang nama Herakles, di kaki halaman.
+const karyaKaki = [["interior-lapis", "vila-kabut", "kafe-pesan", "foto-pita", "toko-rak"], ["lapangan-jam", "arsitek-indeks", "minum-busur", "teh-lereng", "kafe-meja"], ["toko-bayar", "resto-panggung", "biliar-meja", "portofolio-teks", "salon-editorial"]];
+const data = { "@context": "https://schema.org", "@type": "ProfessionalService", name: NAMA, description: ket, telephone: nomorWA, founder: { "@type": "Person", name: pemilik.nama, alumniOf: "Universitas Diponegoro" }, areaServed: ["Pagaralam", "Semarang", "Tangerang"], ...(Astro.site && { url: Astro.site.href, image: new URL("/bagikan.jpg", Astro.site).href }) };
+const penuh = jalur === "/" ? `${NAMA}: ${judul}` : `${judul} | ${NAMA}`;
+---
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{penuh}</title>
+<meta name="description" content={ket}>
+<meta property="og:title" content={penuh}>
+<meta property="og:description" content={ket}>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+{Astro.site && <link rel="canonical" href={new URL(jalur, Astro.site)}>}
+{Astro.site && <><meta property="og:url" content={new URL(jalur, Astro.site)}><meta property="og:image" content={new URL(gambar, Astro.site)}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></>}
+{!index && <meta name="robots" content="noindex">}
+<meta name="theme-color" content={kuning ? "#FFC21A" : "#FFFFFF"}>
+<link rel="preload" href={hurufJudul} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={hurufIsi} as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{jalur === "/" && <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />}
+</head>
+<body class:list={[kuning && "kuning-atas"]}>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="kepala"><div class="lebar">
+  <a class="merek" href="/" aria-label={`${NAMA}, beranda`}><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 0h13v40H1zM26 0h13v40H26z"/><path class="p" fill="currentColor" d="M10 13h20v11H10z"/></svg><span>{NAMA}</span></a>
+  <nav aria-label="Utama">{nav.map(([u, t]) => <a href={u} aria-current={kini(u)}>{t}</a>)}</nav>
+  <Tombol kecil isian={isian}>Konsultasi<em> gratis</em></Tombol>
+  <button class="buka-menu" type="button" popovertarget="menu">Menu</button>
+</div></header>
+<nav id="menu" popover aria-label="Menu"><button type="button" popovertarget="menu" popovertargetaction="hide">Tutup</button>{nav.map(([u, t]) => <><a href={u} aria-current={kini(u)}>{t}</a>{u === "/produk/" && daftarProduk.map(([, x]) => <a class="anak" href={`/produk/${x.url}/`}>{x.nama}</a>)}</>)}</nav>
+<main id="isi"><slot /></main>
+{ajak && <section class="ajak"><div class="lebar">
+  <div><h2>Ceritakan usahamu. Belum tentu kamu butuh website.</h2>
+  <p>Kalau memang belum perlu, kami bilang apa adanya. Ngobrolnya 15 sampai 20 menit, gratis.</p>
+  <Tombol isian={isian}>Mulai konsultasi gratis</Tombol></div>
+  <div class="surat" aria-label="Contoh pesan yang sudah disiapkan">
+    <p>Halo {NAMA}, saya mau konsultasi gratis untuk website usaha saya.</p>
+    <dl><div><dt>Nama usaha</dt><dd data-nama-usaha>tinggal diisi</dd></div><div><dt>Kota</dt><dd>tinggal diisi</dd></div><div><dt>Yang dibutuhkan</dt><dd>tinggal diisi</dd></div></dl>
+    <p class="cap">Pesannya sudah kami siapkan</p>
+  </div>
+</div></section>}
+<footer class="kaki"><div class="karya-kaki" aria-hidden="true"><div class="miring">{karyaKaki.map((b) => <div class="lajur">{[0, 1].map(() => <div>{b.map((s) => <img src={`/potret/${s}-hp.webp`} alt="" width="800" height="938" loading="lazy" decoding="async">)}</div>)}</div>)}</div></div><div class="lebar">
+  <div class="kolom"><div class="kontak-kaki"><p>Jasa pembuatan website untuk usaha di Pagaralam, Semarang, Tangerang, dan kota lain lewat WhatsApp.</p><a href={tautanWA()} data-wa="{}" target="_blank" rel="noopener">{nomorWA}</a><p class="hak">© {new Date().getFullYear()} {NAMA}</p></div>
+  <nav aria-label="Bawah">{nav.map(([u, t]) => <a href={u}>{t}</a>)}</nav></div>
+  <div class="alas" aria-hidden="true"><p class="raksasa">{[...NAMA].map((h, i) => <span style={`--i:${i}`}>{h}</span>)}</p></div>
+</div></footer>
+<script>import "../scripts/situs";</script>
+</body>
+</html>

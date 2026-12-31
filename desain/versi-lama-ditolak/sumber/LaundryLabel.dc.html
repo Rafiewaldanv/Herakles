@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Label Baju, laundry</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Barlow+Condensed:wght@600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; min-height: 1080px; box-sizing: border-box; background: #34588C repeating-linear-gradient(115deg, rgba(255,255,255,.09) 0 1px, transparent 1px 4px); color: #10233F; font-family: Barlow, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.4; padding: 26px 26px 30px">
+<div style="background: #FFFFFF; padding: 9px"><div style="border: 2px dashed #9DB4D3; padding: 22px 18px 24px">
+<h1 style="margin: 0; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 60px; line-height: .88; overflow-wrap: anywhere">{{ nama }}</h1>
+<p style="margin: 14px 0 0; text-align: center">Dijemput pagi, kembali besok sore<br>Radius 3 km gratis</p>
+<div role="group" aria-label="Pilih layanan" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px">
+<sc-for list="{{ simbol }}" as="s" hint-placeholder-count="4"><button type="button" onClick="{{ s.pilih }}" aria-pressed="{{ s.aktif }}" style="border: 3px solid {{ s.garis }}; background: {{ s.alas }}; padding: 14px 6px 12px; font: inherit; color: inherit; line-height: 1.2; cursor: pointer"><svg aria-hidden="true" width="92" height="72" viewBox="0 0 92 72" style="display: block; margin: 0 auto 8px"><path d="{{ s.d }}" stroke="#10233F" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="font-weight: 700">{{ s.nama }}</b><br>{{ s.harga }}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; margin-top: 24px; text-align: center">
+<button type="button" onClick="{{ kurang }}" aria-label="Kurangi 1 kilo" style="height: 56px; border: 3px solid #10233F; background: #FFFFFF; color: #10233F; font: inherit; font-size: 30px; line-height: 1; cursor: pointer">−</button>
+<div aria-live="polite" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 56px; line-height: 1">{{ kilo }} kg</div>
+<button type="button" onClick="{{ tambah }}" aria-label="Tambah 1 kilo" style="height: 56px; border: 3px solid #10233F; background: #FFFFFF; color: #10233F; font: inherit; font-size: 30px; line-height: 1; cursor: pointer">+</button>
+</div>
+<p style="margin: 8px 0 0; text-align: center">Satu ember penuh kira-kira 4 kg</p>
+<button type="button" style="width: 100%; min-height: 62px; margin-top: 22px; border: 0; background: #10233F; color: #FFFFFF; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">Minta jemput, {{ total }}</button>
+</div></div>
+<div style="background: #FFFFFF; margin-top: 26px; padding: 9px"><div style="border: 2px dashed #9DB4D3; padding: 18px">
+<b style="font-weight: 700; font-size: 21px">Cucian nomor 208</b>
+<ol style="list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 16px; line-height: 1.2"><li><div style="height: 14px; background: #34588C; margin-bottom: 8px"></div>Dicuci</li><li><div style="height: 14px; background: #34588C; margin-bottom: 8px"></div>Kering</li><li><div style="height: 14px; background: #F2A73B; margin-bottom: 8px"></div><b style="font-weight: 700">Disetrika</b></li><li><div style="height: 14px; background: #D7E1EE; margin-bottom: 8px"></div>Diantar</li></ol>
+<p style="margin: 14px 0 0">Diantar hari ini sekitar 16.00</p>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nama":{"editor":"text","default":"Laundry Wangi Pagi"},"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 0, k: 4 }; }
+  renderVals() {
+    const S = [['Cuci setrika', 8, 'M6 16l8 48h64l8-48M6 22c9-9 18-9 27 0s18 9 27 0 18-9 26 0M38 44h.1M54 44h.1'], ['Cuci kering', 6, 'M14 6h64v60H14zM46 20a16 16 0 1 0 .1 0z'], ['Setrika saja', 5, 'M8 60h76L76 26c-1-6-5-10-12-10H32M8 60c2-18 14-26 32-26h38M34 48h.1M50 48h.1'], ['Selimut, sepatu', 25, 'M46 8L84 64H8z']], s = this.state;
+    const satuan = s.s === 3;
+    return {
+      nama: this.props.nama || 'Laundry Wangi Pagi', kilo: s.k, total: 'Rp' + S[s.s][1] * s.k + '.000',
+      simbol: S.map(([nama, h, d], i) => ({ nama, d, harga: 'Rp' + h + '.000 per ' + (i === 3 ? 'buah' : 'kg'), aktif: i === s.s, garis: i === s.s ? '#10233F' : '#D7E1EE', alas: i === s.s ? '#DCE8F7' : '#FFFFFF', pilih: () => this.setState({ s: i }) })),
+      kurang: () => this.setState((o) => ({ k: Math.max(1, o.k - 1) })), tambah: () => this.setState((o) => ({ k: Math.min(30, o.k + 1) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

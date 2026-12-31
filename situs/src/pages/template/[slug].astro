@@ -1,0 +1,77 @@
+---
+import Situs from "../../layouts/Situs.astro";
+import Tombol from "../../layouts/Tombol.astro";
+import Karya from "../../layouts/Karya.astro";
+import { template, produk, BATAS_NAMA, type Template } from "../../data/template";
+export const getStaticPaths = () => template.map((t) => ({ params: { slug: t.slug }, props: { t, lain: ((s) => [1, 2].map((n) => s[(s.indexOf(t) + n) % s.length]))(template.filter((x) => x.jenis === t.jenis)) } }));
+const { t, lain } = Astro.props as { t: Template; lain: Template[] };
+const isian = { jenis: t.usaha, template: t.nama };
+---
+<Situs judul={`${produk[t.jenis].nama} ${t.usaha.toLowerCase()}`} ket={t.cerita} isian={isian}>
+  <div class="lebar atas">
+    <a class="balik" href={`/produk/${produk[t.jenis].url}/`}>{produk[t.jenis].nama}</a>
+    <div class="info"><h1>{t.kail}</h1><p class="antar">{t.cerita}</p></div>
+  </div>
+  <div class="panggung"><div class="lebar">
+    <div class="alat">
+      <div class="nama"><label for="nama">Nama usahamu</label><input id="nama" maxlength={BATAS_NAMA} placeholder={t.contoh} autocomplete="organization" spellcheck="false" enterkeyhint="done"></div>
+      <fieldset class="pil ukuran"><legend class="sembunyi">Ukuran layar</legend>
+        <label><input type="radio" name="ukuran" value="1280" checked><span>Laptop</span></label>
+        <label><input type="radio" name="ukuran" value="390"><span>HP</span></label>
+      </fieldset>
+      <a id="penuh" href={`/contoh/${t.slug}/`} target="_blank">Buka layar penuh</a>
+    </div>
+    <div class="bingkai" data-w="1280" data-slug={t.slug} style={`view-transition-name:t-${t.slug}`}><img src={`/potret/${t.slug}.webp`} alt=""></div>
+    <div class="kakinya"><p id="label">{t.jenis === "transaksi" || t.jenis === "dashboard" ? "Silakan dicoba. Datanya contoh dan kembali seperti semula saat dimuat ulang." : `Semua tombolnya bisa dicoba. ${t.contoh} hanya nama contoh.`}</p><Tombol isian={isian}>Pakai template ini</Tombol></div>
+  </div></div>
+  <section class="lebar ruang"><h2>Lihat yang lain juga</h2><div class="lain">{lain.map((l) => <Karya t={l} />)}</div></section>
+</Situs>
+<style>
+.atas{padding-top:20px}
+.balik{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none}
+.balik::before{content:"←";transition:translate .3s var(--masuk)}.balik:hover::before{translate:-4px 0}
+.info{display:grid;gap:20px;margin-block:12px 40px}.info .antar{margin:0}
+.panggung{background:var(--kuning);padding-block:24px}
+.alat{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end}
+.nama{flex:1 1 100%;border-bottom:3px solid var(--tinta);transition:box-shadow .2s}
+.nama:focus-within{box-shadow:0 3px 0 var(--tinta)}
+.nama label{display:block;font-size:15px;font-weight:500;line-height:20px}
+#nama{width:100%;border:0;outline:0;background:none;padding:0;height:48px;font:400 34px/48px var(--judul);letter-spacing:-.02em}
+#nama::placeholder{color:var(--tinta);opacity:.62}
+.ukuran{display:none}
+#penuh{display:none;font-weight:600;padding-block:10px;text-underline-offset:6px;text-decoration-thickness:2px}
+.bingkai{margin:20px auto;width:100%;height:min(680px,78svh);border-radius:var(--r-kartu);box-shadow:0 24px 64px rgb(22 21 46/.2);transition:width .6s var(--sapu)}
+.kakinya{display:grid;gap:16px;justify-items:start}
+.lain{display:grid;gap:56px 48px;margin-top:40px}
+@media (min-width:900px){
+  .atas{padding-top:32px}
+  .info{grid-template-columns:7fr 5fr;gap:64px;align-items:end;margin-block:16px 56px}
+  .info h1{font-size:clamp(46px,5.4vw,80px)}
+  .panggung{padding-block:40px}
+  .alat{flex-wrap:nowrap}.nama{flex:1}.ukuran{display:flex}#penuh{display:block;white-space:nowrap}
+  .bingkai{height:min(800px,84vh);margin-block:28px}
+  .bingkai.hp{width:390px;border-radius:32px}
+  .kakinya{display:flex;justify-content:space-between;align-items:center;gap:32px}
+  .lain{grid-template-columns:1fr 1fr;margin-top:56px}
+}
+</style>
+<script>
+import { siapkan, kirimNama, alamat } from "../../scripts/bingkai";
+import { simpanNama, namaTersimpan } from "../../scripts/situs";
+const b = document.querySelector<HTMLElement>(".bingkai")!, nama = document.querySelector<HTMLInputElement>("#nama")!;
+const penuh = document.querySelector<HTMLAnchorElement>("#penuh")!, slug = b.dataset.slug!, lebar = matchMedia("(min-width:900px)");
+const f = document.createElement("iframe");
+const ukuran = () => {
+  const hp = !lebar.matches || document.querySelector<HTMLInputElement>(".ukuran input:checked")!.value === "390";
+  b.classList.toggle("hp", hp); b.dataset.w = hp ? String(lebar.matches ? 390 : Math.min(390, b.clientWidth)) : "1280";
+};
+const tulis = () => { const n = nama.value.trim(); kirimNama(f, n); penuh.href = `/contoh/${slug}/${n ? "#nama=" + encodeURIComponent(n) : ""}`; };
+nama.value = namaTersimpan();
+f.title = "Contoh website yang bisa dicoba"; f.style.opacity = "0";
+f.onload = () => { f.style.opacity = ""; b.querySelector("img")?.remove(); tulis(); };
+ukuran(); siapkan(b); f.src = alamat(slug, nama.value.trim()); b.append(f);
+document.querySelectorAll(".ukuran input").forEach((r) => r.addEventListener("change", ukuran));
+lebar.addEventListener("change", ukuran);
+nama.addEventListener("input", () => { tulis(); simpanNama(nama.value.trim()); });
+nama.addEventListener("keydown", (e) => { if (e.key === "Enter") nama.blur(); });
+</script>
