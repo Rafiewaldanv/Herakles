@@ -35,15 +35,14 @@ const penuh = jalur === "/" ? `${NAMA}: ${judul}` : `${judul} | ${NAMA}`;
 <meta name="theme-color" content={kuning ? "#FFC21A" : "#FFFFFF"}>
 <link rel="preload" href={hurufJudul} as="font" type="font/woff2" crossorigin>
 <link rel="preload" href={hurufIsi} as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {jalur === "/" && <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />}
 </head>
 <body class:list={[kuning && "kuning-atas"]}>
 <a class="lompat" href="#isi">Langsung ke isi</a>
 <header class:list={["kepala", kuning && "senyap"]}><div class="lebar">
-  <a class="merek" href="/" aria-label={`${NAMA}, beranda`}><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 0h13v40H1zM26 0h13v40H26z"/><path class="p" fill="currentColor" d="M10 13h20v11H10z"/></svg><span>{NAMA}</span></a>
+  <a class="merek" href="/" aria-label={`${NAMA}, beranda`}><svg width="29" height="44" viewBox="40 20 320 488" aria-hidden="true"><path fill="currentColor" d="M46 20L354 20Q360 20 360 26L360 62Q360 68 354 68L293 68L298 148Q302 174 318 194C270 198 246 226 228 254C220 267 211 274 200 274C189 274 180 267 172 254C154 226 130 198 82 194Q98 174 102 148L107 68L46 68Q40 68 40 62L40 26Q40 20 46 20ZM145.1 68L152 126Q200 118 248 126L254.9 68ZM134 168C136 177 143.5 182.5 152.5 184.5C161.5 186.5 172 185 180 180C173 165 162.5 158 153.25 156.75C144 155.5 136 160 134 168ZM266 168C264 160 256 155.5 246.75 156.75C237.5 158 227 165 220 180C228 184.5 238 186 246.75 184.125C255.5 182.25 263 177 266 168ZM136 233C147 242 155 253 162 264C171 278 184 286 200 286C216 286 229 278 238 264C245 253 253 242 264 233L286 508L238 508L230 378Q200 370 170 378L162 508L114 508Z"/><path class="p" fill="currentColor" d="M298.1 508L290.2 408C319 402 333 382 327 350C352 374 364 408 359 444C353 484 332 508 298.1 508Z"/></svg><span>{NAMA}</span></a>
   <nav aria-label="Utama">{nav.map(([u, t]) => <a href={u} aria-current={kini(u)}>{t}</a>)}</nav>
   <Tombol kecil isian={isian}>Konsultasi<em> gratis</em></Tombol>
   <button class="buka-menu" type="button" popovertarget="menu">Menu</button>
